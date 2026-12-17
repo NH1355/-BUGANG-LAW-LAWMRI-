@@ -12,6 +12,7 @@
 """
 import json
 import re
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,8 +79,46 @@ def read_posts():
     return items
 
 
+RESULTS_CAT_NO = 14   # 네이버 블로그 「주요 위임사건 결과」
+
+
+def results_lognos():
+    """「주요 위임사건 결과」 카테고리의 글 번호 전부. 못 읽으면 None(승소사례 관리자 글을 싣지 않음)."""
+    nos, page = set(), 1
+    try:
+        while page <= 40:
+            url = ("https://blog.naver.com/PostTitleListAsync.naver?blogId=dearhn&currentPage=%d"
+                   "&categoryNo=%d&countPerPage=30" % (page, RESULTS_CAT_NO))
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            got = set(re.findall(r'"logNo":"(\d+)"', urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")))
+            if not got - nos:
+                break
+            nos |= got
+            page += 1
+    except Exception as e:
+        print("주요 위임사건 결과 목록을 읽지 못함:", e)
+        return None
+    return nos
+
+
+def filter_results(items):
+    """승소사례 칸에는 블로그 「주요 위임사건 결과」 카테고리 글만 싣는다(혼입 금지)."""
+    if not any(it.get("board") == "results" for it in items):
+        return items
+    nos = results_lognos()
+    out = []
+    for it in items:
+        if it.get("board") == "results":
+            m = re.search(r"blog\.naver\.com/(?:dearhn/|PostView\.naver\?.*?logNo=)(\d+)", it["link"])
+            if not (nos and m and m.group(1) in nos):
+                print("승소사례 제외(주요 위임사건 결과 글이 아님):", it["title"][:40])
+                continue
+        out.append(it)
+    return out
+
+
 def main():
-    items = read_latest_txt() + read_posts()
+    items = filter_results(read_latest_txt() + read_posts())
     items.sort(key=lambda x: x["date"], reverse=True)
     new = json.dumps(items, ensure_ascii=False, indent=1) + "\n"
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""

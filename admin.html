@@ -67,7 +67,7 @@
     <label for="board">게시 위치 <small>(어느 칸에 올릴지)</small></label>
     <select id="board">
       <option value="latest">최신 판례 · 뉴스</option>
-      <option value="results">승소사례 (주요 위임사건 결과)</option>
+      <option value="results">승소사례 (블로그 「주요 위임사건 결과」 글만)</option>
       <option value="cases">판례 해설</option>
       <option value="media">기고 · 강의 · 기사</option>
     </select>
@@ -157,6 +157,8 @@
     if (!p.date) { say('날짜를 입력하세요.', 'err'); return false; }
     if (!p.title) { say('제목을 입력하세요.', 'err'); return false; }
     if (p.link && !/^https?:\/\//i.test(p.link)) { say('링크는 http:// 또는 https:// 로 시작해야 합니다.', 'err'); return false; }
+    if ($('board').value === 'results' && !/blog\.naver\.com\/dearhn\/\d+/.test(p.link)) {
+      say('승소사례는 네이버 블로그 「주요 위임사건 결과」 카테고리에 있는 글의 주소(https://blog.naver.com/dearhn/글번호)를 넣어야 합니다. 다른 카테고리 글은 홈페이지에 표시되지 않습니다.', 'err'); return false; }
     return true;
   }
   ['date', 'type', 'title', 'link', 'summary', 'body'].forEach(function (id) { $(id).addEventListener('input', preview); });
