@@ -112,6 +112,8 @@
   #applyForm .chk{display:flex;gap:8px;align-items:center;margin:0}
   #applyForm .chk input{width:auto;margin:0}
   #applyForm button{cursor:pointer;border:0}
+  .apply .sec{font-size:.85rem;color:var(--gold-dark);font-weight:700}
+  #applyForm .fnote{font-size:.82rem;color:var(--muted);margin:-6px 0 14px}
   .fmsg{margin-top:12px;font-weight:700}.fmsg.ok{color:#1b6e3c}.fmsg.err{color:#b3261e}
   @media(max-width:800px){.apply{grid-template-columns:1fr;padding:24px 20px}#applyForm .frow{grid-template-columns:1fr}}
   .g4a{grid-template-columns:repeat(4,1fr)}
@@ -429,7 +431,7 @@
     <div class="head">
       <p class="eyebrow">LATEST</p>
       <h2>최신 판례 · 뉴스</h2>
-      <p class="sub">새로 나온 판례와 뉴스를 소개합니다. 위 판례 해설에 실린 글은 여기에 다시 싣지 않습니다.</p>
+      <p class="sub">새로 나온 판례와 뉴스를 소개합니다.</p>
     </div>
     <div class="grid g3" id="latest-list"><p class="empty">불러오는 중입니다…</p></div>
     <p class="more" id="latest-more" hidden><button type="button" class="morebtn">더 보기</button></p>
@@ -498,7 +500,7 @@
     <div class="head">
       <p class="eyebrow">CONTACT</p>
       <h2>상담 문의</h2>
-      <p class="sub">전화·채팅으로 문의하시거나, 아래 온라인 상담신청을 남겨 주세요.</p>
+      <p class="sub">전화·채팅으로 문의하시거나, 아래 온라인 상담신청을 남겨 주세요. 사무실 방문이 어려우시면 <b>ZOOM 등 화상(원격) 상담</b>도 가능합니다.</p>
     </div>
     <div class="cols">
       <div class="panel">
@@ -520,6 +522,8 @@
         <h3>온라인 상담신청</h3>
         <p class="lead2">판결문으로 설명하고, 판례로 대응합니다.</p>
         <p>상황을 간단히 남겨 주시면 박행남 변호사가 직접 읽어 본 뒤 남기신 번호로 연락드립니다.</p>
+        <p>멀리 계시거나 방문이 어려우시면 ZOOM 등 화상 상담으로도 진행합니다.</p>
+        <p class="sec">신청 내용과 첨부파일은 사무소 계정에만 비공개로 저장되며, 다른 사람은 볼 수 없습니다.</p>
       </div>
       <form id="applyForm" novalidate>
         <div class="frow">
@@ -537,11 +541,18 @@
           <label>이메일 <small>(선택)</small><input name="email" type="email" maxlength="80" placeholder="회신을 메일로 원하시면 적어 주세요"></label>
         </div>
         <label>내용 <em>*</em><textarea name="body" maxlength="3000" required placeholder="언제, 어떤 일이 있었는지 간단히 적어 주세요. 주민등록번호·계좌번호 등은 적지 마세요."></textarea></label>
+        <div class="frow">
+          <label>희망 상담 방식 <small>(선택)</small>
+            <select name="mode"><option value="">상관없음</option><option>방문 상담</option><option>전화 상담</option><option>ZOOM 등 화상 상담</option></select></label>
+          <label>첨부파일 <small>(선택, 5개·합계 10MB까지)</small>
+            <input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.zip,.txt"></label>
+        </div>
+        <p class="fnote">폴더는 압축(zip)해서 올려 주세요. 판결문·진단서·계약서·문자 캡처 등을 올리시면 검토가 빨라집니다.</p>
         <label>알게 된 경로 <small>(선택)</small>
           <select name="via"><option value="">선택 안 함</option><option>네이버 검색</option><option>구글 검색</option><option>네이버 블로그</option><option>구글 블로그</option><option>지인 소개</option><option>기타</option></select></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="agree">
-          <p><b>개인정보 수집·이용 동의</b> 수집 항목: 성함, 연락처, 이메일(선택), 문의 내용 · 목적: 상담 신청 확인과 회신 · 보관 기간: 접수일부터 1년(사건을 맡게 되면 사건 종결 시까지) 후 삭제. 동의하지 않으실 수 있으나, 그 경우 온라인 신청은 할 수 없고 전화로 문의하실 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+          <p><b>개인정보 수집·이용 동의</b> 수집 항목: 성함, 연락처, 이메일(선택), 문의 내용, 첨부파일(선택) · 목적: 상담 신청 확인과 회신 · 보관 기간: 접수일부터 1년(사건을 맡게 되면 사건 종결 시까지) 후 삭제. 동의하지 않으실 수 있으나, 그 경우 온라인 신청은 할 수 없고 전화로 문의하실 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
           <label class="chk"><input type="checkbox" name="agree" value="Y" required> 위 내용에 동의합니다 <em>*</em></label>
         </div>
         <button type="submit" class="btn gold">상담 신청하기</button>
@@ -730,14 +741,20 @@
     if(ph.length<9) return say('연락처를 확인해 주세요.','err');
     if(!(d.get('body')||'').trim()) return say('내용을 적어 주세요.','err');
     if(!f.agree.checked) return say('개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.','err');
-    btn.disabled=true; say('보내는 중입니다…');
-    var body=new URLSearchParams(); d.forEach(function(v,k){body.append(k,v);});
-    fetch(EP,{method:'POST',body:body}).then(function(r){return r.json();}).then(function(j){
+    var fl=f.files.files, tot=0;
+    if(fl.length>5) return say('첨부파일은 5개까지 올릴 수 있습니다.','err');
+    for(var i=0;i<fl.length;i++) tot+=fl[i].size;
+    if(tot>10*1024*1024) return say('첨부파일은 모두 합쳐 10MB 이하로 올려 주세요.','err');
+    btn.disabled=true; say(fl.length?'파일을 올리는 중입니다…':'보내는 중입니다…');
+    var body=new URLSearchParams(); d.forEach(function(v,k){ if(k!=='files') body.append(k,v); });
+    var reads=[].map.call(fl,function(file,i){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){body.append('f'+i,String(r.result).split(',')[1]);body.append('n'+i,file.name);body.append('m'+i,file.type||'application/octet-stream');ok();};r.onerror=no;r.readAsDataURL(file);});});
+    Promise.all(reads).then(function(){ return send(); }).catch(function(){btn.disabled=false;say('파일을 읽지 못했습니다. 다시 선택해 주세요.','err');});
+    function send(){ return fetch(EP,{method:'POST',body:body}).then(function(r){return r.json();}).then(function(j){
       if(j.ok){f.reset();say('신청이 접수되었습니다. 확인 후 연락드리겠습니다.','ok');}else{say(j.msg||'접수하지 못했습니다. 전화로 문의해 주세요.','err');}
     }).catch(function(){
       fetch(EP,{method:'POST',mode:'no-cors',body:body}).then(function(){f.reset();say('신청이 접수되었습니다. 확인 후 연락드리겠습니다.','ok');})
       .catch(function(){say('접수하지 못했습니다. 051-507-3353으로 전화 주세요.','err');});
-    }).finally(function(){btn.disabled=false;});
+    }).finally(function(){btn.disabled=false;}); }
   });
 })();
 </script>
