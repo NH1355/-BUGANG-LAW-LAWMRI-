@@ -3,8 +3,9 @@
 
 합치는 자료
   1) latest.txt        : 한 줄씩 직접 적는 목록 (날짜 | 구분 | 제목 | 링크 | 설명)
-  2) posts/*.txt       : 「글쓰기」 화면(admin.html)에서 올린 글
-                         첫 줄 = 위와 같은 한 줄 형식, 둘째 줄부터 = 본문(선택)
+  2) posts/*.txt              : 「글쓰기」 화면(admin.html)에서 올린 최신 판례·뉴스
+     posts/<칸>/*.txt         : 다른 칸에 올린 글. 칸 = results(승소사례) · cases(판례 해설) · media(기고·강의·기사) · latest
+                                첫 줄 = 위와 같은 한 줄 형식, 둘째 줄부터 = 본문(선택)
 
 이름이 _ 로 시작하는 파일과 # 으로 시작하는 줄은 무시한다.
 외부 패키지 없이 표준 라이브러리만 쓴다.
@@ -45,8 +46,12 @@ def read_latest_txt():
             if line and not line.startswith("#"):
                 it = parse_header(line)
                 if it:
+                    it["board"] = "latest"
                     items.append(it)
     return items
+
+
+BOARDS = {"latest", "results", "cases", "media"}
 
 
 def read_posts():
@@ -54,8 +59,11 @@ def read_posts():
     d = ROOT / "posts"
     if not d.is_dir():
         return items
-    for f in sorted(d.glob("*.txt")):
+    for f in sorted(d.rglob("*.txt")):
         if f.name.startswith("_"):
+            continue
+        board = f.parent.name if f.parent != d else "latest"
+        if board not in BOARDS:
             continue
         lines = f.read_text(encoding="utf-8").splitlines()
         idx = next((i for i, l in enumerate(lines) if l.strip() and not l.strip().startswith("#")), None)
@@ -65,6 +73,7 @@ def read_posts():
         if not it:
             continue
         it["body"] = "\n".join(lines[idx + 1:]).strip()[:MAX_BODY]
+        it["board"] = board
         items.append(it)
     return items
 

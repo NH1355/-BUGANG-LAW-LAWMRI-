@@ -248,9 +248,11 @@
       <div class="card"><h3>보험</h3><ul>
         <li>보험소송·실손·암</li><li>상해·생명(종신)보험</li><li>자살 보험금</li><li>자동차보험(손보)</li><li>보험사기·부당이득</li></ul></div>
       <div class="card"><h3>손해배상·민사</h3><ul>
-        <li>손해·보상·배상·구제</li><li>전세사기·임대차·부동산</li><li>음주운전·교통사고·무면허</li><li>이혼·재산분할·상속</li><li>제조물책임·집단소송</li><li>전문가 책임 외</li></ul></div>
+        <li>손해·보상·배상·구제</li><li>전세사기·임대차·부동산</li><li>이혼·재산분할·상속</li><li>제조물책임·집단소송</li><li>전문가 책임 외</li></ul></div>
       <div class="card"><h3>형사</h3><ul>
-        <li>성범죄·강제추행·스토킹</li><li>형사(경찰·검찰·법원)</li><li>무죄·무혐의·불송치</li></ul></div>
+        <li>음주운전·교통사고·무면허</li><li>형사(경찰·검찰·법원)</li></ul></div>
+      <div class="card"><h3>강제추행·스토킹·무죄</h3><ul>
+        <li>성범죄·강제추행</li><li>스토킹</li><li>무죄·무혐의·불송치</li></ul></div>
       <div class="card"><h3>노동·산재</h3><ul>
         <li>산재·중대재해·산업안전</li><li>국가유공자·공무상재해</li><li>부당해고·직장 내 괴롭힘</li></ul></div>
     </div>
@@ -370,7 +372,7 @@
     <div class="head">
       <p class="eyebrow">LATEST</p>
       <h2>최신 판례 · 뉴스</h2>
-      <p class="sub">새로 나온 판례와 뉴스, 직접 쓴 글을 정리해 소개합니다.</p>
+      <p class="sub">새로 나온 판례와 뉴스를 소개합니다. 위 판례 해설에 실린 글은 여기에 다시 싣지 않습니다.</p>
     </div>
     <div class="grid g3" id="latest-list"><p class="empty">불러오는 중입니다…</p></div>
     <p class="more" id="latest-more" hidden><button type="button" class="morebtn">더 보기</button></p>
@@ -463,12 +465,11 @@
 </div>
 
 <script>
-/* 최신 판례·뉴스: latest.txt 를 읽어 카드로 보여 줍니다.
-   한 줄 형식:  날짜 | 구분 | 제목 | 링크(없어도 됨) | 한 줄 설명(없어도 됨)
-   # 로 시작하는 줄과 빈 줄은 무시합니다. 수정 방법은 「최신판례_추가_방법.md」 참고. */
+/* 관리자 글: latest.json 을 읽어 게시 위치(board)별로 카드를 넣습니다.
+   board = latest(최신 판례·뉴스) | results(승소사례) | cases(판례 해설) | media(기고·강의·기사)
+   최신 판례·뉴스에는 다른 칸에 이미 있는 글(같은 링크·같은 제목)을 다시 보여 주지 않습니다. */
 (function () {
   var box = document.getElementById('latest-list');
-  if (!box) return;
   var more = document.getElementById('latest-more');
   var btn = more ? more.querySelector('button') : null;
   var PAGE = 9, items = [], shown = 0;
@@ -479,14 +480,17 @@
     if (text) n.textContent = text;
     return n;
   }
+  function norm(s) { return (s || '').replace(/\s+/g, '').replace(/[^\w가-힣]/g, '').toLowerCase(); }
+  function normLink(u) { return (u || '').replace(/^https?:\/\/(m\.)?/i, '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase(); }
+
   function card(it) {
     var hasLink = /^https?:\/\//i.test(it.link);
-    var wholeLink = hasLink && !it.body;           // 본문이 있는 글은 카드 전체를 링크로 만들지 않음
+    var wholeLink = hasLink && !it.body;
     var a = el(wholeLink ? 'a' : 'div', 'post');
     if (wholeLink) { a.href = it.link; a.target = '_blank'; a.rel = 'noopener'; }
     a.appendChild(el('span', 'tag', it.type || '소식'));
     a.appendChild(el('b', '', it.title));
-    if (it.summary) a.appendChild(el('small', '', it.summary));
+    if (it.summary) a.appendChild(el(it.board === 'results' ? 'p' : 'small', '', it.summary));
     if (it.body) {
       var d = el('details', 'body');
       d.appendChild(el('summary', '', '글 전체 보기'));
@@ -501,6 +505,35 @@
     a.appendChild(el('small', 'date', it.date));
     return a;
   }
+
+  // 다른 칸(승소사례·판례 해설·기고)에 이미 있는 글 목록
+  var seenLinks = {}, seenTitles = {};
+  function remember(sel) {
+    document.querySelectorAll(sel).forEach(function (a) {
+      if (a.href) seenLinks[normLink(a.href)] = 1;
+      var b = a.querySelector('b'); if (b) seenTitles[norm(b.textContent)] = 1;
+    });
+  }
+  function dup(it) {
+    return (it.link && seenLinks[normLink(it.link)]) || seenTitles[norm(it.title)];
+  }
+
+  function placeBoards(list) {
+    ['results', 'cases', 'media'].forEach(function (b) {
+      var sec = document.getElementById(b);
+      var grid = sec && sec.querySelector('.grid');
+      if (!grid) return;
+      var mine = list.filter(function (it) { return it.board === b; });
+      remember('#' + b + ' a.post');                       // 자동·수동 카드 먼저 기억
+      mine.slice().reverse().forEach(function (it) {
+        if (dup(it)) return;                                  // 같은 칸 안 중복도 건너뜀
+        grid.insertBefore(card(it), grid.firstChild);
+        if (it.link) seenLinks[normLink(it.link)] = 1;
+        seenTitles[norm(it.title)] = 1;
+      });
+    });
+  }
+
   function render() {
     var end = Math.min(shown + PAGE, items.length);
     for (; shown < end; shown++) box.appendChild(card(items[shown]));
@@ -513,15 +546,11 @@
       if (!line || line.charAt(0) === '#') return;
       var p = line.split('|').map(function (s) { return s.trim(); });
       if (p.length < 3 || !p[2]) return;
-      out.push({
-        date: p[0].replace(/\./g, '-').replace(/-$/, ''),
-        type: p[1], title: p[2], link: p[3] || '', summary: p.slice(4).join(' | ')
-      });
+      out.push({ board: 'latest', date: p[0].replace(/\./g, '-').replace(/-$/, ''),
+        type: p[1], title: p[2], link: p[3] || '', summary: p.slice(4).join(' | ') });
     });
-    out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     return out;
   }
-
   function load(url, asJson) {
     return fetch(url + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
@@ -529,14 +558,19 @@
     });
   }
   load('latest.json', true)
-    .catch(function () { return load('latest.txt', false).then(parse); })   // json 이 없으면 txt 로
+    .catch(function () { return load('latest.txt', false).then(parse); })
     .then(function (list) {
-      items = list;
+      list.forEach(function (it) { if (!it.board) it.board = 'latest'; });
+      list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      placeBoards(list);
+      items = list.filter(function (it) { return it.board === 'latest' && !dup(it); });
+      if (!box) return;
       box.textContent = '';
       if (!items.length) { box.appendChild(el('p', 'empty', '곧 최신 판례와 뉴스를 소개해 드리겠습니다.')); return; }
       render();
     })
     .catch(function () {
+      if (!box) return;
       box.textContent = '';
       box.appendChild(el('p', 'empty', '최신 판례와 뉴스는 위의 판례 해설에서 확인하실 수 있습니다.'));
     });
