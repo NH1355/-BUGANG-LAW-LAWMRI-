@@ -3,97 +3,236 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>법률사무소 부강 | 박행남 변호사 - 의료·보험·손해배상·형사·노동산재</title>
-<meta name="description" content="부산 법률사무소 부강 박행남 변호사. 의료, 보험, 손해배상, 형사, 노동·산재 분야를 판결 원문에 근거해 해설하고 대응합니다.">
+<title>법률사무소 부강(阜江) | 의료·보험·손해배상·형사·노동산재</title>
+<meta name="description" content="부산 법률사무소 부강. 의료, 보험, 손해배상, 형사, 노동·산재 분야를 판결 원문에 근거해 해설하고 대응합니다.">
+<link rel="icon" type="image/png" href="assets/favicon_G.png">
+<link rel="apple-touch-icon" href="assets/emblem_G.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="법률사무소 부강(阜江)">
+<meta property="og:description" content="의료·보험·손해배상·형사·노동산재, 판결 원문에 근거해 대응합니다.">
+<meta property="og:image" content="https://nh1355.github.io/-BUGANG-LAW-LAWMRI-/assets/logo_G.jpg">
 <style>
   :root{
-    --navy:#14233f; --navy2:#1d3560; --gold:#a8873f; --gold-soft:#f4ecd8;
-    --ink:#1f2933; --muted:#5f6b7a; --line:#e3e7ee; --bg:#f7f8fb; --white:#fff;
+    --navy:#0f1f3a; --navy2:#1a3258; --navy3:#243f6b;
+    --gold:#b08d57; --gold-dark:#8a6c3b; --gold-soft:#f3ebdb;
+    --orange:#ff9a3d;
+    --ink:#1b2430; --text:#364152; --muted:#5d6a7c;
+    --line:#e4e0d6; --ivory:#faf8f4; --white:#fff;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Batang","Times New Roman",serif;
+    --sans:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    --shadow:0 1px 2px rgba(15,31,58,.05),0 8px 24px rgba(15,31,58,.06);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--white);line-height:1.7;font-size:16px}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased;word-break:keep-all}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header.top{position:sticky;top:0;z-index:20;background:rgba(20,35,63,.97);color:#fff}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .brand{font-weight:700;letter-spacing:.02em;text-decoration:none}
-  .brand span{color:#ff9a3d;margin-left:8px;font-weight:600;font-size:.95em;letter-spacing:.08em}
-  nav a{color:#dbe2ef;text-decoration:none;margin-left:20px;font-size:.95rem}
-  nav a:hover{color:#fff}
-  .hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:88px 0 80px}
-  .hero h1{font-size:clamp(1.7rem,4.2vw,2.6rem);line-height:1.35;margin:0 0 16px;font-weight:700}
-  .hero p{margin:0 0 28px;color:#cdd6e6;max-width:640px}
-  .btn{display:inline-block;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem;margin:0 10px 10px 0}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- 상단 ---------- */
+  header.top{position:sticky;top:0;z-index:30;background:rgba(15,31,58,.97);backdrop-filter:blur(6px);border-bottom:1px solid rgba(176,141,87,.45)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.2rem;letter-spacing:.02em;color:#fff;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--orange);font-weight:600;margin-left:2px}
+  .brand{display:inline-flex;align-items:center;gap:11px}
+  .brand img{width:38px;height:38px;border-radius:50%;display:block;flex:none;box-shadow:0 0 0 1px rgba(176,141,87,.55)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:64px;align-items:center}
+  .hero .hero-grid h1{font-size:clamp(1.8rem,2.9vw,2.2rem)}
+  .hero .hero-grid .terms span:not(:last-child)::after{margin:0 .3em}
+  .hero-logo{margin:0;padding:10px;background:#07101e;border:1px solid rgba(176,141,87,.65);box-shadow:0 28px 64px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.04)}
+  .hero-logo img{display:block;width:100%;height:auto}
+  .hero-logo figcaption{font-family:var(--serif);text-align:center;color:#e9d3a6;font-size:1.4rem;font-weight:700;letter-spacing:.06em;color:#f2dfb4;padding:16px 0 8px}
+  nav.tabs{display:flex;align-items:center;justify-content:center;gap:2px;flex:1;min-width:0}
+  nav.tabs a{position:relative;color:#cfd8ea;text-decoration:none;font-size:.93rem;padding:10px 12px;white-space:nowrap;transition:color .15s}
+  nav.tabs a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+  nav.tabs a:hover,nav.tabs a.on{color:#fff}
+  nav.tabs a:hover::after,nav.tabs a.on::after{transform:scaleX(1)}
+  a.cta{border:1px solid var(--gold);color:#f3e3c3;white-space:nowrap;text-decoration:none;font-size:.93rem;padding:9px 18px;border-radius:4px;transition:.15s}
+  a.cta:hover{background:var(--gold);color:#fff}
+
+  /* ---------- 첫 화면 ---------- */
+  .hero{position:relative;color:#fff;padding:104px 0 112px;background:
+      radial-gradient(900px 420px at 85% -10%,rgba(176,141,87,.28),transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%)}
+  .hero .eyebrow{font-size:.8rem;letter-spacing:.28em;color:var(--gold);font-weight:600;margin:0 0 22px}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.4;margin:0 0 14px;letter-spacing:-.01em}
+  .hero .terms span{display:inline-block;white-space:nowrap}
+  .hero .terms span:not(:last-child)::after{content:"·";color:var(--gold);margin:0 .42em}
+  .hero h1 em{display:block;font-style:normal;color:#e9d3a6;font-size:.62em;font-weight:500;margin-top:14px;letter-spacing:0}
+  .hero .rule{width:64px;height:3px;background:var(--gold);margin:26px 0}
+  .hero p.lead{margin:0 0 34px;color:#d3dbea;max-width:620px;font-size:1.05rem}
+  .btn{display:inline-block;padding:14px 26px;border-radius:4px;text-decoration:none;font-weight:600;font-size:.98rem;margin:0 10px 12px 0;transition:.15s}
   .btn.gold{background:var(--gold);color:#fff}
-  .btn.line{border:1px solid #9fb0cf;color:#fff}
-  section{padding:68px 0}
-  section.alt{background:var(--bg)}
-  h2{font-size:1.6rem;margin:0 0 8px;color:var(--navy)}
-  h2+.sub{color:var(--muted);margin:0 0 32px}
-  .grid{display:grid;gap:18px}
-  .g5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  .card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px}
-  .card h3{margin:0 0 10px;font-size:1.05rem;color:var(--navy)}
-  .card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
-  .card li{margin:3px 0}
-  .tag{display:inline-block;font-size:.75rem;background:var(--gold-soft);color:#7a5f22;padding:2px 9px;border-radius:99px;margin-bottom:10px}
-  .post{display:block;text-decoration:none;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-  .post:hover{border-color:var(--gold)}
-  .post b{display:block;color:var(--navy);margin-bottom:6px;font-size:1rem;line-height:1.5}
-  .post small{color:var(--muted)}
-  .case{border-left:4px solid var(--gold)}
-  .case p{margin:6px 0 10px;color:var(--muted);font-size:.93rem}
-  .more{margin-top:26px}
-  .grp{margin:30px 0 14px;font-size:1.05rem;color:var(--navy2)}
+  .btn.gold:hover{background:var(--gold-dark)}
+  .btn.line{border:1px solid rgba(255,255,255,.55);color:#fff}
+  .btn.line:hover{background:rgba(255,255,255,.12)}
+
+  /* ---------- 신뢰 정보 ---------- */
+  .trust{margin-top:-72px;position:relative;z-index:2}
+  .trust .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));background:var(--white);border-radius:6px;box-shadow:0 12px 40px rgba(15,31,58,.16);border-top:3px solid var(--gold)}
+  .trust .item{padding:26px 22px;border-right:1px solid var(--line)}
+  .trust .item:last-child{border-right:0}
+  .trust .item:only-child{text-align:center}
+  .trust b{display:block;font-family:var(--serif);color:var(--navy);font-size:1.05rem;margin-bottom:4px}
+  .trust span{color:var(--muted);font-size:.9rem;line-height:1.6;display:block}
+
+  /* ---------- 공통 섹션 ---------- */
+  section{padding:96px 0}
+  section.alt{background:var(--ivory)}
+  .head{margin-bottom:44px;max-width:720px}
+  .head .eyebrow{font-size:.78rem;letter-spacing:.26em;color:var(--gold-dark);font-weight:700;margin:0 0 10px}
+  h2{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.4;margin:0;color:var(--navy);letter-spacing:-.01em}
+  h2::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:18px}
+  .head .sub{margin:16px 0 0;color:var(--muted);font-size:1rem}
+  .grid{display:grid;gap:22px}
+  .g5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+  /* 업무분야 */
+  .card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:26px 24px;box-shadow:var(--shadow)}
+  .card h3{font-family:var(--serif);margin:0 0 14px;font-size:1.15rem;color:var(--navy)}
+  .card ul{margin:0;padding:0;list-style:none}
+  .card li{font-size:.95rem;color:var(--text);padding:8px 0;border-top:1px solid #efece4;line-height:1.5}
+  .card li:first-child{border-top:0;padding-top:0}
+
+  /* 글 카드 (자동 갱신 영역 공통: a.post, b, small, span.tag) */
+  .post{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--white);border:1px solid var(--line);border-radius:4px;padding:22px 22px 20px;box-shadow:var(--shadow);transition:.18s;position:relative}
+  .post:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 14px 32px rgba(15,31,58,.12)}
+  .post b{font-family:var(--serif);color:var(--navy);font-size:1.02rem;line-height:1.55;font-weight:700}
+  .post small{color:var(--muted);font-size:.9rem;line-height:1.7}
+  .post p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.7}
+  .post .go{margin-top:auto;padding-top:6px;color:var(--gold-dark);font-size:.88rem;font-weight:600}
+  .post.case{border-left:4px solid var(--gold)}
+  .tag{align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.04em;background:var(--gold-soft);color:var(--gold-dark);padding:3px 10px;border-radius:2px}
+  .grp{font-family:var(--serif);margin:46px 0 18px;font-size:1.12rem;color:var(--navy2);display:flex;align-items:center;gap:12px}
+  .grp::after{content:"";flex:1;height:1px;background:var(--line)}
   .grp:first-of-type{margin-top:0}
-  .profile{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  @media(max-width:720px){.profile{grid-template-columns:1fr} nav a{margin-left:12px;font-size:.85rem}}
-  .profile h3{margin:0 0 8px;color:var(--navy)}
-  .profile ul{margin:0 0 20px;padding-left:18px}
-  .contact{background:var(--navy);color:#fff}
+  .more{margin-top:34px;font-size:.95rem}
+  .more a{color:var(--navy2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
+  .more a:hover{color:var(--gold-dark)}
+  .post small.date{margin-top:auto;color:var(--gold-dark);font-size:.82rem;font-weight:600;letter-spacing:.02em}
+  div.post{cursor:default}
+  div.post:hover{transform:none;border-color:var(--line);box-shadow:var(--shadow)}
+  .empty{color:var(--muted);margin:0}
+  .post details.body{margin-top:4px;border-top:1px solid #efece4;padding-top:10px}
+  .post details summary{cursor:pointer;color:var(--gold-dark);font-weight:600;font-size:.9rem}
+  .post details .text{white-space:pre-line;margin-top:10px;font-size:.95rem;line-height:1.85;color:var(--text)}
+  .post a.go{margin-top:6px;color:var(--gold-dark);font-size:.88rem;font-weight:600;text-decoration:none}
+  .morebtn{font:inherit;font-weight:600;color:var(--navy2);background:#fff;border:1px solid var(--gold);padding:11px 26px;border-radius:4px;cursor:pointer}
+  .morebtn:hover{background:var(--gold);color:#fff}
+  #latest-more{text-align:center}
+
+  /* 변호사 소개 */
+  .person{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:34px 32px;box-shadow:var(--shadow)}
+  .person .role{font-size:.78rem;letter-spacing:.2em;color:var(--gold-dark);font-weight:700;margin:0 0 6px}
+  .person h3{font-family:var(--serif);font-size:1.5rem;margin:0 0 4px;color:var(--navy)}
+  .person .en{color:var(--muted);font-size:.88rem;margin:0 0 20px}
+  .person ul{margin:0;padding:0;list-style:none}
+  .person li{position:relative;padding:10px 0 10px 20px;border-top:1px solid #efece4;font-size:.96rem;line-height:1.65}
+  .person li::before{content:"";position:absolute;left:0;top:20px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+
+  .books{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .books li{background:var(--navy);color:#fff;border-radius:4px;padding:24px 22px;font-family:var(--serif);font-size:1rem;line-height:1.6;border-bottom:3px solid var(--gold)}
+
+  /* 상담 */
+  .contact{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+  .contact .head .eyebrow{color:var(--gold)}
   .contact h2{color:#fff}
-  .contact h2+.sub{color:#b8c4dc}
-  .contact .box{background:rgba(255,255,255,.07);border-radius:10px;padding:26px;max-width:560px}
-  .contact .box p{margin:6px 0}
-  .contact small{display:block;margin-top:14px;color:#b8c4dc}
-  footer{background:#0e1829;color:#9aa8c0;font-size:.85rem;padding:28px 0}
-  footer p{margin:4px 0}
+  .contact .sub{color:#c3cde2}
+  .contact .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+  .contact .panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:32px}
+  .contact .tel{font-family:var(--serif);font-size:1.7rem;line-height:1.5;margin:6px 0 18px;color:#fff}
+  .contact .tel a{text-decoration:none}
+  .contact dl{margin:0}
+  .contact dt{font-size:.78rem;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-top:18px}
+  .contact dd{margin:4px 0 0;color:#e8edf7}
+  .contact small{display:block;margin-top:22px;color:#aebbd4;line-height:1.7}
+
+  footer{background:#0a1528;color:#94a3bd;font-size:.88rem;padding:44px 0 90px}
+  footer .name{font-family:var(--serif);color:#fff;font-size:1.05rem;margin:0 0 10px}
+  footer .name span{color:var(--orange)}
+  footer .name{display:flex;align-items:center;gap:10px}
+  footer .name img{width:30px;height:30px;border-radius:50%;flex:none}
+  footer p{margin:6px 0;line-height:1.75}
+
+  /* 모바일 하단 상담 바 */
+  .mbar{display:none}
+
+  @media(max-width:860px){
+    body{font-size:16px}
+    html{scroll-padding-top:118px}
+    header.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:0}
+    .brand{font-size:1.1rem}
+    a.cta{padding:7px 14px}
+    nav.tabs{order:3;flex:0 0 calc(100% + 48px);justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:8px -24px 0;padding:0 14px;border-top:1px solid rgba(255,255,255,.1)}
+    nav.tabs::-webkit-scrollbar{display:none}
+    nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+    .hero .btn.chat{display:none}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-logo{display:none}
+    .brand img{width:32px;height:32px}
+    nav.tabs a{padding:12px 11px;font-size:.9rem}
+    .hero{padding:72px 0 84px}
+    .trust .row{grid-template-columns:1fr 1fr}
+    .trust .item{border-bottom:1px solid var(--line)}
+    .trust .item:nth-child(2n){border-right:0}
+    .trust .item:nth-last-child(-n+2){border-bottom:0}
+    section{padding:68px 0}
+    .contact .cols{grid-template-columns:1fr}
+    .g3,.g2{grid-template-columns:1fr}
+    .person{padding:26px 22px}
+    .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a1528;border-top:1px solid rgba(176,141,87,.5)}
+    .mbar a{color:#fff;text-decoration:none;text-align:center;padding:15px 4px;font-size:.92rem;font-weight:600}
+    .mbar a+a{border-left:1px solid rgba(255,255,255,.14)}
+    .mbar a.call{background:var(--gold)}
+  }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">법률사무소 부강<span>阜江</span></a>
-    <nav>
-      <a href="#areas">업무분야</a>
-      <a href="#results">위임사건 결과</a>
-      <a href="#cases">판례 해설</a>
-      <a href="#profile">변호사 소개</a>
-      <a href="#contact">상담</a>
+    <a class="brand" href="#top"><img src="assets/emblem_G.png" alt="" width="38" height="38">법률사무소 부강<span>(阜江)</span></a>
+    <nav class="tabs" aria-label="바로가기">
+      <a href="#areas" data-t="areas">업무분야</a>
+      <a href="#results" data-t="results">승소사례</a>
+      <a href="#cases" data-t="cases">판례해설</a>
+      <a href="#media" data-t="media">기고</a>
+      <a href="#latest" data-t="latest">최신판례 뉴스</a>
+      <a href="#profile" data-t="profile">변호사 소개</a>
+      <a href="#books" data-t="books">저서</a>
     </nav>
+    <a class="cta" href="#contact">상담 문의</a>
   </div>
 </header>
 
 <main id="top">
 
 <div class="hero">
-  <div class="wrap">
-    <h1>의료 · 보험 · 손해배상 · 형사 · 노동산재<br>판결 원문에 근거해 대응합니다</h1>
-    <p>법률사무소 부강 대표변호사 박행남. 판례를 쉽게 풀어 설명하고, 사건마다 근거를 따져 대응합니다.</p>
+  <div class="wrap hero-grid">
+   <div class="hero-text">
+    <h1><span class="terms"><span>의료</span><span>보험</span><span>손해배상</span><span>형사</span><span>노동산재</span></span>
+      <em>판결 원문에 근거해 대응합니다</em></h1>
+    <div class="rule"></div>
+    <p class="lead">법률사무소 부강 대표변호사 박행남. 판례를 쉽게 풀어 설명하고, 사건마다 근거를 따져 대응합니다.</p>
     <a class="btn gold" href="#contact">상담 문의</a>
-    <a class="btn line" href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener">네이버 톡톡</a>
-    <a class="btn line" href="https://pf.kakao.com/_pQZxlG/chat" target="_blank" rel="noopener">카카오톡 채널</a>
+    <a class="btn line chat" href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener">네이버 톡톡</a>
+    <a class="btn line chat" href="https://pf.kakao.com/_pQZxlG/chat" target="_blank" rel="noopener">카카오톡 채널</a>
     <a class="btn line" href="#cases">판례 해설 보기</a>
+   </div>
+   <figure class="hero-logo"><img src="assets/logo_G.jpg" alt="법률사무소 부강 로고 — 기둥과 방패, 창을 형태로 한 B 문양" width="320" height="314"><figcaption>BugangLawOffice</figcaption></figure>
   </div>
 </div>
 
 <section id="areas">
   <div class="wrap">
-    <h2>업무분야</h2>
-    <div class="grid g5" style="margin-top:28px">
+    <div class="head">
+      <p class="eyebrow">PRACTICE AREAS</p>
+      <h2>업무분야</h2>
+    </div>
+    <div class="grid g5">
       <div class="card"><h3>의료·보건</h3><ul>
         <li>의료사고·의료소송·과실</li><li>의료법·보건·의료형사</li><li>의료·보건·면허(행정)</li><li>약사·제약사·의약품</li><li>여성·복지·보건경영</li><li>문신사법·손해배상</li></ul></div>
       <div class="card"><h3>보험</h3><ul>
@@ -110,38 +249,41 @@
 
 <section id="results" class="alt">
   <div class="wrap">
-    <h2>주요 위임사건 결과</h2>
-    <p class="sub">의뢰인 정보가 드러나지 않도록 비실명화하여 공개한 사례입니다.</p>
+    <div class="head">
+      <p class="eyebrow">CASE RESULTS</p>
+      <h2>주요 위임사건 결과</h2>
+      <p class="sub">의뢰인 정보가 드러나지 않도록 비실명화하여 공개한 사례입니다.</p>
+    </div>
     <div class="grid g3">
       <a class="post case" href="https://blog.naver.com/dearhn/224519868294" target="_blank" rel="noopener">
         <span class="tag">의료 · 형사</span>
         <b>정신병원 환자 사망 업무상과실치사, 의료기관 종사자 4명 무죄 확정 (창원지방법원)</b>
         <p>입원 환자 제압 중 사망 책임으로 기소된 간호사, 간호조무사 등 4명이 모두 무죄를 선고받고 확정된 사건입니다. 사건번호는 의뢰인 보호를 위해 공개하지 않았습니다.</p>
-        <small>네이버 블로그에서 전문 보기 →</small>
+        <span class="go">네이버 블로그에서 전문 보기 →</span>
       </a>
       <a class="post case" href="https://blog.naver.com/dearhn/224503613353" target="_blank" rel="noopener">
         <span class="tag">보험 · 백내장</span>
         <b>백내장 보험금, 2심도 승소했습니다 (항소심)</b>
         <p>백내장 보험금 소송 항소심 사례입니다.</p>
-        <small>네이버 블로그에서 전문 보기 →</small>
+        <span class="go">네이버 블로그에서 전문 보기 →</span>
       </a>
       <a class="post case" href="https://blog.naver.com/PostList.naver?blogId=dearhn&amp;categoryNo=14" target="_blank" rel="noopener">
         <span class="tag">보험 · 백내장</span>
         <b>백내장 수술 입원치료 필요성 불인정, 보험금 거절은 위법 (부산지방법원)</b>
         <p>의료기록 감정 결과를 바탕으로 입원치료의 필요성이 인정된 사례입니다. 상대방이 항소하지 않아 확정되었습니다.</p>
-        <small>네이버 블로그 「주요 위임사건 결과」에서 보기 →</small>
+        <span class="go">네이버 블로그 「주요 위임사건 결과」에서 보기 →</span>
       </a>
       <a class="post case" href="https://blog.naver.com/dearhn/224516754211" target="_blank" rel="noopener">
         <span class="tag">의료사고 · 손해배상</span>
         <b>입원 중 휠체어 낙상 뒤 사지마비, 의료사고 손해배상 소송은 어떻게 마무리되었을까</b>
         <p>환자를 대리해 진행한 의료사고 손해배상 소송 사례입니다.</p>
-        <small>네이버 블로그에서 전문 보기 →</small>
+        <span class="go">네이버 블로그에서 전문 보기 →</span>
       </a>
       <a class="post case" href="https://blog.naver.com/dearhn/224206851948" target="_blank" rel="noopener">
         <span class="tag">의료사고 · 산부인과</span>
         <b>산부인과 의료사고 위임 승소 판례 소개, 분만 중 제대탈출 과실 인정 사건</b>
         <p>분만 중 제대탈출에 대한 과실이 인정된 사례입니다.</p>
-        <small>네이버 블로그에서 전문 보기 →</small>
+        <span class="go">네이버 블로그에서 전문 보기 →</span>
       </a>
       <!-- 새 글은 아래 자동 영역에 매일 반영됩니다(발행 후 2일 뒤). 위의 수동 카드와 겹치는 글은 건너뜁니다. -->
       <!-- AUTO:RESULTS:START -->
@@ -153,19 +295,22 @@
 
 <section id="cases">
   <div class="wrap">
-    <h2>판례 해설</h2>
-    <p class="sub">각 글은 핵심 3줄, 사안의 개요, 쟁점, 법원의 판단, 실무 순서로 구성됩니다.</p>
+    <div class="head">
+      <p class="eyebrow">CASE LAW COMMENTARY</p>
+      <h2>판례 해설</h2>
+      <p class="sub">각 글은 핵심 3줄, 사안의 개요, 쟁점, 법원의 판단, 실무 순서로 구성됩니다.</p>
+    </div>
     <h3 class="grp">구글 블로그 판례 해설</h3>
     <div class="grid g3">
       <!-- AUTO:GOOGLE:START -->
-      <a class="post" href="https://lawmri.blogspot.com/2026/12/202449339.html" target="_blank" rel="noopener"><b>예방접종 피해보상, 일시보상금 받은 뒤 진료비도 청구할 수 있을까 (대법원 2024두49339)</b><small>예방접종 피해보상, 일시보상금 받은 뒤 진료비도 청구할 수 있을까 (대법원 2024두49339) 핵심 3줄쟁점: 장애 일시보상금을 받으면 진료비…</small></a>
-      <a class="post" href="https://lawmri.blogspot.com/2026/12/20238341.html" target="_blank" rel="noopener"><b>진료기록부 허위작성, 간호기록 거짓 기재에 병원 운영자도 처벌될까 (대법원 2023도8341)</b><small>진료기록부 허위작성, 간호기록 거짓 기재에 병원 운영자도 처벌될까 (대법원 2023도8341) 핵심 3줄쟁점: 직원의 기록 거짓 작성에 사용자도…</small></a>
-      <a class="post" href="https://lawmri.blogspot.com/2026/12/202516747.html" target="_blank" rel="noopener"><b>마약류관리법 위반 처벌, 의사가 대금 받고 한 프로포폴 투약도 매매에 해당할까 (대법원 2025도16747)</b><small>마약류관리법 위반 처벌, 의사가 대금 받고 한 프로포폴 투약도 매매에 해당할까 (대법원 2025도16747) 의사가 업무 외의 목적으로 돈을 받…</small></a>
-      <a class="post" href="https://lawmri.blogspot.com/2026/12/20031684.html" target="_blank" rel="noopener"><b>업무정지 처분 기간이 지나면 취소소송 못 할까, 병원 사업정지와 가중처분 (대법원 2003두1684)</b><small>업무정지 처분 기간이 지나면 취소소송 못 할까, 병원 사업정지와 가중처분 (대법원 2003두1684) 쟁점 정지기간이 지난 처분도 취소를 구할…</small></a>
-      <a class="post" href="https://lawmri.blogspot.com/2026/12/2025504.html" target="_blank" rel="noopener"><b>한의사 리도카인 판례, 매선 시술 통증 줄이려 주사해도 의료법 위반일까 (서울동부지법 2025고정504)</b><small>한의사 리도카인 판례, 매선 시술 통증 줄이려 주사해도 의료법 위반일까 (서울동부지법 2025고정504) 핵심 3줄쟁점: 한의사의 리도카인·덱사…</small></a>
-      <a class="post" href="https://lawmri.blogspot.com/2026/12/6-202455723.html" target="_blank" rel="noopener"><b>장기요양급여비용 환수, 위생원 없는 요양원 6억 원대 처분 적법할까 (대법원 2024두55723)</b><small>장기요양급여비용 환수, 위생원 없는 요양원 6억 원대 처분 적법할까 (대법원 2024두55723) 핵심 3줄쟁점: 개인 의류를 요양원 안에서 빨…</small></a>
-      <a class="post" href="https://lawmri.blogspot.com/2026/12/201659010.html" target="_blank" rel="noopener"><b>직장 내 괴롭힘·업무 스트레스 산재 인정 기준은? 우울증 사망 판례 (대법원 2016두59010)</b><small>직장 내 괴롭힘·업무 스트레스 산재 인정 기준은? 우울증 사망 판례 (대법원 2016두59010) 핵심 3줄쟁점: 업무 스트레스로 생긴 우울증과…</small></a>
-      <a class="post" href="https://lawmri.blogspot.com/2026/12/202650865.html" target="_blank" rel="noopener"><b>소방관 희귀 암 공무원 산재, 의학적 근거 부족해도 공무상 재해 인정될까 (서울행법 2026구합50865)</b><small>소방관 희귀 암 공무원 산재, 의학적 근거 부족해도 공무상 재해 인정될까 (서울행법 2026구합50865) 핵심 3줄쟁점: 약 27년 근무한 소…</small></a>
+      <a class="post" href="https://lawmri.blogspot.com/2026/12/202449339.html" target="_blank" rel="noopener"><b>예방접종 피해보상, 일시보상금 받은 뒤 진료비도 청구할 수 있을까 (대법원 2024두49339)</b><small>쟁점: 장애 일시보상금을 받으면 진료비는 전부 끊기는지결론: 지급 전 진료비와 이후 적극적 치료비는 제한되지 않음실무: 치료 시점과 치료 성격을…</small></a>
+      <a class="post" href="https://lawmri.blogspot.com/2026/12/20238341.html" target="_blank" rel="noopener"><b>진료기록부 허위작성, 간호기록 거짓 기재에 병원 운영자도 처벌될까 (대법원 2023도8341)</b><small>쟁점: 직원의 기록 거짓 작성에 사용자도 처벌되는가결론: 주의·감독을 게을리했다면 양벌규정 적용실무 포인트: 교육과 대체인력 등 실제 조치가 중…</small></a>
+      <a class="post" href="https://lawmri.blogspot.com/2026/12/202516747.html" target="_blank" rel="noopener"><b>마약류관리법 위반 처벌, 의사가 대금 받고 한 프로포폴 투약도 매매에 해당할까 (대법원 2025도16747)</b><small>의사가 업무 외의 목적으로 돈을 받고 환자에게 향정신성의약품을 주사했다면, 마약류관리법 위반 처벌에서 그 행위를 투약으로 볼지 매매로 볼지가 이…</small></a>
+      <a class="post" href="https://lawmri.blogspot.com/2026/12/20031684.html" target="_blank" rel="noopener"><b>업무정지 처분 기간이 지나면 취소소송 못 할까, 병원 사업정지와 가중처분 (대법원 2003두1684)</b><small>정지기간이 지난 처분도 취소를 구할 수 있는가결론 가중처분 우려가 현실적이면 가능합니다실무 며칠짜리 처분도 90일 안에 검토가 필요합니다 업무정…</small></a>
+      <a class="post" href="https://lawmri.blogspot.com/2026/12/2025504.html" target="_blank" rel="noopener"><b>한의사 리도카인 판례, 매선 시술 통증 줄이려 주사해도 의료법 위반일까 (서울동부지법 2025고정504)</b><small>쟁점: 한의사의 리도카인·덱사메타손 주사가 면허 밖 행위인가결론: 1심은 면허 범위 밖으로 보고 벌금 150만 원 선고실무 포인트: 보조 목적·…</small></a>
+      <a class="post" href="https://lawmri.blogspot.com/2026/12/6-202455723.html" target="_blank" rel="noopener"><b>장기요양급여비용 환수, 위생원 없는 요양원 6억 원대 처분 적법할까 (대법원 2024두55723)</b><small>쟁점: 개인 의류를 요양원 안에서 빨아도 세탁물을 전부 맡긴 것인지결론: 특별한 사정이 없으면 전량 위탁으로 볼 수 없다(파기환송)실무: 부정청…</small></a>
+      <a class="post" href="https://lawmri.blogspot.com/2026/12/201659010.html" target="_blank" rel="noopener"><b>직장 내 괴롭힘·업무 스트레스 산재 인정 기준은? 우울증 사망 판례 (대법원 2016두59010)</b><small>쟁점: 업무 스트레스로 생긴 우울증과 사망의 인과관계결론: 상당인과관계를 인정할 수 있다(파기환송)실무: 증세 변화와 업무 외 요인을 자료로 정…</small></a>
+      <a class="post" href="https://lawmri.blogspot.com/2026/12/202650865.html" target="_blank" rel="noopener"><b>소방관 희귀 암 공무원 산재, 의학적 근거 부족해도 공무상 재해 인정될까 (서울행법 2026구합50865)</b><small>쟁점: 약 27년 근무한 소방공무원의 파터팽대부암이 공무와 상당인과관계가 있는가결론: 상당인과관계 인정, 공무상 요양 불승인 처분은 위법(1심,…</small></a>
       <!-- AUTO:GOOGLE:END -->
     </div>
     <h3 class="grp">네이버 블로그 최신 글</h3>
@@ -180,19 +325,60 @@
       <!-- AUTO:NAVER:END -->
     </div>
     <p class="more">
-      <a href="https://lawmri.blogspot.com" target="_blank" rel="noopener">구글 블로그 전체 글 →</a> &nbsp;·&nbsp;
+      <a href="https://lawmri.blogspot.com" target="_blank" rel="noopener">구글 블로그 전체 글 →</a> &nbsp;&nbsp;
       <a href="https://blog.naver.com/dearhn" target="_blank" rel="noopener">네이버 블로그 전체 글 →</a>
     </p>
   </div>
 </section>
 
+<section id="media" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">MEDIA &amp; LECTURES</p>
+      <h2>기고 · 강의 · 기사</h2>
+      <p class="sub">기고문과 강의·특강, 관련 기사를 소개합니다.</p>
+    </div>
+    <div class="grid g3">
+      <a class="post" href="https://blog.naver.com/dearhn/224479642192" target="_blank" rel="noopener"><span class="tag">강의</span><b>의료분쟁 예방·대응 한자리에, 의협·의료배상공제조합 온라인 연수교육 출강</b><small class="date">2026. 11.</small></a>
+      <a class="post" href="https://blog.naver.com/dearhn/224429690232" target="_blank" rel="noopener"><span class="tag">강의</span><b>개정 의료분쟁조정법, 병원이 8개월 안에 준비할 7가지와 주의할 점 (부울경 원무관리자 특강)</b><small class="date">2026. 10.</small></a>
+      <a class="post" href="https://blog.naver.com/dearhn/223885598398" target="_blank" rel="noopener"><span class="tag">강의</span><b>진정내시경 후 발생한 의료사고 대처 (대한외과학회 강의, 부산 벡스코)</b><small class="date">2025. 6.</small></a>
+      <a class="post" href="https://blog.naver.com/dearhn/224419621640" target="_blank" rel="noopener"><span class="tag">기고</span><b>불법 의료광고와 거짓 후기, 의료기관이 주의할 점 (보건뉴스 기고)</b><small class="date">2026. 8.</small></a>
+      <a class="post" href="https://blog.naver.com/dearhn/224102019104" target="_blank" rel="noopener"><span class="tag">기고</span><b>순환기내과 의료분쟁의 특수성 (한국의료분쟁조정중재원 의료사고예방 소식지 32호 기고)</b><small class="date">2025. 12.</small></a>
+      <a class="post" href="https://blog.naver.com/dearhn/224077475158" target="_blank" rel="noopener"><span class="tag">기고</span><b>‘동의 없는 녹음’ 환자·의료기관 법적 위험 못 피한다 (기고문)</b><small class="date">2025. 11.</small></a>
+      <a class="post" href="https://blog.naver.com/dearhn/224499204248" target="_blank" rel="noopener"><span class="tag">기사</span><b>의료배상공제조합 ‘의료 분쟁 예방 정보’ 다룬 온라인 교육 마무리 (기사 공유)</b><small class="date">2026. 12.</small></a>
+      <!-- 새 글은 아래 자동 영역에 매일 반영됩니다(네이버 「방송·강의·기고·학회」 카테고리, [공유] 글). 위의 수동 카드와 겹치는 글은 건너뜁니다. -->
+      <!-- AUTO:MEDIA:START -->
+      <a class="post" href="https://blog.naver.com/dearhn/224516671425" target="_blank" rel="noopener"><span class="tag">기사</span><b>[공유] 허리 수술 뒤 5시간 만에 사망…법원 &quot;병원 1억 2천만원 배상하라&quot;</b></a>
+      <!-- AUTO:MEDIA:END -->
+    </div>
+    <p class="more"><a href="https://blog.naver.com/PostList.naver?blogId=dearhn&amp;categoryNo=7" target="_blank" rel="noopener">네이버 블로그에서 기고·강의·기사 더 보기 →</a></p>
+  </div>
+</section>
+
+<section id="latest">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">LATEST</p>
+      <h2>최신 판례 · 뉴스</h2>
+      <p class="sub">새로 나온 판례와 뉴스, 직접 쓴 글을 정리해 소개합니다.</p>
+    </div>
+    <div class="grid g3" id="latest-list"><p class="empty">불러오는 중입니다…</p></div>
+    <p class="more" id="latest-more" hidden><button type="button" class="morebtn">더 보기</button></p>
+  </div>
+</section>
+
 <section id="profile" class="alt">
   <div class="wrap">
-    <h2>변호사 소개</h2>
-    <p class="sub">법률사무소 부강 · 박행남 대표변호사, 김현아 변호사</p>
-    <div class="profile">
-      <div>
-        <h3>박행남 대표변호사 (LAW MRI)</h3>
+    <div class="head">
+      <p class="eyebrow">ATTORNEYS</p>
+      <h2>변호사 소개</h2>
+      <p class="sub">법률사무소 부강 박행남 대표변호사, 김현아 변호사</p>
+    </div>
+    <div class="grid g2">
+      <div class="person">
+        <p class="role">REPRESENTATIVE ATTORNEY</p>
+        <h3>박행남 대표변호사</h3>
+        <p class="en">LAW MRI</p>
         <ul>
           <li>사법시험 제42회, 공인노무사 제8회 합격, 사법연수원 제32기 수료</li>
           <li>부산대학교 법학과 박사과정 수료, 하버드 로스쿨 PIL 과정 이수</li>
@@ -200,8 +386,10 @@
           <li>부산대학교 법학전문대학원·부산가톨릭대학교 병원경영학과 겸임교수, 부산지방검찰청 형사조정위원, 법무법인 청해 구성원 변호사 역임</li>
         </ul>
       </div>
-      <div>
+      <div class="person">
+        <p class="role">ATTORNEY</p>
         <h3>김현아 변호사</h3>
+        <p class="en">&nbsp;</p>
         <ul>
           <li>동아대학교 법과대학 국제법무학과, 동아대학교 법학전문대학원 졸업, 변호사시험 제4회 합격</li>
           <li>현재 법률사무소 부강 변호사, 경상남도경찰청 경찰수사 심의위원회 위원, 부산서부경찰서 경미범죄 심사위원회 위원, 부산지방법원 국선변호인</li>
@@ -209,14 +397,14 @@
         </ul>
       </div>
     </div>
-    <h3 class="grp" style="margin-top:34px">저서</h3>
-    <ul class="books">
+    <h3 class="grp" id="books" style="margin-top:60px">저서</h3>
+    <ul class="books" data-spy="books">
       <li>『스토킹, 어디부터 범죄인가?』 (박행남·김현아 공저, 부크크, 2026. 12.)</li>
       <li>『판례중심 의료법』 (박행남, 2026)</li>
       <li>『판례중심 의료광고법』 (제2판, 2026, 박행남, 박영사)</li>
       <li>『간호법과 보건의약관계 법규』 (박행남·어용숙 공저, 수문사, 2026)</li>
     </ul>
-    <div class="grid g3" style="margin-top:14px">
+    <div class="grid g3" style="margin-top:26px">
       <!-- AUTO:BOOKS:START -->
       <a class="post" href="https://blog.naver.com/dearhn/224517000734" target="_blank" rel="noopener"><span class="tag">저서 소식</span><b>부산스토킹범죄변호사의 스토킹 책 출간｜어디부터 범죄일까?</b><small>신간 『스토킹, 어디부터 범죄인가?』를 출간했습니다 판례로 읽는 피해자 보호와 피의자 방어 안녕하세요. 법률사무소 부강 대표변호사 박행남입니다.…</small></a>
       <!-- AUTO:BOOKS:END -->
@@ -226,16 +414,24 @@
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <h2>상담 문의</h2>
-    <p class="sub">전화 또는 채팅으로 문의해 주세요.</p>
-    <div class="box">
-      <p>
+    <div class="head">
+      <p class="eyebrow">CONTACT</p>
+      <h2>상담 문의</h2>
+      <p class="sub">전화 또는 채팅으로 문의해 주세요.</p>
+    </div>
+    <div class="cols">
+      <div class="panel">
+        <p class="tel"><a href="tel:0515073353">051-507-3353</a><br><a href="tel:0515073354">051-507-3354</a></p>
         <a class="btn gold" href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener">네이버 톡톡 상담</a>
         <a class="btn line" href="https://pf.kakao.com/_pQZxlG/chat" target="_blank" rel="noopener">카카오톡 채널 상담</a>
-      </p>
-      <p><b>전화</b> &nbsp;<a href="tel:0515073353">051-507-3353</a>, <a href="tel:0515073354">051-507-3354</a></p>
-      <p><b>주소</b> &nbsp;부산 연제구 법원로 20, 801호(거제동, 로제스티빌딩)</p>
-      <small>의뢰인의 비밀 보호를 위해 문의 시 사건번호, 주민등록번호, 계좌번호 등 민감한 정보는 적지 말아 주세요. 자세한 내용은 상담 시 말씀해 주세요.</small>
+      </div>
+      <div class="panel">
+        <dl>
+          <dt style="margin-top:0">ADDRESS</dt>
+          <dd>부산 연제구 법원로 20, 801호<br>(거제동, 로제스티빌딩)</dd>
+        </dl>
+        <small>의뢰인의 비밀 보호를 위해 문의 시 사건번호, 주민등록번호, 계좌번호 등 민감한 정보는 적지 말아 주세요. 자세한 내용은 상담 시 말씀해 주세요.</small>
+      </div>
     </div>
   </div>
 </section>
@@ -244,10 +440,128 @@
 
 <footer>
   <div class="wrap">
-    <p>법률사무소 부강 · 대표변호사 박행남 · 부산 연제구 법원로 20, 801호(거제동, 로제스티빌딩) · 051-507-3353, 3354</p>
+    <p class="name"><img src="assets/emblem_G.png" alt="" width="30" height="30">법률사무소 부강<span>(阜江)</span></p>
+    <p>대표변호사 박행남 · 부산 연제구 법원로 20, 801호(거제동, 로제스티빌딩) · 051-507-3353, 3354</p>
     <p>본 사이트의 내용은 일반적인 법률 정보 제공을 위한 것이며 개별 사건에 대한 법률 자문이 아닙니다. 소개된 사례는 사건의 구체적 사정에 따른 결과로서, 동일하거나 유사한 사건의 결과를 보장하지 않습니다.</p>
   </div>
 </footer>
+
+<div class="mbar" aria-label="빠른 상담">
+  <a class="call" href="tel:0515073353">전화 상담</a>
+  <a href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener">네이버 톡톡</a>
+  <a href="https://pf.kakao.com/_pQZxlG/chat" target="_blank" rel="noopener">카카오톡</a>
+</div>
+
+<script>
+/* 최신 판례·뉴스: latest.txt 를 읽어 카드로 보여 줍니다.
+   한 줄 형식:  날짜 | 구분 | 제목 | 링크(없어도 됨) | 한 줄 설명(없어도 됨)
+   # 로 시작하는 줄과 빈 줄은 무시합니다. 수정 방법은 「최신판례_추가_방법.md」 참고. */
+(function () {
+  var box = document.getElementById('latest-list');
+  if (!box) return;
+  var more = document.getElementById('latest-more');
+  var btn = more ? more.querySelector('button') : null;
+  var PAGE = 9, items = [], shown = 0;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function card(it) {
+    var hasLink = /^https?:\/\//i.test(it.link);
+    var wholeLink = hasLink && !it.body;           // 본문이 있는 글은 카드 전체를 링크로 만들지 않음
+    var a = el(wholeLink ? 'a' : 'div', 'post');
+    if (wholeLink) { a.href = it.link; a.target = '_blank'; a.rel = 'noopener'; }
+    a.appendChild(el('span', 'tag', it.type || '소식'));
+    a.appendChild(el('b', '', it.title));
+    if (it.summary) a.appendChild(el('small', '', it.summary));
+    if (it.body) {
+      var d = el('details', 'body');
+      d.appendChild(el('summary', '', '글 전체 보기'));
+      d.appendChild(el('div', 'text', it.body));
+      a.appendChild(d);
+      if (hasLink) {
+        var g = el('a', 'go', '원문 보기 →');
+        g.href = it.link; g.target = '_blank'; g.rel = 'noopener';
+        a.appendChild(g);
+      }
+    }
+    a.appendChild(el('small', 'date', it.date));
+    return a;
+  }
+  function render() {
+    var end = Math.min(shown + PAGE, items.length);
+    for (; shown < end; shown++) box.appendChild(card(items[shown]));
+    if (more) more.hidden = shown >= items.length;
+  }
+  function parse(txt) {
+    var out = [];
+    txt.split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line || line.charAt(0) === '#') return;
+      var p = line.split('|').map(function (s) { return s.trim(); });
+      if (p.length < 3 || !p[2]) return;
+      out.push({
+        date: p[0].replace(/\./g, '-').replace(/-$/, ''),
+        type: p[1], title: p[2], link: p[3] || '', summary: p.slice(4).join(' | ')
+      });
+    });
+    out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    return out;
+  }
+
+  function load(url, asJson) {
+    return fetch(url + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return asJson ? r.json() : r.text();
+    });
+  }
+  load('latest.json', true)
+    .catch(function () { return load('latest.txt', false).then(parse); })   // json 이 없으면 txt 로
+    .then(function (list) {
+      items = list;
+      box.textContent = '';
+      if (!items.length) { box.appendChild(el('p', 'empty', '곧 최신 판례와 뉴스를 소개해 드리겠습니다.')); return; }
+      render();
+    })
+    .catch(function () {
+      box.textContent = '';
+      box.appendChild(el('p', 'empty', '최신 판례와 뉴스는 위의 판례 해설에서 확인하실 수 있습니다.'));
+    });
+  if (btn) btn.addEventListener('click', render);
+})();
+</script>
+
+<script>
+/* 상단 탭: 지금 보고 있는 구역의 탭에 밑줄 표시 */
+(function () {
+  var tabs = document.querySelectorAll('nav.tabs a[data-t]');
+  if (!tabs.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  tabs.forEach(function (a) { byId[a.getAttribute('data-t')] = a; });
+  function mark(id) {
+    tabs.forEach(function (a) { a.classList.toggle('on', a === byId[id]); });
+    var on = byId[id];
+    var bar = on && on.parentNode;
+    if (on && bar && bar.scrollWidth > bar.clientWidth) {   // 모바일: 활성 탭이 보이도록 줄을 옮김
+      bar.scrollTo({ left: on.offsetLeft - 40, behavior: 'smooth' });
+    }
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var id = e.target.getAttribute('data-spy') || e.target.id;
+      if (e.isIntersecting && byId[id]) mark(id);
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  Object.keys(byId).forEach(function (id) {
+    var s = document.getElementById(id);
+    if (s && id !== 'books') io.observe(s);
+  });
+  document.querySelectorAll('[data-spy]').forEach(function (s) { io.observe(s); });
+})();
+</script>
 
 </body>
 </html>

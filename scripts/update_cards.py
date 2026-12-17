@@ -59,10 +59,22 @@ def fetch(url):
     return None
 
 
-def clean(text, limit=SUMMARY_CHARS):
+def _norm(s):
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def clean(text, limit=SUMMARY_CHARS, title=""):
     text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
     text = re.sub(r"[​\xa0]", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"https?://\S+", " ", text)   # 요약에 주소 문자열이 그대로 나오지 않게
+    text = _norm(text)
+    # 본문이 제목으로 시작하면 제목 부분을 떼어 요약에 제목이 반복되지 않게 한다
+    t = _norm(title)
+    if t and text.startswith(t):
+        text = text[len(t):].lstrip(" -–—:·|")
+    # 블로그 글머리 라벨(핵심 3줄 등) 정리
+    text = re.sub(r"^(핵심 ?3줄|쟁점|요약)\s*[:：]?\s*", "", text)
+    text = re.sub(r"^핵심 3줄\s*쟁점\s*[:：]?\s*", "", text)
     return (text[:limit].rstrip() + "…") if len(text) > limit else text
 
 
@@ -79,7 +91,7 @@ def parse_google(raw, cutoff):
         if when > cutoff or title.startswith(EXCLUDE_TITLE_PREFIXES):
             continue
         body = e.findtext(f"{ATOM}content") or e.findtext(f"{ATOM}summary") or ""
-        items.append((when, title, link, clean(body)))
+        items.append((when, title, link, clean(body, title=title)))
     items.sort(reverse=True)
     return items[:GOOGLE_COUNT]
 
@@ -88,8 +100,24 @@ BOOK_TITLE_WORD = "출간"   # 제목에 이 단어가 있으면 저서 소식�
 BOOKS_COUNT = 4
 
 
+MEDIA_CATEGORY = "방송·강의·기고·학회"
+MEDIA_COUNT = 6
+
+
+def media_tag(title):
+    """제목 키워드로 강의 / 기고 / 기사 / 소식 구분."""
+    if title.startswith("[공유]"):
+        return "기사"
+    if re.search(r"기고", title):
+        return "기고"
+    if re.search(r"강의|출강|특강|연수|세미나|교육", title):
+        return "강의"
+    return "소식"
+
+
 def parse_naver(raw, cutoff, mode="normal"):
-    """mode: 'normal'(일반 글) / 'results'(주요 위임사건 결과) / 'books'(저서 출간 소식)."""
+    """mode: 'normal'(일반 글) / 'results'(주요 위임사건 결과) / 'books'(저서 출간 소식)
+    / 'media'(강의·기고·기사)."""
     results = mode == "results"
     items = []
     root = ET.fromstring(raw)
@@ -101,9 +129,13 @@ def parse_naver(raw, cutoff, mode="normal"):
         if not (title and link and pub):
             continue
         is_book = BOOK_TITLE_WORD in title
-        if title.startswith(EXCLUDE_TITLE_PREFIXES):
+        is_media = (MEDIA_CATEGORY in cats) or title.startswith("[공유]")
+        if mode == "media":
+            if is_book or not is_media:
+                continue
+        elif title.startswith(EXCLUDE_TITLE_PREFIXES):
             continue
-        if mode == "books":
+        elif mode == "books":
             if not is_book:
                 continue
         else:
@@ -120,9 +152,9 @@ def parse_naver(raw, cutoff, mode="normal"):
             continue
         m = re.search(r"blog\.naver\.com/dearhn/(\d+)", link) or re.search(r"logNo=(\d+)", link)
         url = f"https://blog.naver.com/dearhn/{m.group(1)}" if m else link.split("?")[0]
-        items.append((when, title, url, clean(it.findtext("description"))))
+        items.append((when, title, url, clean(it.findtext("description"), title=title)))
     items.sort(reverse=True)
-    limit = {"results": RESULTS_COUNT, "books": BOOKS_COUNT}.get(mode, NAVER_COUNT)
+    limit = {"results": RESULTS_COUNT, "books": BOOKS_COUNT, "media": MEDIA_COUNT}.get(mode, NAVER_COUNT)
     return items[:limit]
 
 
@@ -133,9 +165,11 @@ def render(items, label):
         cls = "post case" if label == "results" else "post"
         tag = {"results": '<span class="tag">위임사건 결과</span>',
                "books": '<span class="tag">저서 소식</span>'}.get(label, "")
+        if label == "media":
+            tag = f'<span class="tag">{html.escape(media_tag(title))}</span>'
         out.append(
             f'      <a class="{cls}" href="{u}" target="_blank" rel="noopener">'
-            f"{tag}<b>{t}</b><small>{s}</small></a>"
+            f"{tag}<b>{t}</b>" + (f"<small>{s}</small>" if s else "") + "</a>"
         )
     return "\n".join(out)
 
@@ -178,6 +212,12 @@ def main():
         if r:
             text = replace_block(text, "RESULTS", render(r, "results"))
             print(f"위임사건 결과 카드 {len(r)}건 (수동 카드와 중복 제외)")
+
+        have_m = outside_hrefs(text, "MEDIA")
+        md = [x for x in parse_naver(raw, cutoff, mode="media") if x[2] not in have_m]
+        if md:
+            text = replace_block(text, "MEDIA", render(md, "media"))
+            print(f"강의·기고·기사 카드 {len(md)}건 (수동 카드와 중복 제외)")
 
         b = parse_naver(raw, cutoff, mode="books")
         if b:

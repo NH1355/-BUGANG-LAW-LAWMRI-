@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>글쓰기 (관리자) | 법률사무소 부강</title>
+<link rel="icon" type="image/png" href="assets/favicon_G.png">
+<style>
+  :root{--navy:#0f1f3a;--navy2:#1a3258;--gold:#b08d57;--gold-dark:#8a6c3b;--ivory:#faf8f4;--line:#e4e0d6;--ink:#1b2430;--muted:#5d6a7c;
+        --serif:"Noto Serif KR","Nanum Myeongjo","Batang",serif;--sans:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.75;font-size:17px}
+  header{background:var(--navy);color:#fff;border-bottom:1px solid rgba(176,141,87,.5)}
+  header .in{max-width:880px;margin:0 auto;padding:18px 22px;display:flex;align-items:center;gap:12px}
+  header img{width:38px;height:38px;border-radius:50%}
+  header b{font-family:var(--serif);font-size:1.1rem}
+  header a{margin-left:auto;color:#d6dded;font-size:.9rem;text-decoration:none}
+  main{max-width:880px;margin:0 auto;padding:34px 22px 80px}
+  h1{font-family:var(--serif);color:var(--navy);margin:0 0 6px;font-size:1.7rem}
+  h1::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:14px}
+  .lead{color:var(--muted);margin:16px 0 26px}
+  .note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:16px 18px;border-radius:4px;font-size:.95rem;margin-bottom:26px}
+  .note b{color:var(--navy)}
+  form{background:#fff;border:1px solid var(--line);border-radius:4px;padding:26px;box-shadow:0 1px 2px rgba(15,31,58,.05),0 8px 24px rgba(15,31,58,.06)}
+  label{display:block;font-weight:700;color:var(--navy);margin:18px 0 6px;font-size:.95rem}
+  label:first-child{margin-top:0}
+  label small{font-weight:400;color:var(--muted)}
+  input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #cfc9ba;border-radius:4px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(176,141,87,.35);border-color:var(--gold)}
+  textarea{min-height:150px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:620px){.row{grid-template-columns:1fr}}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  button{font:inherit;font-weight:700;padding:14px 26px;border-radius:4px;cursor:pointer;border:1px solid var(--gold)}
+  .primary{background:var(--gold);color:#fff}
+  .primary:hover{background:var(--gold-dark)}
+  .ghost{background:#fff;color:var(--navy2)}
+  .ghost:hover{background:var(--ivory)}
+  .msg{margin-top:16px;font-size:.95rem;min-height:1.5em}
+  .msg.err{color:#b3261e}.msg.ok{color:#1b6e3c}
+  h2{font-family:var(--serif);color:var(--navy);font-size:1.15rem;margin:34px 0 12px}
+  .preview{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;padding:20px 22px}
+  .preview .tag{display:inline-block;font-size:.74rem;font-weight:700;background:#f3ebdb;color:var(--gold-dark);padding:3px 10px;border-radius:2px;margin-bottom:8px}
+  .preview b{display:block;font-family:var(--serif);color:var(--navy);font-size:1.05rem;line-height:1.55}
+  .preview p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
+  .preview .d{margin-top:10px;color:var(--gold-dark);font-weight:600;font-size:.82rem}
+  .preview .body{white-space:pre-line;margin-top:12px;border-top:1px solid #efece4;padding-top:12px;font-size:.95rem}
+  ol{padding-left:22px}
+  li{margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="assets/emblem_G.png" alt=""><b>법률사무소 부강 · 글쓰기</b><a href="./">홈페이지로 →</a></div></header>
+
+<main>
+  <h1>최신 판례 · 뉴스 글쓰기</h1>
+  <p class="lead">홈페이지 「최신판례 뉴스」에 올릴 글을 작성합니다. 작성한 뒤 <b>GitHub에서 저장</b>을 누르면 1~2분 뒤 홈페이지에 나타납니다.</p>
+
+  <div class="note">
+    <b>관리자만 올릴 수 있습니다.</b> 이 화면은 주소를 아는 사람이면 열 수 있지만, <b>저장은 GitHub에 관리자 계정으로 로그인한 경우에만</b> 됩니다.
+    다른 사람은 저장 단계에서 거부되므로 홈페이지에는 아무것도 올라가지 않습니다.
+    이 주소는 검색 결과에 나오지 않도록 설정했고 홈페이지 메뉴에도 넣지 않았습니다. 즐겨찾기에 추가해 두세요.
+  </div>
+
+  <form id="f" onsubmit="return false">
+    <div class="row">
+      <div><label for="date">날짜</label><input id="date" type="date" required></div>
+      <div><label for="type">구분</label>
+        <select id="type">
+          <option>판례</option><option>뉴스</option><option>칼럼</option><option>기고</option><option>소식</option>
+        </select></div>
+    </div>
+
+    <label for="title">제목 <small>(필수)</small></label>
+    <input id="title" type="text" maxlength="200" placeholder="예: 병원 개설 요건 위반 사무장병원 환수 판결">
+
+    <label for="link">원문 링크 <small>(없어도 됩니다. 기사·판결·블로그 주소)</small></label>
+    <input id="link" type="url" placeholder="https://">
+
+    <label for="summary">한 줄 설명 <small>(카드에 보이는 짧은 설명, 없어도 됩니다)</small></label>
+    <input id="summary" type="text" maxlength="400" placeholder="한두 문장으로 핵심만">
+
+    <label for="body">직접 쓰는 글 <small>(선택. 쓰면 카드에 「글 전체 보기」가 생깁니다)</small></label>
+    <textarea id="body" placeholder="여기에 글을 쓰세요. 줄바꿈은 그대로 표시됩니다."></textarea>
+
+    <div class="actions">
+      <button type="button" class="primary" id="go">GitHub에서 저장 (관리자 로그인 필요)</button>
+      <button type="button" class="ghost" id="copy">내용 복사</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+
+  <h2>미리보기</h2>
+  <div class="preview" id="pv"><span class="tag">판례</span><b>제목을 입력하면 이곳에 보입니다</b></div>
+
+  <h2>저장 방법</h2>
+  <ol>
+    <li>위에 내용을 쓰고 <b>GitHub에서 저장</b>을 누릅니다.</li>
+    <li>새 탭에 GitHub 화면이 열립니다. <b>관리자 계정으로 로그인</b>되어 있어야 합니다. 로그인이 안 되어 있으면 먼저 로그인하세요.</li>
+    <li>내용이 이미 채워져 있습니다. 오른쪽 위 <b>Commit changes…</b> → 다시 <b>Commit changes</b>를 누르세요.</li>
+    <li>1~2분 뒤 홈페이지를 새로고침(Ctrl+F5)하면 「최신판례 뉴스」에 카드가 생깁니다.</li>
+  </ol>
+  <p style="color:#5d6a7c;font-size:.93rem">글을 지우거나 고치려면 GitHub 저장소의 <b>posts</b> 폴더에서 해당 파일을 열어 삭제(휴지통) 또는 수정(연필)하세요.
+  의뢰인·사건 당사자가 드러나는 내용은 쓰지 마세요. 올리면 누구나 볼 수 있습니다.</p>
+</main>
+
+<script>
+(function () {
+  var REPO = 'NH1355/-BUGANG-LAW-LAWMRI-', BRANCH = 'main';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // 오늘 날짜 기본값
+  var t = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
+  $('date').value = t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate());
+
+  function one(s) { return (s || '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '/').trim(); }
+
+  function build() {
+    var date = $('date').value.trim(), type = one($('type').value), title = one($('title').value),
+        link = $('link').value.trim(), summary = one($('summary').value), body = $('body').value.replace(/\r/g, '').trim();
+    var cols = [date, type, title, link, summary];
+    while (cols.length > 3 && !cols[cols.length - 1]) cols.pop();     // 뒤쪽 빈 칸 정리
+    return { date: date, type: type, title: title, link: link, summary: summary, body: body,
+             text: cols.join(' | ') + (body ? '\n' + body : '') + '\n' };
+  }
+
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; }
+  function preview() {
+    var p = build(), box = $('pv');
+    box.textContent = '';
+    box.appendChild(el('span', 'tag', p.type || '소식'));
+    box.appendChild(el('b', '', p.title || '제목을 입력하면 이곳에 보입니다'));
+    if (p.summary) box.appendChild(el('p', '', p.summary));
+    if (p.body) box.appendChild(el('div', 'body', p.body));
+    if (p.date) box.appendChild(el('div', 'd', p.date));
+  }
+  function say(m, cls) { var n = $('msg'); n.textContent = m; n.className = 'msg ' + (cls || ''); }
+  function valid(p) {
+    if (!p.date) { say('날짜를 입력하세요.', 'err'); return false; }
+    if (!p.title) { say('제목을 입력하세요.', 'err'); return false; }
+    if (p.link && !/^https?:\/\//i.test(p.link)) { say('링크는 http:// 또는 https:// 로 시작해야 합니다.', 'err'); return false; }
+    return true;
+  }
+  ['date', 'type', 'title', 'link', 'summary', 'body'].forEach(function (id) { $(id).addEventListener('input', preview); });
+  preview();
+
+  $('go').addEventListener('click', function () {
+    var p = build(); if (!valid(p)) return;
+    var name = 'posts/' + p.date + '-' + z(new Date().getHours()) + z(new Date().getMinutes()) + z(new Date().getSeconds()) + '.txt';
+    var base = 'https://github.com/' + REPO + '/new/' + BRANCH + '?filename=' + encodeURIComponent(name);
+    var url = base + '&value=' + encodeURIComponent(p.text);
+    if (url.length > 7500) {   // 주소가 너무 길면 내용을 복사해 붙여넣도록 안내
+      copyText(p.text);
+      window.open(base, '_blank', 'noopener');
+      say('글이 길어 내용을 복사했습니다. 열린 GitHub 화면의 빈 칸에 붙여넣기(Ctrl+V) 한 뒤 Commit changes 를 누르세요.', 'ok');
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
+    say('GitHub 화면을 열었습니다. 관리자 계정으로 로그인되어 있으면 Commit changes 를 눌러 저장하세요.', 'ok');
+  });
+
+  function copyText(s) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
+    var ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+  }
+  $('copy').addEventListener('click', function () {
+    var p = build(); if (!valid(p)) return;
+    copyText(p.text); say('내용을 복사했습니다.', 'ok');
+  });
+})();
+</script>
+</body>
+</html>

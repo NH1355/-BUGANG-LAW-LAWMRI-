@@ -1,0 +1,54 @@
+name: build-latest
+
+# latest.txt 또는 posts 폴더(글쓰기 화면에서 올린 글)가 바뀌면 latest.json 을 다시 만듭니다.
+# 수동 실행: 저장소 Actions 탭 -> build-latest -> Run workflow
+on:
+  push:
+    paths:
+      - "latest.txt"
+      - "posts/**"
+      - "scripts/build_latest.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site-writes
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: latest.json 만들기
+        run: python scripts/build_latest.py
+
+      - name: 변경이 있으면 저장
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain latest.json)" ]; then
+            echo "변경 없음"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "blog-card-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add latest.json
+          git commit -m "Build latest.json (auto)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 홈페이지 다시 게시
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
