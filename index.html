@@ -168,6 +168,15 @@
   footer p{margin:6px 0;line-height:1.75}
 
   /* 모바일 하단 상담 바 */
+  .qbar{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:8px}
+  .qbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;width:76px;height:76px;border-radius:14px;text-decoration:none;font-size:.78rem;font-weight:700;line-height:1.3;text-align:center;box-shadow:0 6px 18px rgba(15,31,58,.18);transition:transform .15s}
+  .qbar a:hover{transform:translateY(-2px)}
+  .qbar a span{font-size:1.35rem;line-height:1;margin-bottom:5px}
+  .qbar .q-tel{background:var(--navy);color:#fff}
+  .qbar .q-kakao{background:#fee500;color:#191919}
+  .qbar .q-naver{background:#03c75a;color:#fff}
+  .qbar .q-top{background:#fff;color:var(--navy);border:1px solid var(--line);height:44px}
+  @media(max-width:900px){.qbar{display:none}}
   .mbar{display:none}
 
   @media(max-width:860px){
@@ -458,6 +467,12 @@
   </div>
 </footer>
 
+<nav class="qbar" aria-label="빠른 상담">
+  <a class="q-tel" href="tel:0515073353"><span>☎</span>전화 상담</a>
+  <a class="q-kakao" href="https://pf.kakao.com/_pQZxlG/chat" target="_blank" rel="noopener"><span>💬</span>카카오톡</a>
+  <a class="q-naver" href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener"><span>N</span>네이버 톡톡</a>
+  <a class="q-top" href="#top">▲ 맨 위</a>
+</nav>
 <div class="mbar" aria-label="빠른 상담">
   <a class="call" href="tel:0515073353">전화 상담</a>
   <a href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener">네이버 톡톡</a>
