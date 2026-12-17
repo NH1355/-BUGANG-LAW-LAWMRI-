@@ -95,6 +95,20 @@
   h2::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:18px}
   .head .sub{margin:16px 0 0;color:var(--muted);font-size:1rem}
   .grid{display:grid;gap:22px}
+  .g4a{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1000px){.g4a{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.g4a{grid-template-columns:1fr}}
+  .intl{margin-top:22px;display:grid;grid-template-columns:1.1fr 1.4fr;gap:26px;align-items:center;background:var(--navy);color:#fff;border-radius:6px;padding:28px 32px;border-left:4px solid var(--gold)}
+  .intl .tag{display:inline-block;font-size:.72rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+  .intl h3{font-family:var(--serif);font-size:1.35rem;margin:6px 0 8px;color:#fff}
+  .intl p{margin:0;color:#d6dded;font-size:.95rem}
+  .intl ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+  .intl li{color:#f2dfb4;font-size:.95rem;padding-left:14px;position:relative}
+  .intl li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--gold);border-radius:50%}
+  @media(max-width:800px){.intl{grid-template-columns:1fr}.intl ul{grid-template-columns:1fr}}
+  .pi{color:var(--muted);font-size:.95rem;margin:8px 0 10px}
+  .more-cv{margin-top:10px}
+  .more-cv summary{cursor:pointer;color:var(--gold-dark);font-weight:700;font-size:.92rem}
   .g5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
   .g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
   .g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
@@ -216,6 +230,7 @@
     <a class="brand" href="#top"><img src="assets/emblem_G.png" alt="" width="38" height="38">법률사무소 부강<span>(阜江)</span></a>
     <nav class="tabs" aria-label="바로가기">
       <a href="#areas" data-t="areas">업무분야</a>
+      <a href="#intl" data-t="intl">국제·출입국·외국인</a>
       <a href="#results" data-t="results">승소사례</a>
       <a href="#cases" data-t="cases">판례해설</a>
       <a href="#media" data-t="media">기고</a>
@@ -251,7 +266,7 @@
       <p class="eyebrow">PRACTICE AREAS</p>
       <h2>업무분야</h2>
     </div>
-    <div class="grid g5">
+    <div class="grid g4a">
       <div class="card"><h3>의료·보건</h3><ul>
         <li>의료사고·의료소송·과실</li><li>의료법·보건·의료형사</li><li>의료·보건·면허(행정)</li><li>약사·제약사·의약품</li><li>여성·복지·보건경영</li><li>문신사법·손해배상</li></ul></div>
       <div class="card"><h3>보험</h3><ul>
@@ -259,7 +274,7 @@
       <div class="card"><h3>손해배상·민사</h3><ul>
         <li>손해·보상·배상·구제</li><li>전세사기·임대차·부동산</li><li>제조물책임·집단소송</li><li>전문가 책임 외</li></ul></div>
       <div class="card"><h3>형사</h3><ul>
-        <li>수사 단계(경찰·검찰) 대응</li><li>형사재판(법원) 변호</li></ul></div>
+        <li>수사 단계(경찰·검찰) 대응</li><li>형사재판(법원) 변호</li><li>무죄·무혐의·불송치</li></ul></div>
       <div class="card"><h3>음주운전·교통사고</h3><ul>
         <li>음주운전</li><li>교통사고(치상·치사)</li><li>무면허운전</li></ul></div>
       <div class="card"><h3>스토킹·강제추행</h3><ul>
@@ -268,6 +283,16 @@
         <li>이혼·위자료</li><li>재산분할</li><li>상속·유류분</li></ul></div>
       <div class="card"><h3>노동·산재</h3><ul>
         <li>산재·중대재해·산업안전</li><li>국가유공자·공무상재해</li><li>부당해고·직장 내 괴롭힘</li></ul></div>
+    </div>
+    <div class="intl" id="intl" data-spy="intl">
+      <div class="intl-h"><span class="tag">INTERNATIONAL</span><h3>국제 · 출입국 · 외국인</h3>
+        <p>한국에 거주하거나 한국에서 사건이 생긴 외국인과 해외 관련 분쟁을 돕습니다.</p></div>
+      <ul>
+        <li>외국인 형사 사건(수사·재판) 대응</li>
+        <li>체류·출입국 관련 불이익 처분 대응</li>
+        <li>외국인 의료사고·보험금·손해배상</li>
+        <li>해상보험·국제 거래 분쟁</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -404,12 +429,24 @@
         <p class="role">REPRESENTATIVE ATTORNEY</p>
         <h3>박행남 대표변호사</h3>
         <p class="en">LAW MRI</p>
+        <p class="pi">의료·보험 전문변호사(대한변호사협회 전문분야 등록). 변호사 경력 20여 년, 의료소송·보험소송을 중심으로 의료법·의료분쟁, 손해배상, 형사, 노동·산재 사건을 맡고 있습니다.</p>
         <ul>
-          <li>사법시험 제42회, 공인노무사 제8회 합격, 사법연수원 제32기 수료</li>
-          <li>부산대학교 법학과 박사과정 수료, 하버드 로스쿨 PIL 과정 이수</li>
-          <li>현재 법률사무소 부강 대표변호사, 부산지방노동위원회 공익위원</li>
-          <li>부산대학교 법학전문대학원·부산가톨릭대학교 병원경영학과 겸임교수, 부산지방검찰청 형사조정위원, 법무법인 청해 구성원 변호사 역임</li>
+          <li>제42회 사법시험 합격, 사법연수원 제32기 수료 · 제8회 공인노무사 합격 · 변리사 등록</li>
+          <li>대한변호사협회 전문분야 등록: 의료법 · 보험법 (2010 등록, 2015 갱신)</li>
+          <li>현재 법률사무소 부강 대표변호사 · 부산지방노동위원회 공익위원 · 의료배상공제조합 공제심사 변호사 위원 · 부산지방고용노동청 법률자문단</li>
+          <li>부산대학교 법학과 박사과정 수료(상법) · 법학석사(해상보험) · 하버드대학교 PIL 과정 수료</li>
         </ul>
+        <details class="more-cv"><summary>주요 경력 더 보기</summary>
+          <ul>
+            <li>법무법인 부강 대표변호사(2016~2023) · 법무법인 청해 구성원변호사</li>
+            <li>부산대학교 법학전문대학원 겸임교수 · 부산가톨릭대학교 병원경영학과 겸임교수</li>
+            <li>대한변호사협회 이사(2019~2021) · 보건복지부 장기이식윤리위원회 위원(2018~2022)</li>
+            <li>부산지방검찰청 형사조정위원 · 부산지방법원 선박책임제한절차 관리인 · 부산질병판정위원회 위원</li>
+            <li>부산백병원 · KB손해보험 · 삼성화재 등 고문변호사</li>
+            <li>강의: 대한의사협회·의료배상공제조합 연수교육, 대한외과학회, 한국의료분쟁조정중재원, 국민건강보험공단 일산병원 등</li>
+            <li>기고: 보건뉴스·보건신문 「병의원 법무컨설팅」(2018~), 의협신문 「올의법 이야기」 연재 · 방송: 창원 KBS 「감시자들」</li>
+          </ul>
+        </details>
       </div>
       <div class="person">
         <p class="role">ATTORNEY</p>
@@ -468,6 +505,7 @@
     <p class="name"><img src="assets/emblem_G.png" alt="" width="30" height="30">법률사무소 부강<span>(阜江)</span></p>
     <p>대표변호사 박행남 · 부산 연제구 법원로 20, 801호(거제동, 로제스티빌딩) · 051-507-3353, 3354</p>
     <p>본 사이트의 내용은 일반적인 법률 정보 제공을 위한 것이며 개별 사건에 대한 법률 자문이 아닙니다. 소개된 사례는 사건의 구체적 사정에 따른 결과로서, 동일하거나 유사한 사건의 결과를 보장하지 않습니다.</p>
+    <p class="disc"><b>면책공고</b> 이 홈페이지의 글은 작성 당시의 법령과 판례를 기준으로 한 일반 정보로, 이후 법령 개정이나 판례 변경으로 달라질 수 있습니다. 이 정보만으로 판단하거나 행동하여 생긴 결과에 대하여 법률사무소 부강은 책임을 지지 않으며, 구체적인 사안은 반드시 변호사와 상담하시기 바랍니다. 홈페이지를 통한 문의만으로는 위임 관계가 성립하지 않습니다.</p>
   </div>
 </footer>
 
