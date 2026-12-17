@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://nh1355.github.io/-BUGANG-LAW-LAWMRI-/sitemap.xml
+Sitemap: https://buganglaw.com/sitemap.xml
