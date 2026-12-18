@@ -80,6 +80,11 @@ h2::after{content:"";display:block;width:40px;height:3px;background:var(--gold);
 .qa{background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:10px;padding:0 18px}
 .qa summary{cursor:pointer;padding:15px 0;font-weight:700;color:var(--navy)}.qa p{margin:0 0 16px;color:var(--text);font-size:.95rem}
 .links a{display:inline-block;margin:6px 12px 6px 0;color:var(--gold-dark);font-weight:700}
+.aposts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.apost{display:block;background:var(--ivory);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;padding:16px;text-decoration:none}
+.apost .tag{font-size:.72rem;font-weight:700;color:var(--gold-dark)}.apost b{display:block;font-family:var(--serif);color:var(--navy);margin:6px 0;line-height:1.5}
+.apost small{display:block;color:var(--muted);font-size:.85rem}.apost .d{margin-top:6px;color:var(--gold-dark)}
+@media(max-width:800px){.aposts{grid-template-columns:1fr}}
 .cta-box{background:var(--navy);color:#fff;border-radius:6px;padding:30px;text-align:center}
 .cta-box p{color:#dfe5f0}.cta-box .tel{font-family:var(--serif);font-size:1.6rem;color:#f2dfb4;text-decoration:none}
 .others a{display:inline-block;margin:4px 6px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;text-decoration:none;font-size:.9rem}
@@ -131,7 +136,9 @@ def page(p):
 
 <section><div class="wrap"><h2>자주 묻는 질문</h2>{''.join(f'<details class="qa"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])}</div></section>
 
-<section class="alt"><div class="wrap"><h2>관련 글</h2><p class="links">
+<section class="alt"><div class="wrap"><h2>이 분야 최신 글</h2>
+<div class="aposts" id="aposts" data-area="{p['slug']}"><p style="color:var(--muted)">불러오는 중입니다…</p></div>
+<p class="links" style="margin-top:16px">
 <a href="https://blog.naver.com/PostSearchList.naver?blogId=dearhn&amp;searchText={kwq}" target="_blank" rel="noopener">네이버 블로그 「{e(p['kw'])}」 글 보기 →</a>
 <a href="https://lawmri.blogspot.com/search?q={kwq}" target="_blank" rel="noopener">구글 블로그 판례 해설 보기 →</a>
 <a href="./#results">주요 위임사건 결과 →</a></p></div></section>
@@ -146,6 +153,7 @@ def page(p):
 
 <footer><div class="wrap">법률사무소 부강(阜江) · 대표변호사 박행남 · 부산 연제구 법원로 20, 801호(거제동, 로제스티빌딩) · 051-507-3353, 3354<br>
 이 페이지는 일반적인 법률 정보이며, 구체적인 사건은 기록을 검토한 뒤에 말씀드릴 수 있습니다. <a href="privacy.html">개인정보처리방침</a></div></footer>
+<script src="assets/area.js" defer></script>
 </body>
 </html>
 """

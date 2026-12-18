@@ -52,7 +52,8 @@ def read_latest_txt():
     return items
 
 
-BOARDS = {"latest", "results", "cases", "media"}
+BOARDS = {"latest", "results", "cases", "media",
+          "medical", "insurance", "stalking", "traffic", "industrial", "labor"}   # 뒤 6개 = 분야별 단독 페이지
 
 
 def read_posts():

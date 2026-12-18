@@ -70,6 +70,11 @@
       <option value="results">승소사례 (블로그 「주요 위임사건 결과」 글만)</option>
       <option value="cases">판례 해설</option>
       <option value="media">기고 · 강의 · 기사</option>
+      <optgroup label="분야별 단독 페이지">
+        <option value="medical">의료 페이지</option><option value="insurance">보험 페이지</option>
+        <option value="stalking">스토킹·강제추행 페이지</option><option value="traffic">음주운전·교통사고 페이지</option>
+        <option value="industrial">산재·중대재해 페이지</option><option value="labor">직장 내 괴롭힘·해고 페이지</option>
+      </optgroup>
     </select>
 
     <div class="row">
@@ -123,7 +128,9 @@
   var TYPES = { latest: ['판례', '뉴스', '칼럼', '소식'],
                 results: ['의료 · 형사', '의료사고 · 손해배상', '보험', '형사 · 무죄', '노동 · 산재', '민사'],
                 cases: ['판례 해설', '의료', '보험', '형사', '노동 · 산재', '민사'],
-                media: ['기고', '강의', '기사', '방송', '학회'] };
+                media: ['기고', '강의', '기사', '방송', '학회'],
+                medical: ['판례', '소식', '칼럼'], insurance: ['판례', '소식', '칼럼'], stalking: ['판례', '소식', '칼럼'],
+                traffic: ['판례', '소식', '칼럼'], industrial: ['판례', '소식', '칼럼'], labor: ['판례', '소식', '칼럼'] };
   function fillTypes() {
     var s = $('type'); s.textContent = '';
     TYPES[$('board').value].forEach(function (v) { var o = document.createElement('option'); o.textContent = v; s.appendChild(o); });
