@@ -74,6 +74,7 @@
         <option value="medical">의료 페이지</option><option value="insurance">보험 페이지</option>
         <option value="stalking">스토킹·강제추행 페이지</option><option value="traffic">음주운전·교통사고 페이지</option>
         <option value="industrial">산재·중대재해 페이지</option><option value="labor">직장 내 괴롭힘·해고 페이지</option>
+        <option value="civil">손해배상·민사 페이지</option><option value="criminal">형사 페이지</option><option value="family">이혼·재산분할·상속 페이지</option>
       </optgroup>
     </select>
 
@@ -130,7 +131,8 @@
                 cases: ['판례 해설', '의료', '보험', '형사', '노동 · 산재', '민사'],
                 media: ['기고', '강의', '기사', '방송', '학회'],
                 medical: ['판례', '소식', '칼럼'], insurance: ['판례', '소식', '칼럼'], stalking: ['판례', '소식', '칼럼'],
-                traffic: ['판례', '소식', '칼럼'], industrial: ['판례', '소식', '칼럼'], labor: ['판례', '소식', '칼럼'] };
+                traffic: ['판례', '소식', '칼럼'], industrial: ['판례', '소식', '칼럼'], labor: ['판례', '소식', '칼럼'],
+                civil: ['판례', '소식', '칼럼'], criminal: ['판례', '소식', '칼럼'], family: ['판례', '소식', '칼럼'] };
   function fillTypes() {
     var s = $('type'); s.textContent = '';
     TYPES[$('board').value].forEach(function (v) { var o = document.createElement('option'); o.textContent = v; s.appendChild(o); });
