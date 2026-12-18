@@ -182,7 +182,7 @@ def page(p):
 <div class="aposts" id="aposts" data-area="{p['slug']}"><p style="color:var(--muted)">불러오는 중입니다…</p></div>
 <p class="links" style="margin-top:16px">
 <a href="https://blog.naver.com/PostSearchList.naver?blogId=dearhn&amp;searchText={kwq}" target="_blank" rel="noopener">네이버 블로그 「{e(p['kw'])}」 글 보기 →</a>
-<a href="https://lawmri.blogspot.com/search?q={kwq}" target="_blank" rel="noopener">판례 해설 더 보기 →</a>
+<a href="https://lawmri.blogspot.com/search?q={kwq}" target="_blank" rel="noopener">구글 블로그 판례 해설 보기 →</a>
 <a href="./#results">주요 위임사건 결과 →</a></p></div></section>
 
 <section><div class="wrap"><div class="cta-box">
