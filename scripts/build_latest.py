@@ -192,7 +192,7 @@ def note_page(it, related):
     desc = it["summary"] or re.sub(r"\s+", " ", it["body"])[:120]
     back = f'<a href="../{area}.html">{e(AREA_NAME[area])} 분야 안내 →</a> · ' if area else ""
     back += '<a href="./">분야별 판례 해설 모아보기 →</a>'
-    lab = ("판결 원문(국가법령정보센터) 보기" if "law.go.kr" in it["link"] else "판결 원문(빅케이스) 보기" if "bigcase.ai" in it["link"] else "기사 원문 보기" if "news.naver.com" in it["link"]
+    lab = ("판결 원문(국가법령정보센터) 보기" if "law.go.kr" in it["link"] else "기사 원문 보기" if "news.naver.com" in it["link"]
            else "자세한 해설은 블로그 원문에서 보기")
     orig = f'<p class="orig"><a href="{e(it["link"])}" target="_blank" rel="noopener">{lab} →</a></p>' if it["link"] else ""
     crumb_vis = '<p class="crumb"><a href="../">홈</a> › ' + (f'<a href="../{area}.html">{e(AREA_NAME[area])}</a> › ' if area else "") + '<a href="./">판례 해설</a></p>'
