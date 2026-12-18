@@ -5,14 +5,14 @@
   function get(u){return fetch(u+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
   Promise.all([get('area_posts.json'),get('latest.json')]).then(function(r){
     var list=[];
-    (r[1]||[]).forEach(function(it){ if(it.board===area) list.push({date:it.date,title:it.title,link:it.link,summary:it.summary,src:it.type||'사무소 소식',body:it.body}); });
+    (r[1]||[]).forEach(function(it){ if(it.board===area||it.area===area) list.push({date:it.date,title:it.title,link:it.page||it.link,summary:it.summary,src:it.type||'사무소 소식',page:it.page}); });
     ((r[0]||{})[area]||[]).forEach(function(it){ if(!list.some(function(x){return x.link&&x.link===it.link;})) list.push(it); });
     list.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});
     box.textContent='';
     if(!list.length){ box.appendChild(el('p','', '곧 이 분야의 글을 소개해 드리겠습니다.')); return; }
     list.slice(0,9).forEach(function(it){
-      var ok=/^https?:\/\//i.test(it.link||''); var a=el(ok?'a':'div','apost');
-      if(ok){a.href=it.link;a.target='_blank';a.rel='noopener';}
+      var ok=/^https?:\/\//i.test(it.link||'')||it.page; var a=el(ok?'a':'div','apost');
+      if(ok){a.href=it.link; if(!it.page){a.target='_blank';a.rel='noopener';}}
       a.appendChild(el('span','tag',it.src||'')); a.appendChild(el('b','',it.title));
       if(it.summary) a.appendChild(el('small','',it.summary));
       a.appendChild(el('small','d',it.date)); box.appendChild(a);

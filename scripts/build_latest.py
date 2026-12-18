@@ -10,6 +10,7 @@
 이름이 _ 로 시작하는 파일과 # 으로 시작하는 줄은 무시한다.
 외부 패키지 없이 표준 라이브러리만 쓴다.
 """
+import html
 import json
 import re
 import urllib.request
@@ -33,7 +34,8 @@ def parse_header(line):
         "type": (p[1] or "소식")[:20],
         "title": p[2][:MAX_TITLE],
         "link": link,
-        "summary": " | ".join(p[4:]).strip()[:MAX_SUMMARY],
+        "summary": (p[4] if len(p) > 4 else "").strip()[:MAX_SUMMARY],
+        "area": (p[5] if len(p) > 5 else "").strip()[:20],
         "body": "",
     }
 
@@ -76,6 +78,7 @@ def read_posts():
             continue
         it["body"] = "\n".join(lines[idx + 1:]).strip()[:MAX_BODY]
         it["board"] = board
+        it["id"] = re.sub(r"[^0-9A-Za-z_-]", "", f.stem)[:60]
         items.append(it)
     return items
 
@@ -118,8 +121,66 @@ def filter_results(items):
     return out
 
 
+SITE = "https://buganglaw.com/"
+NOTES = ROOT / "notes"
+AREA_NAME = {"medical": "의료", "insurance": "보험", "stalking": "스토킹·강제추행", "traffic": "음주운전·교통사고",
+             "industrial": "산재·중대재해", "labor": "직장 내 괴롭힘·해고"}
+
+
+def note_page(it):
+    """본문이 있는 글은 검색엔진이 읽을 수 있는 고정 페이지(notes/<id>.html)로 만든다."""
+    e = html.escape
+    paras = "".join(f"<p>{e(x)}</p>" for x in re.split(r"\n\s*\n|\n", it["body"]) if x.strip())
+    area = it.get("area") or (it["board"] if it["board"] in AREA_NAME else "")
+    back = f'<a href="../{area}.html">{e(AREA_NAME[area])} 분야 안내 →</a>' if area else '<a href="../#cases">판례 해설 더 보기 →</a>'
+    orig = f'<p class="orig"><a href="{e(it["link"])}" target="_blank" rel="noopener">자세한 해설은 블로그 원문에서 보기 →</a></p>' if it["link"] else ""
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": it["title"], "datePublished": it["date"],
+          "author": {"@type": "Person", "name": "박행남", "jobTitle": "변호사"},
+          "publisher": {"@type": "LegalService", "name": "법률사무소 부강", "url": SITE},
+          "mainEntityOfPage": SITE + "notes/" + it["id"] + ".html"}
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(it['title'])} | 법률사무소 부강</title>
+<meta name="description" content="{e(it['summary'] or it['body'][:120])}">
+<link rel="canonical" href="{SITE}notes/{it['id']}.html"><link rel="icon" type="image/png" href="../assets/favicon_G.png">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>body{{margin:0;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;background:#faf8f4;color:#1b2430;line-height:1.85;font-size:17px}}
+header{{background:#0f1f3a;padding:14px 22px}}header a{{color:#fff;text-decoration:none;font-weight:700}}header span{{color:#ff9a3d}}
+main{{max-width:760px;margin:0 auto;padding:36px 22px 60px}}.tag{{font-size:.8rem;font-weight:700;color:#8a6c3b}}
+h1{{font-family:"Noto Serif KR","Nanum Myeongjo",serif;color:#0f1f3a;font-size:1.6rem;line-height:1.45}}
+.d{{color:#8a6c3b;font-size:.9rem}}.orig a,.nav a{{color:#8a6c3b;font-weight:700}}.cta{{background:#0f1f3a;color:#fff;border-radius:6px;padding:22px;margin-top:30px}}
+.cta a{{color:#f2dfb4;font-weight:700}}footer{{font-size:.8rem;color:#5d6a7c;max-width:760px;margin:0 auto;padding:0 22px 40px}}</style></head>
+<body><header><a href="../">법률사무소 부강<span>(阜江)</span></a></header>
+<main><span class="tag">{e(it['type'])}</span><h1>{e(it['title'])}</h1><p class="d">{e(it['date'])} · 변호사 박행남</p>
+{paras}{orig}<p class="nav">{back}</p>
+<div class="cta">상담이 필요하시면 <a href="../#apply">온라인 상담신청</a> 또는 <a href="tel:0515073353">051-507-3353</a> · 방문이 어려우시면 ZOOM 등 화상 상담도 가능합니다.</div></main>
+<footer>이 글은 판결문을 바탕으로 정리한 일반적인 법률 정보이며, 구체적인 사건은 기록을 검토한 뒤에 말씀드릴 수 있습니다.</footer></body></html>
+"""
+
+
+def write_notes(items):
+    NOTES.mkdir(exist_ok=True)
+    keep = set()
+    for it in items:
+        if it.get("body") and it.get("id"):
+            (NOTES / f"{it['id']}.html").write_text(note_page(it), encoding="utf-8")
+            it["page"] = f"notes/{it['id']}.html"
+            keep.add(it["page"])
+    for f in NOTES.glob("*.html"):
+        if f"notes/{f.name}" not in keep:
+            f.unlink()
+    sm = ROOT / "sitemap.xml"
+    if sm.exists():
+        s = sm.read_text(encoding="utf-8")
+        s = re.sub(r"\s*<!-- NOTES:START -->.*?<!-- NOTES:END -->", "", s, flags=re.S)
+        urls = "".join(f"\n<url><loc>{SITE}{p}</loc></url>" for p in sorted(keep))
+        s = s.replace("</urlset>", f"<!-- NOTES:START -->{urls}\n<!-- NOTES:END -->\n</urlset>")
+        sm.write_text(s, encoding="utf-8")
+
+
 def main():
     items = filter_results(read_latest_txt() + read_posts())
+    write_notes(items)
     items.sort(key=lambda x: x["date"], reverse=True)
     new = json.dumps(items, ensure_ascii=False, indent=1) + "\n"
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""

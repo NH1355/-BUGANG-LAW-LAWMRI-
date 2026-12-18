@@ -659,6 +659,14 @@
   function normLink(u) { return (u || '').replace(/^https?:\/\/(m\.)?/i, '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase(); }
 
   function card(it) {
+    if (it.page) {                                   // 홈페이지 요약 해설(고정 페이지)
+      var c = el('a', 'post'); c.href = it.page;
+      c.appendChild(el('span', 'tag', it.type || '판례 해설'));
+      c.appendChild(el('b', '', it.title));
+      if (it.summary) c.appendChild(el('small', '', it.summary));
+      c.appendChild(el('small', 'date', it.date));
+      return c;
+    }
     var hasLink = /^https?:\/\//i.test(it.link);
     var wholeLink = hasLink && !it.body;
     var a = el(wholeLink ? 'a' : 'div', 'post');
@@ -690,6 +698,7 @@
     });
   }
   function dup(it) {
+    if (it.page) return false;                       // 요약 해설은 블로그 원문 카드와 별개 글
     return (it.link && seenLinks[normLink(it.link)]) || seenTitles[norm(it.title)];
   }
 
