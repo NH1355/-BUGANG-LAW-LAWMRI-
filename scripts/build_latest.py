@@ -221,7 +221,7 @@ def note_page(it, related):
 <meta name="description" content="{e(desc)}"><meta name="author" content="박행남 변호사">
 <meta property="og:type" content="article"><meta property="og:title" content="{e(it['title'])}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">{f'<meta property="og:image" content="{img_urls[0]}">' if img_urls else ""}<meta property="og:site_name" content="법률사무소 부강"><meta property="article:published_time" content="{e(it['date'])}">
-<link rel="canonical" href="{url}"><link rel="icon" type="image/png" href="../assets/favicon_G.png">
+<link rel="canonical" href="{url}"><link rel="alternate" type="application/rss+xml" title="법률사무소 부강 판례 해설" href="../rss.xml"><link rel="icon" type="image/png" href="../assets/favicon_G.png">
 {ld}
 <style>{CSS}</style></head>
 <body><header><a href="../">법률사무소 부강<span>(阜江)</span></a></header>
@@ -308,6 +308,7 @@ def write_notes(items):
     if notes:
         (NOTES / "index.html").write_text(hub_page(by_area), encoding="utf-8")
     write_area_blocks(by_area)
+    write_rss(notes)
     sm = ROOT / "sitemap.xml"
     if sm.exists():
         s = sm.read_text(encoding="utf-8")
@@ -316,6 +317,36 @@ def write_notes(items):
         urls += "".join(f"\n<url><loc>{SITE}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in sorted(keep.items()))
         s = s.replace("</urlset>", f"<!-- NOTES:START -->{urls}\n<!-- NOTES:END -->\n</urlset>")
         sm.write_text(s, encoding="utf-8")
+
+
+def write_rss(notes):
+    """rss.xml — 네이버 서치어드바이저 RSS 제출용(2026-12-19 lawmri님 지시: 검색 노출 개선). 최근 50건, 본문 전체+그림(절대주소)."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone, timedelta
+    e = html.escape
+    kst = timezone(timedelta(hours=9))
+    def pub(d):
+        try:
+            return format_datetime(datetime.strptime(d[:10], "%Y-%m-%d").replace(hour=9, tzinfo=kst))
+        except Exception:
+            return format_datetime(datetime.now(kst))
+    rows = []
+    for it in notes[:50]:
+        url = SITE + "notes/" + it["id"] + ".html"
+        paras, _ = body_html(it["body"])
+        imgs = sorted((NOTES / "img").glob(f"{it['id']}-*.jpg")) if (NOTES / "img").is_dir() else []
+        head = "".join(f'<p><img src="{SITE}notes/img/{f.name}" alt="{e(it["title"])}"></p>' for f in imgs[:1])
+        rows.append(f"<item><title>{e(it['title'])}</title><link>{url}</link><guid isPermaLink=\"true\">{url}</guid>"
+                    f"<category>{e(AREA_NAME.get(area_of_item(it), '법률'))}</category><author>박행남 변호사</author>"
+                    f"<pubDate>{pub(it['date'])}</pubDate><description><![CDATA[{head}{paras}]]></description></item>")
+    last = pub(notes[0]["date"]) if notes else pub("")
+    x = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+         f'<title>법률사무소 부강 판례 해설</title><link>{SITE}</link><description>부산 법률사무소 부강 박행남 변호사의 분야별 판례 해설</description>'
+         f'<language>ko</language><lastBuildDate>{last}</lastBuildDate><atom:link href="{SITE}rss.xml" rel="self" type="application/rss+xml"/>'
+         + "".join(rows) + "</channel></rss>\n")
+    f = ROOT / "rss.xml"
+    if not f.exists() or f.read_text(encoding="utf-8") != x:
+        f.write_text(x, encoding="utf-8")
 
 
 def read_faq():
