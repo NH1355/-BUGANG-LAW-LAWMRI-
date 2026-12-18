@@ -212,6 +212,12 @@
   #latest-more{text-align:center}
 
   /* 변호사 소개 */
+  /* 변호사 소개 — 카드마다 10줄 이내로 접기(2026-12-18 lawmri님 지시 「단정하게」) */
+  .person{display:flex;flex-direction:column}
+  .person:not(.open) .pi{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .person:not(.open) > ul > li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:8px;padding-bottom:8px}
+  .person:not(.open) .more-cv{display:none}
+  .person .cv-toggle{margin-top:auto;align-self:flex-start;padding-top:14px;background:none;border:0;cursor:pointer;font:inherit;color:var(--gold-dark);font-weight:700;font-size:.92rem}
   .person{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:34px 32px;box-shadow:var(--shadow)}
   .person .role{font-size:.78rem;letter-spacing:.2em;color:var(--gold-dark);font-weight:700;margin:0 0 6px}
   .person h3{font-family:var(--serif);font-size:1.5rem;margin:0 0 4px;color:var(--navy)}
@@ -892,6 +898,17 @@
     var c=e.target.closest('.post.case'); if(!c) return;
     if(c.classList.contains('open') && e.target.closest('.go')) return;      // 펼친 상태에서 전문 보기 → 이동
     e.preventDefault(); c.classList.toggle('open');
+  });
+})();
+</script>
+<script>
+// 변호사 소개 접기 — 「소개 전체 보기」로 펼친다(2026-12-18)
+(function(){
+  document.querySelectorAll('#profile .person').forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='cv-toggle'; b.setAttribute('aria-expanded','false'); b.textContent='소개 전체 보기 ▾';
+    b.addEventListener('click',function(){ var o=c.classList.toggle('open'); b.setAttribute('aria-expanded',o?'true':'false'); b.textContent=o?'소개 접기 ▴':'소개 전체 보기 ▾';
+      var d=c.querySelector('.more-cv'); if(d) d.open=o; });
+    c.appendChild(b);
   });
 })();
 </script>
