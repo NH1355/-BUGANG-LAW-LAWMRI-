@@ -176,6 +176,18 @@ def note_page(it, related):
     e = html.escape
     paras, faq = body_html(it["body"])
     area = area_of_item(it)
+    imgs = sorted((NOTES / "img").glob(f"{it['id']}-*.jpg")) if (NOTES / "img").is_dir() else []
+    fig = lambda f, alt: (f'<figure style="margin:22px 0"><img src="img/{f.name}" alt="{e(alt)}" width="1080" height="608" '
+                          f'loading="lazy" style="width:100%;height:auto;border-radius:6px"></figure>')
+    if imgs:
+        i = paras.find("</p>")
+        paras = paras[:i + 4] + fig(imgs[0], it["title"]) + paras[i + 4:] if i >= 0 else fig(imgs[0], it["title"]) + paras
+    if len(imgs) > 1:
+        j = paras.find("<h2>실무 포인트</h2>")
+        j = j if j >= 0 else paras.find("<h2>자주 묻는 질문</h2>")
+        f2 = fig(imgs[1], it["title"] + " 핵심 정리")
+        paras = paras[:j] + f2 + paras[j:] if j >= 0 else paras + f2
+    img_urls = [SITE + "notes/img/" + f.name for f in imgs]
     url = SITE + "notes/" + it["id"] + ".html"
     desc = it["summary"] or re.sub(r"\s+", " ", it["body"])[:120]
     back = f'<a href="../{area}.html">{e(AREA_NAME[area])} 분야 안내 →</a> · ' if area else ""
@@ -196,7 +208,8 @@ def note_page(it, related):
             "datePublished": it["date"], "dateModified": it["date"], "inLanguage": "ko-KR",
             "author": AUTHOR, "publisher": {"@type": "LegalService", "name": "법률사무소 부강", "url": SITE,
             "telephone": "+82-51-507-3353", "address": {"@type": "PostalAddress", "streetAddress": "법원로 20, 801호", "addressLocality": "연제구", "addressRegion": "부산", "addressCountry": "KR"}},
-            "about": AREA_NAME.get(area, "법률"), "articleSection": it["type"], "mainEntityOfPage": url},
+            "about": AREA_NAME.get(area, "법률"), "articleSection": it["type"], "mainEntityOfPage": url,
+            **({"image": img_urls} if img_urls else {})},
            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
     if faq:
         lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -207,7 +220,7 @@ def note_page(it, related):
 <title>{e(it['title'])} | 법률사무소 부강</title>
 <meta name="description" content="{e(desc)}"><meta name="author" content="박행남 변호사">
 <meta property="og:type" content="article"><meta property="og:title" content="{e(it['title'])}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:site_name" content="법률사무소 부강"><meta property="article:published_time" content="{e(it['date'])}">
+<meta property="og:url" content="{url}">{f'<meta property="og:image" content="{img_urls[0]}">' if img_urls else ""}<meta property="og:site_name" content="법률사무소 부강"><meta property="article:published_time" content="{e(it['date'])}">
 <link rel="canonical" href="{url}"><link rel="icon" type="image/png" href="../assets/favicon_G.png">
 {ld}
 <style>{CSS}</style></head>
