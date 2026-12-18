@@ -13,7 +13,7 @@
     list.slice(0,9).forEach(function(it){
       var ok=/^https?:\/\//i.test(it.link||'')||it.page; var a=el(ok?'a':'div','apost');
       if(ok){a.href=it.link; if(!it.page){a.target='_blank';a.rel='noopener';}}
-      a.appendChild(el('span','tag',it.src||'')); a.appendChild(el('b','',it.title));
+      a.appendChild(el('span','tag',it.src||'')); var bt=el('b','',it.title); if(it.date&&Date.now()-Date.parse(it.date)<=4*864e5){var nb=el('span','newb','N');bt.appendChild(nb);} a.appendChild(bt);
       if(it.summary) a.appendChild(el('small','',it.summary));
       a.appendChild(el('small','d',it.date)); box.appendChild(a);
     });

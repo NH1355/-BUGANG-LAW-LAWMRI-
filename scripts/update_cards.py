@@ -160,7 +160,7 @@ def parse_naver(raw, cutoff, mode="normal"):
 
 def render(items, label):
     out = []
-    for _when, title, url, summary in items:
+    for when, title, url, summary in items:
         t, u, s = html.escape(title), html.escape(url, quote=True), html.escape(summary)
         cls = "post case" if label == "results" else "post"
         tag = {"results": '<span class="tag">위임사건 결과</span>',
@@ -168,7 +168,7 @@ def render(items, label):
         if label == "media":
             tag = f'<span class="tag">{html.escape(media_tag(title))}</span>'
         out.append(
-            f'      <a class="{cls}" href="{u}" target="_blank" rel="noopener">'
+            f'      <a class="{cls}" href="{u}" target="_blank" rel="noopener" data-date="{when.strftime("%Y-%m-%d")}">'
             f"{tag}<b>{t}</b>" + (f"<small>{s}</small>" if s else "") + "</a>"
         )
     return "\n".join(out)

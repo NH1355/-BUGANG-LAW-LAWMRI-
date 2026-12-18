@@ -82,7 +82,7 @@ def google_all(raw, cutoff):
         labels = " ".join(c.get("term", "") for c in e.findall(f"{A}category"))
         body = e.findtext(f"{A}content") or e.findtext(f"{A}summary") or ""
         out.append(dict(when=when, title=title, link=link, summary=uc.clean(body, title=title),
-                        src="구글 블로그(판례 해설)", key=title))
+                        src="판례 해설", key=title))
     return out
 
 
