@@ -11,7 +11,7 @@ PAGES = [
  dict(slug="medical", short="의료", title="부산 의료소송·의료분쟁 변호사", form="의료·보건", kw="의료사고",
   lead="의료사고·의료과실 손해배상, 의료분쟁조정중재원 조정·중재, 의료인·병원의 행정처분과 의료형사 사건을 진료기록과 감정, 판결 원문을 근거로 대응합니다.",
   works=["의료사고 손해배상(진단 지연·수술·분만·마취·낙상 등)","한국의료분쟁조정중재원 조정·중재 대리","진료기록감정·신체감정 대응","의료인 면허정지·업무정지·과징금 등 행정처분 대응","의료법 위반·업무상과실치사상 등 의료형사","병원·의원 자문(의료광고·환자 분쟁 예방)"],
-  steps=["진료기록 사본 확보, 진료 경과를 날짜별로 정리","쟁점(과실·인과관계·설명의무) 검토","진료기록감정 등 의료감정 신청·검토","의료분쟁조정중재원 조정·중재 또는 손해배상 소송"],
+  steps=["진료기록 사본 확보, 진료 경과를 날짜별로 정리","쟁점(과실·인과관계·설명의무) 검토","진료기록감정 등 의료감정 신청·검토","의료분쟁조정중재원 조정·중재 또는 손해배상 소송", "의료인·병원: 의료법 위반 형사사건·행정처분(면허·업무정지·과징금) 대응"],
   faq=[("진료기록은 어떻게 받을 수 있나요?","환자 본인(또는 법이 정한 가족·대리인)은 병원에 진료기록 열람과 사본 발급을 요청할 수 있습니다. 먼저 기록을 확보한 뒤 경과를 정리하는 것이 출발점입니다. 진료비, 간병(개호)비, 보조구 구입비, 기저귀 구입비 등 부대비용 영수증도 모아 두시고, 옮긴 병원의 진단서나 후유장해진단서, 향후치료비 추정서가 있으면 상담에 도움이 됩니다. 가족이 직접 간병하는 경우에는 간병 일지도 도움이 됩니다. 녹취록이나 CCTV 영상도 중요한 자료이니 확보해 두십시오."),
        ("소송 전에 조정 절차를 거칠 수 있나요?","한국의료분쟁조정중재원에 조정·중재를 신청할 수 있습니다. 사안에 따라 조정과 소송 중 어느 쪽이 나은지 먼저 검토합니다."),
        ("의료사고 손해배상 청구에도 기한이 있나요?","손해와 가해자를 안 날부터 3년, 불법행위가 있은 날부터 10년이 지나면 청구권이 시효로 소멸할 수 있습니다. 시점을 놓치지 않도록 일찍 상담하시기 바랍니다.")]),
@@ -113,7 +113,7 @@ h2{font-family:var(--serif);color:var(--navy);font-size:1.45rem;margin:0 0 18px}
 h2::after{content:"";display:block;width:40px;height:3px;background:var(--gold);margin-top:10px}
 .works{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;padding:0;list-style:none;margin:0}
 .works li{padding-left:16px;position:relative;color:var(--text)}.works li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;background:var(--gold);border-radius:50%}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0;list-style:none;margin:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding:0;list-style:none;margin:0}
 .steps li{counter-increment:s;background:var(--ivory);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:16px;font-size:.93rem}
 .steps li::before{content:counter(s);display:block;font-family:var(--serif);font-weight:700;color:var(--gold-dark);font-size:1.3rem}
 .qa{background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:10px;padding:0 18px}
