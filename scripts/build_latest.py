@@ -318,7 +318,58 @@ def write_notes(items):
         sm.write_text(s, encoding="utf-8")
 
 
+def read_faq():
+    """faq.txt — 빈 줄로 나눈 묶음(Q:/A:/분야:/대표:/숨김:). 번호 = 파일 안 순서(고정, 숨김도 번호를 차지)."""
+    f = ROOT / "faq.txt"
+    if not f.exists():
+        return []
+    items, cur = [], {}
+    for line in f.read_text(encoding="utf-8").splitlines() + [""]:
+        line = line.strip()
+        if line.startswith("#"):
+            continue
+        if not line:
+            if cur.get("q") and cur.get("a"):
+                cur["no"] = len(items) + 1; items.append(cur)
+            cur = {}; continue
+        m = re.match(r"^(Q|A|분야|대표|숨김)\s*[:：]\s*(.*)$", line)
+        if m:
+            k = {"Q": "q", "A": "a", "분야": "area", "대표": "top", "숨김": "hide"}[m.group(1)]
+            cur[k] = (cur.get(k, "") + " " + m.group(2)).strip() if k == "a" else m.group(2).strip()
+        elif cur.get("a"):
+            cur["a"] += " " + line
+    return items
+
+
+def write_faq():
+    """index.html 의 FAQ 칸(대표 12개 2칸 + 나머지 접기)과 FAQPage 구조화 데이터를 만든다."""
+    e = html.escape
+    items = [x for x in read_faq() if not str(x.get("hide", "")).startswith("예")]
+    idx = ROOT / "index.html"
+    if not items or not idx.exists():
+        return
+    top = [x for x in items if str(x.get("top", "")).startswith("예")][:12]
+    rest_pool = [x for x in items if x not in top]
+    if len(top) < 12:                                  # 대표가 모자라면 최근 질문으로 채운다
+        fill = sorted(rest_pool, key=lambda x: -x["no"])[:12 - len(top)]
+        top += fill; rest_pool = [x for x in rest_pool if x not in fill]
+    rest = sorted(rest_pool, key=lambda x: -x["no"])   # 최근 추가 순
+    qa = lambda x: (f'<details class="qa" id="q{x["no"]}"><summary><span class="qn">Q{x["no"]}</span><span class="qa-t">{e(x["q"])}</span></summary>'
+                    f'<p>{e(x["a"])}</p></details>')
+    h = f'<div class="faq"><p class="faq-cnt">질문 {len(items)}개 · 매일 더합니다</p><div class="faq2">' + "".join(qa(x) for x in top) + "</div>"
+    if rest:
+        h += f'<details class="faq-more"><summary>질문 더 보기 ({len(rest)}개) ▾</summary><div class="faq2">' + "".join(qa(x) for x in rest) + "</div></details>"
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in items]}
+    h += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></div>'
+    s = idx.read_text(encoding="utf-8")
+    n = re.sub(r"<!-- FAQ:START -->.*?<!-- FAQ:END -->", lambda m: "<!-- FAQ:START -->" + h + "<!-- FAQ:END -->", s, flags=re.S)
+    if n != s:
+        idx.write_text(n, encoding="utf-8")
+
+
 def main():
+    write_faq()
     items = filter_results(read_latest_txt() + read_posts())
     write_notes(items)
     items.sort(key=lambda x: x["date"], reverse=True)

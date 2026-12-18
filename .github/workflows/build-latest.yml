@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "latest.txt"
+      - "faq.txt"
       - "posts/**"
       - "scripts/build_latest.py"
   workflow_dispatch:
