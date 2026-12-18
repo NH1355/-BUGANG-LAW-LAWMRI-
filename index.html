@@ -710,6 +710,13 @@
       var grid = sec && sec.querySelector('.grid');
       if (!grid) return;
       var mine = list.filter(function (it) { return it.board === b; });
+      if (b === 'cases' && mine.length) {          // 홈페이지 판례 요약은 블로그 묶음과 따로 보여 준다
+        var h = document.createElement('h3'); h.className = 'grp'; h.textContent = '판례 요약';
+        var g2 = document.createElement('div'); g2.className = 'grid g3';
+        var first = sec.querySelector('h3.grp');
+        first.parentNode.insertBefore(h, first); first.parentNode.insertBefore(g2, first);
+        grid = g2;
+      }
       remember('#' + b + ' a.post');                       // 자동·수동 카드 먼저 기억
       mine.slice().reverse().forEach(function (it) {
         if (dup(it)) return;                                  // 같은 칸 안 중복도 건너뜀
