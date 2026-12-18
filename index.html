@@ -98,6 +98,8 @@
   .card.focus{position:relative;border-top:3px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#fff 40%)}
   .fbadge{position:absolute;top:14px;right:16px;font-size:.72rem;font-weight:700;color:#fff;background:var(--gold);padding:3px 9px;border-radius:2px}
   .apply{margin-top:34px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:30px 32px;display:grid;grid-template-columns:1fr 2fr;gap:30px;color:var(--ink)}
+  .apply.closed{grid-template-columns:1fr}.apply.closed #applyForm{display:none}
+  .apply-toggle{display:inline-block;margin-top:10px;cursor:pointer;border:0;font:inherit;font-weight:700}
   .apply h3{font-family:var(--serif);color:var(--navy);font-size:1.4rem;margin:4px 0 8px}
   .apply .lead2{font-family:var(--serif);color:var(--gold-dark);font-weight:700;margin:0 0 8px}
   .apply-h p{color:var(--muted);font-size:.95rem}
@@ -579,13 +581,14 @@
         <small>의뢰인의 비밀 보호를 위해 문의 시 사건번호, 주민등록번호, 계좌번호 등 민감한 정보는 적지 말아 주세요. 자세한 내용은 상담 시 말씀해 주세요.</small>
       </div>
     </div>
-    <div class="apply" id="apply">
+    <div class="apply closed" id="apply">
       <div class="apply-h">
         <p class="eyebrow">ONLINE</p>
         <h3>온라인 상담신청</h3>
         <p class="lead2">판결문으로 설명하고, 판례로 대응합니다.</p>
         <p>상황을 간단히 남겨 주시면 박행남 변호사가 직접 읽어 본 뒤 남기신 번호로 연락드립니다.</p>
         <p>멀리 계시거나 방문이 어려우시면 ZOOM 등 화상 상담으로도 진행합니다.</p>
+        <button type="button" class="btn gold apply-toggle" aria-expanded="false" aria-controls="applyForm">온라인 상담신청 작성하기</button>
         <p class="sec">신청 내용과 첨부파일은 사무소가 관리하는 구글 계정(국외 서버 포함 가능)에 비공개로 저장되며, 공유하지 않습니다.</p>
       </div>
       <form id="applyForm" novalidate>
@@ -810,6 +813,15 @@
 <script>
 (function(){
   var f=document.getElementById('applyForm'); if(!f) return;
+  // 상담신청 접기 — 버튼·「#apply」 링크·?type= 로 들어오면 펼친다(2026-12-18 lawmri님 지시)
+  var box=document.getElementById('apply'), tg=box&&box.querySelector('.apply-toggle');
+  function openApply(focus){ if(!box) return; box.classList.remove('closed'); if(tg){tg.setAttribute('aria-expanded','true');tg.textContent='신청서 접기';}
+    if(focus){ setTimeout(function(){ box.scrollIntoView({behavior:'smooth',block:'start'}); var s=f.querySelector('select,input'); if(s) s.focus({preventScroll:true}); },60); } }
+  function closeApply(){ box.classList.add('closed'); if(tg){tg.setAttribute('aria-expanded','false');tg.textContent='온라인 상담신청 작성하기';} }
+  if(tg) tg.addEventListener('click',function(){ box.classList.contains('closed')?openApply(true):closeApply(); });
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href*="#apply"]'); if(a) openApply(true); });
+  window.addEventListener('hashchange',function(){ if(location.hash==='#apply') openApply(true); });
+  try{ if(location.hash==='#apply'||new URLSearchParams(location.search).get('type')) openApply(true); }catch(e){}
   try{var q=new URLSearchParams(location.search).get('type');if(q){[].forEach.call(f.type.options,function(o){if(o.text===q)f.type.value=q;});}}catch(e){}
   var EP='https://script.google.com/macros/s/AKfycbx-LV_vGwX22p5t2OljC7YVAy5bubR4gLjyZXT4cmuMyDUQXqUQEN4fUzS8iS8vnY_rgg/exec', msg=f.querySelector('.fmsg'), btn=f.querySelector('button');
   function say(m,c){msg.textContent=m;msg.className='fmsg '+(c||'');}
