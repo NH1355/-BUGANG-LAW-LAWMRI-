@@ -162,7 +162,7 @@ def body_html(body):
         m = re.match(r"^(?:A|답변?)\s*[:：.]\s*(.+)$", x)
         if m and q:
             faq.append((q, m.group(1))); q = None; continue
-        m = re.match(r"^-?\s*([가-힣 ]{2,10})\s*:\s*(.+)$", x)
+        m = re.match(r"^-?\s*([가-힣 ]{2,16})\s*:\s*(.+)$", x)
         if m:
             out.append(f"<h2>{e(m.group(1).strip())}</h2><p>{e(m.group(2))}</p>"); continue
         out.append(f"<p>{e(x)}</p>")
@@ -180,7 +180,9 @@ def note_page(it, related):
     desc = it["summary"] or re.sub(r"\s+", " ", it["body"])[:120]
     back = f'<a href="../{area}.html">{e(AREA_NAME[area])} 분야 안내 →</a> · ' if area else ""
     back += '<a href="./">분야별 판례 해설 모아보기 →</a>'
-    orig = f'<p class="orig"><a href="{e(it["link"])}" target="_blank" rel="noopener">자세한 해설은 블로그 원문에서 보기 →</a></p>' if it["link"] else ""
+    lab = ("판결 원문(국가법령정보센터) 보기" if "law.go.kr" in it["link"] else "기사 원문 보기" if "news.naver.com" in it["link"]
+           else "자세한 해설은 블로그 원문에서 보기")
+    orig = f'<p class="orig"><a href="{e(it["link"])}" target="_blank" rel="noopener">{lab} →</a></p>' if it["link"] else ""
     crumb_vis = '<p class="crumb"><a href="../">홈</a> › ' + (f'<a href="../{area}.html">{e(AREA_NAME[area])}</a> › ' if area else "") + '<a href="./">판례 해설</a></p>'
     rel = ""
     if related:
