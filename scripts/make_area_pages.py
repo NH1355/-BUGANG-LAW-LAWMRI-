@@ -178,6 +178,7 @@ def page(p):
 
 <section><div class="wrap"><h2>자주 묻는 질문</h2>{''.join(f'<details class="qa"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in p['faq'])}</div></section>
 
+<!-- AREA_NOTES:START --><!-- AREA_NOTES:END -->
 <section class="alt"><div class="wrap"><h2>이 분야 최신 글</h2>
 <div class="aposts" id="aposts" data-area="{p['slug']}"><p style="color:var(--muted)">불러오는 중입니다…</p></div>
 <p class="links" style="margin-top:16px">
