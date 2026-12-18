@@ -55,7 +55,7 @@ def read_latest_txt():
 
 
 BOARDS = {"latest", "results", "cases", "media",
-          "medical", "insurance", "stalking", "traffic", "industrial", "labor", "civil", "criminal", "family"}   # 뒤 9개 = 분야별 단독 페이지
+          "medical", "insurance", "stalking", "traffic", "industrial", "labor", "civil", "criminal", "family", "intl"}   # 뒤 10개 = 분야별 단독 페이지
 
 
 def read_posts():
@@ -125,7 +125,7 @@ SITE = "https://buganglaw.com/"
 NOTES = ROOT / "notes"
 AREA_NAME = {"medical": "의료", "insurance": "보험", "stalking": "스토킹·강제추행", "traffic": "음주운전·교통사고",
              "industrial": "산재·중대재해", "labor": "직장 내 괴롭힘·해고",
-             "civil": "손해배상·민사", "criminal": "형사", "family": "이혼·재산분할·상속"}
+             "civil": "손해배상·민사", "criminal": "형사", "family": "이혼·재산분할·상속", "intl": "국제·출입국·외국인"}
 
 
 def note_page(it):

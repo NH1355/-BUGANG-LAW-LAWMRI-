@@ -71,7 +71,25 @@ PAGES = [
   faq=[("이혼한 뒤에도 재산분할을 청구할 수 있나요?","재산분할 청구권은 이혼한 날부터 2년 안에 행사해야 합니다. 기간이 지나면 청구할 수 없으니 서둘러 주십시오."),
        ("부모님 상속에서 제 몫이 거의 없습니다.","유류분 반환을 청구할 수 있는지 검토합니다. 반환 대상 증여·유증을 안 날부터 1년, 상속이 시작된 때부터 10년 안에 청구해야 합니다."),
        ("돌아가신 분의 빚이 더 많은 것 같습니다.","상속이 시작된 것을 안 날부터 3개월 안에 상속포기나 한정승인을 할 수 있습니다. 기간을 넘기면 빚까지 상속될 수 있으니 바로 상담하십시오.")]),
+ dict(slug="intl", short="국제·출입국·외국인", title="부산 외국인·출입국·국제분쟁 변호사", form="국제·출입국·외국인", kw="외국인",
+  lead="한국에 거주하거나 한국에서 사건이 생긴 외국인과 해외 관련 분쟁을 돕습니다. 외국인 형사사건, 체류·출입국 불이익 처분, 외국인 의료사고·보험금·손해배상, 해상보험·국제 거래 분쟁을 다룹니다.",
+  works=["외국인 형사 사건(수사·재판) 대응","체류·출입국 관련 불이익 처분 대응","외국인 의료사고·보험금·손해배상","해상보험·국제 거래 분쟁"],
+  steps=["사건 경위와 체류 자격·서류 정리","수사·행정 절차 대응(필요한 경우 통역 협의)","처분 불복(이의신청·행정심판·행정소송) 또는 소송","결과에 따른 체류·후속 절차 검토"],
+  faq=[("한국어를 잘 못해도 상담할 수 있나요?","상담 신청서에 편한 언어를 적어 주시면 진행 방법(통역 등)을 함께 정합니다. 전화와 ZOOM 등 화상 상담도 가능합니다."),
+       ("형사 처벌을 받으면 체류에 영향이 있나요?","형사 처분의 종류와 정도에 따라 체류 자격 연장이나 출국 조치에 영향이 있을 수 있습니다. 형사 절차 단계부터 체류 문제를 함께 검토해야 합니다."),
+       ("외국인도 한국 병원 의료사고로 손해배상을 청구할 수 있나요?","국적과 관계없이 청구할 수 있습니다. 진료기록 사본과 진료비 영수증을 먼저 확보해 두십시오.")],
+  ml=True),
 ]
+
+ML = """<section id="languages"><div class="wrap"><h2>Other languages</h2>
+<div class="ml">
+<div lang="en" id="en"><h3>English</h3><p>Bugang Law Office in Busan, Korea, helps foreign residents and people involved in cases in Korea: criminal investigations and trials, immigration and stay-permit disadvantages, medical malpractice, insurance claims and damages, and marine insurance or international trade disputes. Please call +82-51-507-3353 or use the online consultation form. Tell us your preferred language when you apply, and we will arrange how to proceed (for example, an interpreter). Video consultations (e.g., ZOOM) are available.</p></div>
+<div lang="zh-Hans" id="zh"><h3>中文</h3><p>韩国釜山的法律事务所阜江（Bugang）为在韩国居住或在韩国遇到案件的外国人提供帮助，包括刑事侦查与审判、出入境及滞留不利处分、医疗事故、保险金与损害赔偿，以及海上保险和国际交易纠纷。请致电 +82-51-507-3353 或通过网上咨询申请。申请时请写明您希望使用的语言，我们会商定沟通方式（如翻译）。也可通过 ZOOM 等进行视频咨询。</p></div>
+<div lang="vi" id="vi"><h3>Tiếng Việt</h3><p>Văn phòng Luật Bugang tại Busan, Hàn Quốc hỗ trợ người nước ngoài sinh sống tại Hàn Quốc hoặc có vụ việc tại Hàn Quốc: điều tra và xét xử hình sự, các quyết định bất lợi về cư trú và xuất nhập cảnh, sự cố y tế, tiền bảo hiểm và bồi thường thiệt hại, tranh chấp bảo hiểm hàng hải và thương mại quốc tế. Vui lòng gọi +82-51-507-3353 hoặc gửi đơn tư vấn trực tuyến. Hãy ghi ngôn ngữ bạn muốn sử dụng khi đăng ký, chúng tôi sẽ thống nhất cách thức (ví dụ: phiên dịch). Có thể tư vấn qua video (ZOOM).</p></div>
+<div lang="ja" id="ja"><h3>日本語</h3><p>韓国・釜山の法律事務所阜江（プガン）は、韓国に住む外国人や韓国で事件に関わった方を支援しています。刑事事件の捜査・裁判、在留・出入国に関する不利益処分、医療事故、保険金・損害賠償、海上保険・国際取引の紛争を扱います。お電話（+82-51-507-3353）またはオンライン相談フォームからご連絡ください。お申し込みの際にご希望の言語をお書きいただければ、通訳など進め方をご相談します。ZOOM等によるビデオ相談も可能です。</p></div>
+<div lang="hi" id="hi"><h3>हिन्दी</h3><p>दक्षिण कोरिया के बुसान में स्थित बुगांग लॉ ऑफ़िस कोरिया में रहने वाले या कोरिया में किसी मामले से जुड़े विदेशियों की सहायता करता है: आपराधिक जाँच और मुक़दमे, आव्रजन व निवास संबंधी प्रतिकूल निर्णय, चिकित्सा दुर्घटना, बीमा दावे और क्षतिपूर्ति, तथा समुद्री बीमा और अंतरराष्ट्रीय व्यापार विवाद। कृपया +82-51-507-3353 पर कॉल करें या ऑनलाइन परामर्श फ़ॉर्म भरें। आवेदन करते समय अपनी पसंदीदा भाषा लिखें, हम आगे की प्रक्रिया (जैसे दुभाषिया) तय करेंगे। ZOOM आदि से वीडियो परामर्श भी उपलब्ध है।</p></div>
+</div></div></section>
+"""
 
 CSS = """
 :root{--navy:#0f1f3a;--gold:#b08d57;--gold-dark:#8a6c3b;--ivory:#faf8f4;--line:#e4e0d6;--ink:#1b2430;--text:#364152;--muted:#5d6a7c;--orange:#ff9a3d;
@@ -108,6 +126,8 @@ h2::after{content:"";display:block;width:40px;height:3px;background:var(--gold);
 @media(max-width:800px){.aposts{grid-template-columns:1fr}}
 .cta-box{background:var(--navy);color:#fff;border-radius:6px;padding:30px;text-align:center}
 .cta-box p{color:#dfe5f0}.cta-box .tel{font-family:var(--serif);font-size:1.6rem;color:#f2dfb4;text-decoration:none}
+.ml{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ml>div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px}.ml h3{margin:0 0 8px;color:var(--navy)}.ml p{margin:0;font-size:.95rem;color:var(--text)}
+@media(max-width:800px){.ml{grid-template-columns:1fr}}
 .others a{display:inline-block;margin:4px 6px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;text-decoration:none;font-size:.9rem}
 footer{background:#0a1528;color:#9aa6bb;font-size:.85rem;padding:26px 0}
 @media(max-width:800px){.works{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}header nav a:not(.cta){display:none}}
@@ -144,13 +164,13 @@ def page(p):
 <nav><a href="./#areas">업무분야</a><a href="./#results">승소사례</a><a href="./#profile">변호사 소개</a><a class="cta" href="./?type={quote(p['form'])}#apply">상담 신청</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
-  <p class="crumb"><a href="./">홈</a> › 업무분야 › {e(p['short'])}</p>
+  <p class="crumb"><a href="./">홈</a> › 업무분야 › {e(p['short'])}{' · <a href="#en">English</a> · <a href="#zh">中文</a> · <a href="#vi">Tiếng Việt</a> · <a href="#ja">日本語</a> · <a href="#hi">हिन्दी</a>' if p.get("ml") else ""}</p>
   <h1>{e(p['title'])}</h1>
   <p>{e(p['lead'])}</p>
   <div class="btns"><a class="btn gold" href="./?type={quote(p['form'])}#apply">온라인 상담신청</a><a class="btn line" href="tel:0515073353">051-507-3353</a></div>
 </div></div>
 
-<section><div class="wrap"><h2>주요 업무</h2><ul class="works">{''.join(f'<li>{e(w)}</li>' for w in p['works'])}</ul></div></section>
+{ML if p.get("ml") else ""}<section><div class="wrap"><h2>주요 업무</h2><ul class="works">{''.join(f'<li>{e(w)}</li>' for w in p['works'])}</ul></div></section>
 
 <section class="alt"><div class="wrap"><h2>대응 순서</h2><ol class="steps">{''.join(f'<li>{e(s)}</li>' for s in p['steps'])}</ol>
 <p style="color:var(--muted);font-size:.88rem;margin-top:14px">사건마다 필요한 절차와 순서는 달라질 수 있습니다.</p></div></section>
