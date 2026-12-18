@@ -2,7 +2,7 @@
 """분야별 단독 페이지의 「이 분야 최신 글」 목록(area_posts.json)을 만든다.
 
 - 네이버·구글 블로그 피드의 새 글을 제목 키워드로 분야에 나눈다(한 글이 여러 분야에 들어갈 수 있음).
-- 관리자 글쓰기(admin.html)에서 게시 위치를 분야로 고른 글(latest.json 의 board=분야)도 합친다.
+- 관리자 글쓰기로 분야에 올린 글(latest.json 의 board=분야)은 페이지의 assets/area.js 가 합친다.
 - 발행 후 48시간이 지난 글만, 제목·짧은 요약·링크만 싣는다(update_cards.py 와 같은 기준).
 """
 import json
@@ -32,7 +32,16 @@ AREAS = {
 }
 
 
+def topic(title):
+    """대괄호 머리말·「○○변호사(가) 본」 같은 필자 소개를 떼고 주제어만 남긴다."""
+    t = uc.re.sub(r"^\[[^\]]*\]\s*", "", title)
+    t = uc.re.sub(r"^\S*변호사(의|가)?\s*(본|소개)?\s*", "", t)
+    t = uc.re.sub(r"[가-힣]*전문\s?변호사", "", t)
+    return t
+
+
 def area_of(text):
+    text = topic(text)
     return [a for a, kws in AREAS.items() if any(k in text for k in kws)]
 
 
@@ -43,7 +52,8 @@ def naver_all(raw, cutoff):
         link = (it.findtext("link") or "").strip()
         pub = it.findtext("pubDate")
         cats = " ".join((c.text or "") for c in it.findall("category"))
-        if not (title and link and pub) or title.startswith(uc.EXCLUDE_TITLE_PREFIXES) or uc.BOOK_TITLE_WORD in title:
+        if not (title and link and pub) or title.startswith(uc.EXCLUDE_TITLE_PREFIXES) or uc.BOOK_TITLE_WORD in title \
+                or set(cats.split()) & set(" ".join(uc.EXCLUDE_NAVER_CATEGORIES).split()):
             continue
         when = uc.parsedate_to_datetime(pub)
         if when.tzinfo is None:
@@ -79,12 +89,14 @@ def google_all(raw, cutoff):
 def main():
     cutoff = datetime.now(timezone.utc) - timedelta(hours=uc.DELAY_HOURS)
     posts = []
-    raw = uc.fetch(uc.NAVER_FEED)
-    if raw:
-        posts += naver_all(raw, cutoff)
-    raw = uc.fetch(uc.GOOGLE_FEED)
-    if raw:
-        posts += google_all(raw, cutoff)
+    raw_n, raw_g = uc.fetch(uc.NAVER_FEED), uc.fetch(uc.GOOGLE_FEED)
+    if (not raw_n or not raw_g) and OUT.exists():
+        print("피드 하나 이상을 읽지 못해 기존 목록을 유지합니다.")
+        return
+    if raw_n:
+        posts += naver_all(raw_n, cutoff)
+    if raw_g:
+        posts += google_all(raw_g, cutoff)
     if not posts and OUT.exists():
         print("피드를 읽지 못해 기존 목록을 유지합니다.")
         return

@@ -73,8 +73,8 @@ def clean(text, limit=SUMMARY_CHARS, title=""):
     if t and text.startswith(t):
         text = text[len(t):].lstrip(" -–—:·|")
     # 블로그 글머리 라벨(핵심 3줄 등) 정리
-    text = re.sub(r"^(핵심 ?3줄|쟁점|요약)\s*[:：]?\s*", "", text)
-    text = re.sub(r"^핵심 3줄\s*쟁점\s*[:：]?\s*", "", text)
+    for _ in range(3):   # 「핵심 3줄 쟁점:」처럼 겹친 머리말도 모두 뗀다
+        text = re.sub(r"^(핵심 ?3줄|쟁점|요약)\s*[:：]?\s*", "", text)
     return (text[:limit].rstrip() + "…") if len(text) > limit else text
 
 

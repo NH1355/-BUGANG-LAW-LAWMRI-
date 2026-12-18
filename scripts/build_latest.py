@@ -78,7 +78,7 @@ def read_posts():
             continue
         it["body"] = "\n".join(lines[idx + 1:]).strip()[:MAX_BODY]
         it["board"] = board
-        it["id"] = re.sub(r"[^0-9A-Za-z_-]", "", f.stem)[:60]
+        it["id"] = re.sub(r"[^0-9A-Za-z_-]", "", f.stem)[:60] or ("p" + __import__("hashlib").md5(str(f.relative_to(d)).encode("utf-8")).hexdigest()[:12])
         items.append(it)
     return items
 
@@ -114,7 +114,9 @@ def filter_results(items):
     for it in items:
         if it.get("board") == "results":
             m = re.search(r"blog\.naver\.com/(?:dearhn/|PostView\.naver\?.*?logNo=)(\d+)", it["link"])
-            if not (nos and m and m.group(1) in nos):
+            if nos is None:          # 목록을 못 읽은 날은 제외하지 않는다(기존 게시 유지)
+                out.append(it); continue
+            if not (m and m.group(1) in nos):
                 print("승소사례 제외(주요 위임사건 결과 글이 아님):", it["title"][:40])
                 continue
         out.append(it)
@@ -132,7 +134,7 @@ def note_page(it):
     """본문이 있는 글은 검색엔진이 읽을 수 있는 고정 페이지(notes/<id>.html)로 만든다."""
     e = html.escape
     paras = "".join(f"<p>{e(x)}</p>" for x in re.split(r"\n\s*\n|\n", it["body"]) if x.strip())
-    area = it.get("area") or (it["board"] if it["board"] in AREA_NAME else "")
+    area = it.get("area") if it.get("area") in AREA_NAME else (it["board"] if it["board"] in AREA_NAME else "")
     back = f'<a href="../{area}.html">{e(AREA_NAME[area])} 분야 안내 →</a>' if area else '<a href="../#cases">판례 해설 더 보기 →</a>'
     orig = f'<p class="orig"><a href="{e(it["link"])}" target="_blank" rel="noopener">자세한 해설은 블로그 원문에서 보기 →</a></p>' if it["link"] else ""
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": it["title"], "datePublished": it["date"],
