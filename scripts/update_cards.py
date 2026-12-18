@@ -26,7 +26,7 @@ DELAY_HOURS = 48          # 발행 후 이 시간이 지난 글만 게시
 SUMMARY_CHARS = 80        # 요약 글자 수 (짧게 유지)
 GOOGLE_COUNT = 8
 NAVER_COUNT = 6
-RESULTS_COUNT = 6
+RESULTS_COUNT = 40   # 2026-12-18 lawmri님 「가급적 많은 사건 노출」 — 카드는 5줄로 접혀 있음
 
 GOOGLE_FEED = "https://lawmri.blogspot.com/feeds/posts/default?max-results=30"
 NAVER_FEED = "https://rss.blog.naver.com/dearhn.xml"

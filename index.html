@@ -176,6 +176,22 @@
   .post p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.7}
   .post .go{margin-top:auto;padding-top:6px;color:var(--gold-dark);font-size:.88rem;font-weight:600}
   .post.case{border-left:4px solid var(--gold)}
+  /* 글 카드 통일 — 제목 2줄·본문 3줄, 줄 수가 적어도 같은 높이(2026-12-18 lawmri님 지시 「모든 창이 규칙적으로 정렬」) */
+  .grid .post b{font-size:.95rem;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:3em}
+  .grid .post p,.grid .post small:not(.date){font-size:.86rem;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:4.8em}
+  .grid .post .tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .grid{align-items:stretch}
+  /* 주요 위임사건 결과 — 사건마다 제목 2줄·요약 3줄로 접고 눌러서 펼친다(2026-12-18 lawmri님 지시: 호기심 유발·많은 사건 노출) */
+  #results .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  #results .post.case{padding:14px 16px 12px;gap:4px;cursor:pointer}
+  #results .post.case .tag{font-size:.7rem;padding:2px 8px}
+  #results .post.case b{font-size:.95rem;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #results .post.case p{font-size:.86rem;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:4.8em}
+  #results .post.case .go{display:none;font-size:.82rem}
+  #results .post.case .more{align-self:flex-end;margin-top:auto;font-size:.78rem;font-weight:700;color:var(--gold-dark)}
+  #results .post.case.open b,#results .post.case.open p{-webkit-line-clamp:unset;display:block}
+  #results .post.case.open .go{display:block}#results .post.case.open .more{display:none}
+
   .tag{align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.04em;background:var(--gold-soft);color:var(--gold-dark);padding:3px 10px;border-radius:2px}
   .grp{font-family:var(--serif);margin:46px 0 18px;font-size:1.12rem;color:var(--navy2);display:flex;align-items:center;gap:12px}
   .grp::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -865,6 +881,18 @@
     });
   }
   mark(); setTimeout(mark,1500); setTimeout(mark,4000);
+})();
+</script>
+<script>
+// 주요 위임사건 결과 — 첫 클릭은 펼치기, 펼친 뒤 「전문 보기」를 누르면 블로그로 이동(2026-12-18)
+(function(){
+  var box=document.getElementById('results'); if(!box) return;
+  box.querySelectorAll('.post.case').forEach(function(c){ if(!c.querySelector('.more')){ var m=document.createElement('span'); m.className='more'; m.textContent='결과 펼쳐 보기 ▾'; c.appendChild(m);} });
+  box.addEventListener('click',function(e){
+    var c=e.target.closest('.post.case'); if(!c) return;
+    if(c.classList.contains('open') && e.target.closest('.go')) return;      // 펼친 상태에서 전문 보기 → 이동
+    e.preventDefault(); c.classList.toggle('open');
+  });
 })();
 </script>
 </body>
