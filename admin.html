@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>글쓰기 (관리자) | 법률사무소 부강</title>
 <link rel="icon" type="image/png" href="assets/favicon_G.png">
+<!-- 2026-12-22 lawmri님 지시: 폰 「공유」 단추로 기사 링크를 바로 넘긴다(안드로이드 = 홈 화면에 추가 후 공유 목록, 아이폰 = 단추어) -->
+<link rel="manifest" href="admin-share.webmanifest">
+<link rel="apple-touch-icon" href="assets/emblem_G.png">
+<meta name="theme-color" content="#0f1f3a">
 <style>
   :root{--navy:#0f1f3a;--navy2:#1a3258;--gold:#b08d57;--gold-dark:#8a6c3b;--ivory:#faf8f4;--line:#e4e0d6;--ink:#1b2430;--muted:#5d6a7c;
         --serif:"Noto Serif KR","Nanum Myeongjo","Batang",serif;--sans:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
@@ -150,7 +154,15 @@
     TYPES[$('board').value].forEach(function (v) { var o = document.createElement('option'); o.textContent = v; s.appendChild(o); });
   }
   fillTypes();
-  $('board').addEventListener('change', function () { fillTypes(); preview(); });
+  // ★최신 뉴스 = 본문 없는 링크 카드(2026-12-22 lawmri님 지시) — 구분이 「뉴스」면 본문 칸을 잠근다
+  function lockBody() {
+    var news = $('type').value === '뉴스';
+    $('body').disabled = news;
+    $('body').placeholder = news ? '최신 뉴스는 본문 없이 제목·링크만 올립니다(기사 본문·해설을 싣지 않음).' : '여기에 글을 쓰세요. 줄바꿈은 그대로 표시됩니다.';
+    if (news) $('body').value = '';
+  }
+  $('board').addEventListener('change', function () { fillTypes(); lockBody(); preview(); });
+  $('type').addEventListener('change', function () { lockBody(); preview(); });
 
   function one(s) { return (s || '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '/').trim(); }
 
@@ -177,11 +189,29 @@
   function valid(p) {
     if (!p.date) { say('날짜를 입력하세요.', 'err'); return false; }
     if (!p.title) { say('제목을 입력하세요.', 'err'); return false; }
+    if (p.type === '뉴스' && p.body) { say('최신 뉴스는 본문 없는 링크 카드로만 올립니다. 「직접 쓰는 글」 칸을 비워 주세요.', 'err'); return false; }
     if (p.link && !/^https?:\/\//i.test(p.link)) { say('링크는 http:// 또는 https:// 로 시작해야 합니다.', 'err'); return false; }
     if ($('board').value === 'results' && !/blog\.naver\.com\/dearhn\/\d+/.test(p.link)) {
       say('승소사례는 네이버 블로그 「주요 위임사건 결과」 카테고리에 있는 글의 주소(https://blog.naver.com/dearhn/글번호)를 넣어야 합니다. 다른 카테고리 글은 홈페이지에 표시되지 않습니다.', 'err'); return false; }
     return true;
   }
+  // ★공유로 열린 경우(2026-12-22 lawmri님 지시 — 최신 뉴스는 해설 없이 링크만 공유):
+  //   ?url=&title=&text= 를 받아 게시 위치 「최신 판례 · 뉴스」, 구분 「뉴스」, 제목·링크를 채운다.
+  //   기사 본문·사진은 옮기지 않는다(언론사 저작권) — 제목·링크·(선택) 언론사 이름만.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var url = (q.get('url') || '').trim(), title = (q.get('title') || '').trim(), text = (q.get('text') || '').trim();
+    if (!url && !title && !text) return;
+    var m = (url || text).match(/https?:\/\/[^\s<>"']+/);
+    if (m) url = m[0];
+    if (!title && text) title = text.replace(/https?:\/\/[^\s<>"']+/g, '').trim();
+    $('board').value = 'latest'; fillTypes(); $('type').value = '뉴스'; lockBody();
+    if (title) $('title').value = title.replace(/\s+/g, ' ').slice(0, 150);
+    if (url) $('link').value = url;
+    say('공유된 기사입니다. 제목을 확인하고(언론사 이름은 「한 줄 설명」에) 「GitHub에서 저장」을 누르세요. 해설은 쓰지 않아도 됩니다.', 'ok');
+    history.replaceState(null, '', location.pathname);
+  })();
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('admin-sw.js', { scope: './admin' }).catch(function () {}); }
   ['date', 'type', 'title', 'link', 'summary', 'body'].forEach(function (id) { $(id).addEventListener('input', preview); });
   preview();
 

@@ -77,6 +77,10 @@ def read_posts():
         if not it:
             continue
         it["body"] = "\n".join(lines[idx + 1:]).strip()[:MAX_BODY]
+        # ★최신 뉴스 = 본문 없는 링크 카드(2026-12-22 lawmri님 지시) — 구분이 「뉴스」면 본문을 버린다.
+        #   기사 본문·해설을 홈페이지에 싣지 않고, 별도 페이지(notes/)·사이트맵도 만들지 않는다.
+        if it.get("type", "").replace(" ", "") == "뉴스":
+            it["body"] = ""
         it["board"] = board
         it["id"] = re.sub(r"[^0-9A-Za-z_-]", "", f.stem)[:60] or ("p" + __import__("hashlib").md5(str(f.relative_to(d)).encode("utf-8")).hexdigest()[:12])
         items.append(it)
