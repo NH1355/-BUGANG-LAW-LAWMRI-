@@ -188,8 +188,75 @@ def replace_block(text, name, new_inner):
     return pat.sub(lambda m: f"{m.group(1)}\n{new_inner}\n      {m.group(3)}", text)
 
 
+ARCHIVE = HOME.parent / "blog.html"
+ARCHIVE_FEED = "https://lawmri.blogspot.com/feeds/posts/default?max-results=150"
+
+
+def write_archive(raw):
+    """blog.html — 구글 블로그 공개 글 전체 목록(제목·날짜·링크만, 2026-12-23 lawmri님 「보완해」).
+    서치 콘솔 실측(색인 3 · 「발견됨-미색인」 42)에 따라, 구글이 이미 색인한 홈페이지에서
+    블로그 글 전부로 가는 링크 길을 둔다. 본문은 옮기지 않는다(중복 문서 방지). 못 읽으면 기존 파일 유지."""
+    rows = []
+    for e in ET.fromstring(raw).findall(f"{ATOM}entry"):
+        title = (e.findtext(f"{ATOM}title") or "").strip()
+        link = next((l.get("href") for l in e.findall(f"{ATOM}link") if l.get("rel") == "alternate"), None)
+        pub = (e.findtext(f"{ATOM}published") or "")[:10]
+        if title and link and pub and not title.startswith(EXCLUDE_TITLE_PREFIXES):
+            rows.append((pub, title, link))
+    if not rows:
+        return False
+    rows.sort(reverse=True)
+    esc = html.escape
+    lis = "\n".join(f'<li><a href="{esc(u)}">{esc(t)}</a> <small>{d.replace("-", ". ")}.</small></li>' for d, t, u in rows)
+    page = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>판례 해설 블로그 전체 글 목록 | 법률사무소 부강 박행남 변호사</title>
+<meta name="description" content="법률사무소 부강 박행남 변호사가 판결문을 읽고 정리한 판례 해설 블로그(lawmri.blogspot.com) 전체 글 목록입니다. 의료·보험·형사·노동·행정 판례.">
+<link rel="canonical" href="https://buganglaw.com/blog.html">
+<link rel="icon" type="image/png" href="assets/favicon_G.png">
+<style>
+  body{{margin:0;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:#1b2430;background:#faf8f4;line-height:1.8;font-size:16px}}
+  header{{background:#0f1f3a;color:#fff}}
+  header .in{{max-width:820px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;gap:10px}}
+  header img{{width:34px;height:34px;border-radius:50%}}
+  header a{{margin-left:auto;color:#d6dded;text-decoration:none;font-size:.9rem}}
+  main{{max-width:820px;margin:0 auto;padding:34px 22px 70px}}
+  h1{{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;color:#0f1f3a;font-size:1.6rem}}
+  p,li{{color:#364152}} ol{{padding-left:1.4em}} li{{margin:6px 0}}
+  li a{{color:#0f1f3a}} small{{color:#8a8f98;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="assets/emblem_G.png" alt=""><b>법률사무소 부강(阜江)</b><a href="./">홈페이지로 →</a></div></header>
+<main>
+<h1>판례 해설 블로그 전체 글</h1>
+<p>박행남 변호사가 판결문을 읽고 정리한 판례 해설입니다(최신순 {len(rows)}건). 제목을 누르면 블로그 원문으로 이동합니다.</p>
+<ol>
+{lis}
+</ol>
+<p><a href="https://blog.naver.com/dearhn">네이버 블로그 바로가기</a> · <a href="./">홈페이지로</a></p>
+</main>
+</body>
+</html>
+"""
+    old = ARCHIVE.read_text(encoding="utf-8") if ARCHIVE.exists() else ""
+    if old != page:
+        ARCHIVE.write_text(page, encoding="utf-8")
+        print(f"blog.html 갱신 ({len(rows)}건)")
+    return True
+
+
 def main():
     cutoff = datetime.now(timezone.utc) - timedelta(hours=DELAY_HOURS)
+    raw_all = fetch(ARCHIVE_FEED)
+    if raw_all:
+        try:
+            write_archive(raw_all)
+        except ET.ParseError as e:
+            print(f"[경고] 전체 목록 피드 해석 실패: {e}")
     text = HOME.read_text(encoding="utf-8")
     before = text
 
