@@ -274,6 +274,7 @@
   footer .name img{width:30px;height:30px;border-radius:50%;flex:none}
   footer p{margin:6px 0;line-height:1.75}
 
+  .langsw{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.langsw button{font:inherit;font-size:.82rem;padding:4px 10px;border:1px solid rgba(160,130,60,.55);border-radius:14px;background:transparent;color:inherit;cursor:pointer}.langsw button.on{background:#b08a3e;color:#fff;border-color:#b08a3e}
   /* 모바일 하단 상담 바 */
   .qbar{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:8px}
   .qbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;width:76px;height:76px;border-radius:14px;text-decoration:none;font-size:.78rem;font-weight:700;line-height:1.3;text-align:center;box-shadow:0 6px 18px rgba(15,31,58,.18);transition:transform .15s}
@@ -635,44 +636,46 @@
     <div class="apply closed" id="apply">
       <div class="apply-h">
         <p class="eyebrow">ONLINE</p>
-        <h3>온라인 상담신청</h3>
-        <p class="lead2">판결문으로 설명하고, 판례로 대응합니다.</p>
-        <p>상황을 간단히 남겨 주시면 박행남 변호사가 직접 읽어 본 뒤 남기신 번호로 연락드립니다.</p>
-        <p>멀리 계시거나 방문이 어려우시면 ZOOM 등 화상 상담으로도 진행합니다.</p>
-        <button type="button" class="btn gold apply-toggle" aria-expanded="false" aria-controls="applyForm">온라인 상담신청 작성하기</button>
-        <p class="sec">신청 내용과 첨부파일은 사무소가 관리하는 구글 계정(국외 서버 포함 가능)에 비공개로 저장되며, 공유하지 않습니다.</p>
+        <h3 data-i="title">온라인 상담신청</h3>
+        <div class="langsw" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button><button type="button" data-l="vi">Tiếng Việt</button><button type="button" data-l="ja">日本語</button><button type="button" data-l="hi">हिन्दी</button></div>
+        <p class="lead2" data-i="lead">판결문으로 설명하고, 판례로 대응합니다.</p>
+        <p data-i="p1">상황을 간단히 남겨 주시면 박행남 변호사가 직접 읽어 본 뒤 남기신 번호로 연락드립니다.</p>
+        <p data-i="p2">멀리 계시거나 방문이 어려우시면 ZOOM 등 화상 상담으로도 진행합니다.</p>
+        <button type="button" class="btn gold apply-toggle" data-i="t_open" aria-expanded="false" aria-controls="applyForm">온라인 상담신청 작성하기</button>
+        <p class="sec" data-i="sec">신청 내용과 첨부파일은 사무소가 관리하는 구글 계정(국외 서버 포함 가능)에 비공개로 저장되며, 공유하지 않습니다.</p>
       </div>
       <form id="applyForm" novalidate>
         <div class="frow">
-          <label>문의유형 <em>*</em>
+          <label><span data-i="l_type">문의유형</span> <em>*</em>
             <select name="type" required>
               <option value="">선택해 주세요</option>
               <option>의료·보건</option><option>보험</option><option>스토킹·강제추행</option><option>중대재해·산재</option>
               <option>음주운전·교통사고·무면허</option><option>손해배상·민사</option><option>형사</option><option>이혼·재산분할·상속</option><option>노동(직장 내 괴롭힘·해고)</option>
               <option>국제·출입국·외국인</option><option>기타</option>
             </select></label>
-          <label>성함 <em>*</em><input name="name" maxlength="30" required placeholder="성함"></label>
+          <label><span data-i="l_name">성함</span> <em>*</em><input name="name" maxlength="30" required placeholder="성함"></label>
         </div>
         <div class="frow">
-          <label>연락처 <em>*</em><input name="phone" type="tel" inputmode="tel" maxlength="20" required placeholder="010-0000-0000"></label>
-          <label>이메일 <small>(선택)</small><input name="email" type="email" maxlength="80" placeholder="회신을 메일로 원하시면 적어 주세요"></label>
+          <label><span data-i="l_phone">연락처</span> <em>*</em><input name="phone" type="tel" inputmode="tel" maxlength="20" required placeholder="010-0000-0000"></label>
+          <label><span data-i="l_email">이메일</span> <small data-i="opt">(선택)</small><input name="email" type="email" maxlength="80" placeholder="회신을 메일로 원하시면 적어 주세요"></label>
         </div>
-        <label>내용 <em>*</em><textarea name="body" maxlength="3000" required placeholder="언제, 어떤 일이 있었는지 간단히 적어 주세요. 주민등록번호·계좌번호 등은 적지 마세요."></textarea></label>
+        <label><span data-i="l_body">내용</span> <em>*</em><textarea name="body" maxlength="3000" required placeholder="언제, 어떤 일이 있었는지 간단히 적어 주세요. 주민등록번호·계좌번호 등은 적지 마세요."></textarea></label>
         <div class="frow">
-          <label>희망 상담 방식 <small>(선택)</small>
+          <label><span data-i="l_mode">희망 상담 방식</span> <small data-i="opt">(선택)</small>
             <select name="mode"><option value="">상관없음</option><option>방문 상담</option><option>전화 상담</option><option>ZOOM 등 화상 상담</option></select></label>
-          <label>첨부파일 <small>(선택, 5개·합계 10MB까지)</small>
+          <label><span data-i="l_files">첨부파일</span> <small data-i="filelim">(선택, 5개·합계 10MB까지)</small>
             <input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.zip,.txt"></label>
         </div>
-        <p class="fnote">폴더는 압축(zip)해서 올려 주세요. 판결문·진단서·계약서·문자 캡처 등을 올리시면 검토가 빨라집니다.</p>
-        <label>알게 된 경로 <small>(선택)</small>
+        <p class="fnote" data-i="fnote">폴더는 압축(zip)해서 올려 주세요. 판결문·진단서·계약서·문자 캡처 등을 올리시면 검토가 빨라집니다.</p>
+        <label><span data-i="l_via">알게 된 경로</span> <small data-i="opt">(선택)</small>
           <select name="via"><option value="">선택 안 함</option><option>네이버 검색</option><option>구글 검색</option><option>네이버 블로그</option><option>구글 블로그</option><option>지인 소개</option><option>기타</option></select></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="agree">
-          <p><b>개인정보 수집·이용 동의</b> 수집 항목: 성함, 연락처, 이메일(선택), 문의 내용, 첨부파일(선택) · 목적: 상담 신청 확인과 회신 · 보관 기간: 접수일부터 1년(사건을 맡게 되면 사건 종결 시까지) 후 삭제 · 보관: Google LLC 클라우드(국외 이전 포함). 동의하지 않으실 수 있으나, 그 경우 온라인 신청은 할 수 없고 전화로 문의하실 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
-          <label class="chk"><input type="checkbox" name="agree" value="Y" required> 위 내용에 동의합니다 <em>*</em></label>
+          <p data-ih="agree"><b>개인정보 수집·이용 동의</b> 수집 항목: 성함, 연락처, 이메일(선택), 문의 내용, 첨부파일(선택) · 목적: 상담 신청 확인과 회신 · 보관 기간: 접수일부터 1년(사건을 맡게 되면 사건 종결 시까지) 후 삭제 · 보관: Google LLC 클라우드(국외 이전 포함). 동의하지 않으실 수 있으나, 그 경우 온라인 신청은 할 수 없고 전화로 문의하실 수 있습니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
+          <label class="chk"><input type="checkbox" name="agree" value="Y" required> <span data-i="chk">위 내용에 동의합니다</span> <em>*</em></label>
         </div>
-        <button type="submit" class="btn gold">상담 신청하기</button>
+        <button type="submit" class="btn gold" data-i="submit">상담 신청하기</button>
+        <input type="hidden" name="lang" value="ko">
         <p class="fmsg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -864,40 +867,85 @@
 <script>
 (function(){
   var f=document.getElementById('applyForm'); if(!f) return;
+  // 상담신청 다국어 — 화면 문구만 바꾸고 시트로 가는 값은 한국어 그대로(2026-12-24 lawmri님 지시)
+  var LNAME={ko:'한국어',en:'English',zh:'中文',vi:'Tiếng Việt',ja:'日本語',hi:'हिन्दी'};
+  var OPT={
+   en:['Please select','Medical·Health','Insurance','Stalking·Sexual assault','Serious accidents·Industrial accidents','DUI·Traffic accidents·Unlicensed driving','Damages·Civil','Criminal','Divorce·Property division·Inheritance','Labor (workplace harassment·dismissal)','International·Immigration·Foreigners','Other','No preference','Visit our office','Phone','Video (ZOOM, etc.)','Prefer not to say','Naver search','Google search','Naver blog','Google blog','Referral','Other'],
+   zh:['请选择','医疗·保健','保险','跟踪骚扰·强制猥亵','重大灾害·工伤','酒驾·交通事故·无证驾驶','损害赔偿·民事','刑事','离婚·财产分割·继承','劳动（职场欺凌·解雇）','国际·出入境·外国人','其他','均可','到事务所面谈','电话咨询','视频咨询（ZOOM等）','不选择','Naver搜索','Google搜索','Naver博客','Google博客','熟人介绍','其他'],
+   vi:['Vui lòng chọn','Y tế·Sức khỏe','Bảo hiểm','Theo dõi quấy rối·Cưỡng ép tình dục','Tai nạn nghiêm trọng·Tai nạn lao động','Lái xe say rượu·Tai nạn giao thông·Không bằng lái','Bồi thường thiệt hại·Dân sự','Hình sự','Ly hôn·Phân chia tài sản·Thừa kế','Lao động (quấy rối nơi làm việc·sa thải)','Quốc tế·Xuất nhập cảnh·Người nước ngoài','Khác','Không quan trọng','Đến văn phòng','Qua điện thoại','Qua video (ZOOM, v.v.)','Không chọn','Tìm kiếm Naver','Tìm kiếm Google','Blog Naver','Blog Google','Người quen giới thiệu','Khác'],
+   ja:['選択してください','医療・保健','保険','ストーカー・強制わいせつ','重大災害・労災','飲酒運転・交通事故・無免許','損害賠償・民事','刑事','離婚・財産分与・相続','労働（職場いじめ・解雇）','国際・出入国・外国人','その他','どちらでも','事務所で面談','電話相談','ビデオ相談（ZOOM等）','選択しない','Naver検索','Google検索','Naverブログ','Googleブログ','知人の紹介','その他'],
+   hi:['कृपया चुनें','चिकित्सा·स्वास्थ्य','बीमा','पीछा करना·यौन उत्पीड़न','गंभीर दुर्घटना·औद्योगिक दुर्घटना','नशे में ड्राइविंग·सड़क दुर्घटना·बिना लाइसेंस','क्षतिपूर्ति·दीवानी','आपराधिक','तलाक·संपत्ति बँटवारा·उत्तराधिकार','श्रम (कार्यस्थल उत्पीड़न·बर्खास्तगी)','अंतरराष्ट्रीय·आप्रवासन·विदेशी','अन्य','कोई भी','कार्यालय आकर','फ़ोन पर','वीडियो (ZOOM आदि)','नहीं बताना','Naver खोज','Google खोज','Naver ब्लॉग','Google ब्लॉग','परिचित द्वारा','अन्य']};
+  var TX={
+   en:{title:'Online Consultation Request',lead:'We explain with court rulings and respond with case law.',p1:'Briefly describe your situation. Attorney Park Haeng-nam will read it personally and contact you at the number you leave.',p2:'If you are far away or cannot visit, we can consult by video (ZOOM, etc.). Please tell us your preferred language; we will arrange an interpreter if needed.',sec:'Your request and attachments are stored privately in a Google account managed by our office (servers may be outside Korea) and are not shared.',t_open:'Write an online request',t_close:'Close form',l_type:'Type of inquiry',l_name:'Name',l_phone:'Phone',l_email:'Email',opt:'(optional)',l_body:'Details',l_mode:'Preferred consultation method',l_files:'Attachments',filelim:'(optional, up to 5 files·10MB total)',fnote:'Please compress folders (zip). Judgments, medical certificates, contracts or message screenshots help us review faster.',l_via:'How did you find us?',chk:'I agree to the above',submit:'Submit request',ph_name:'Your name',ph_phone:'e.g. 010-0000-0000 or +82-10-…',ph_email:'If you prefer a reply by email',ph_body:'Briefly describe when and what happened. Do not include resident registration numbers, bank account numbers, etc.',
+    agree:'<b>Consent to collection and use of personal information</b> Items: name, phone, email (optional), inquiry details, attachments (optional) · Purpose: confirming and responding to your consultation request · Retention: 1 year from receipt (if we take your case, until the case is closed), then deleted · Storage: Google LLC cloud (including transfer outside Korea). You may refuse, but then you cannot apply online; you can still contact us by phone. <a href="privacy.html" target="_blank">Privacy Policy (Korean)</a>',
+    m_type:'Please select the type of inquiry.',m_name:'Please enter your name.',m_phone:'Please check your phone number.',m_body:'Please enter the details.',m_email:'Please check your email address.',m_agree:'You must agree to the collection and use of personal information to apply.',m_fcnt:'You can attach up to 5 files.',m_fsize:'Attachments must total 10MB or less.',m_up:'Uploading files…',m_send:'Sending…',m_read:'Could not read the file. Please select it again.',m_ok:'Your request has been received. We will contact you after reviewing it.',m_fail:'Could not submit. Please call +82-51-507-3353.',m_fail2:'Could not submit. Please call +82-51-507-3353.'},
+   zh:{title:'在线咨询申请',lead:'以判决书说明，以判例应对。',p1:'请简要说明您的情况，朴行男律师将亲自阅读，并按您留下的号码与您联系。',p2:'如您身在远方或无法来访，也可通过视频（ZOOM等）咨询。请告诉我们您方便使用的语言，如有需要我们将安排翻译。',sec:'申请内容和附件将以非公开方式保存在本事务所管理的Google账户中（服务器可能位于韩国境外），不会对外共享。',t_open:'填写在线咨询申请',t_close:'收起申请表',l_type:'咨询类型',l_name:'姓名',l_phone:'联系电话',l_email:'电子邮件',opt:'（选填）',l_body:'内容',l_mode:'希望的咨询方式',l_files:'附件',filelim:'（选填，最多5个·合计10MB）',fnote:'文件夹请压缩（zip）后上传。上传判决书、诊断书、合同、短信截图等可加快审阅。',l_via:'您是如何得知本所的',chk:'我同意以上内容',submit:'提交申请',ph_name:'姓名',ph_phone:'例：010-0000-0000 或 +82-10-…',ph_email:'如希望通过邮件回复请填写',ph_body:'请简要说明何时发生了什么事。请勿填写居民登记号码、银行账号等。',
+    agree:'<b>同意收集·使用个人信息</b> 收集项目：姓名、联系电话、电子邮件（选填）、咨询内容、附件（选填）· 目的：确认并回复咨询申请 · 保存期限：自受理之日起1年（如委托案件，则至案件终结时）后删除 · 保存：Google LLC云端（包括向韩国境外转移）。您可以不同意，但此时无法在线申请，可通过电话咨询。<a href="privacy.html" target="_blank">个人信息处理方针（韩文）</a>',
+    m_type:'请选择咨询类型。',m_name:'请填写姓名。',m_phone:'请确认联系电话。',m_body:'请填写内容。',m_email:'请确认电子邮件地址。',m_agree:'须同意收集·使用个人信息后方可申请。',m_fcnt:'最多可上传5个附件。',m_fsize:'附件合计须在10MB以下。',m_up:'正在上传文件…',m_send:'正在发送…',m_read:'无法读取文件，请重新选择。',m_ok:'申请已受理，确认后将与您联系。',m_fail:'提交失败，请致电 +82-51-507-3353。',m_fail2:'提交失败，请致电 +82-51-507-3353。'},
+   vi:{title:'Đăng ký tư vấn trực tuyến',lead:'Giải thích bằng bản án, ứng phó bằng án lệ.',p1:'Vui lòng mô tả ngắn gọn tình huống của bạn. Luật sư Park Haeng-nam sẽ trực tiếp đọc và liên hệ theo số điện thoại bạn để lại.',p2:'Nếu ở xa hoặc không thể đến văn phòng, bạn có thể được tư vấn qua video (ZOOM, v.v.). Vui lòng cho biết ngôn ngữ bạn muốn dùng; chúng tôi sẽ sắp xếp phiên dịch nếu cần.',sec:'Nội dung đăng ký và tệp đính kèm được lưu riêng tư trong tài khoản Google do văn phòng quản lý (máy chủ có thể ở ngoài Hàn Quốc) và không được chia sẻ.',t_open:'Viết đơn đăng ký trực tuyến',t_close:'Đóng biểu mẫu',l_type:'Loại yêu cầu',l_name:'Họ tên',l_phone:'Số điện thoại',l_email:'Email',opt:'(không bắt buộc)',l_body:'Nội dung',l_mode:'Hình thức tư vấn mong muốn',l_files:'Tệp đính kèm',filelim:'(không bắt buộc, tối đa 5 tệp·tổng 10MB)',fnote:'Vui lòng nén thư mục (zip). Bản án, giấy chẩn đoán, hợp đồng, ảnh chụp tin nhắn giúp chúng tôi xem xét nhanh hơn.',l_via:'Bạn biết đến chúng tôi qua đâu?',chk:'Tôi đồng ý với nội dung trên',submit:'Gửi đăng ký',ph_name:'Họ tên',ph_phone:'VD: 010-0000-0000 hoặc +82-10-…',ph_email:'Nếu muốn được trả lời qua email',ph_body:'Vui lòng mô tả ngắn gọn sự việc xảy ra khi nào, như thế nào. Không ghi số đăng ký cư trú, số tài khoản ngân hàng, v.v.',
+    agree:'<b>Đồng ý thu thập và sử dụng thông tin cá nhân</b> Mục thu thập: họ tên, số điện thoại, email (không bắt buộc), nội dung yêu cầu, tệp đính kèm (không bắt buộc) · Mục đích: xác nhận và trả lời yêu cầu tư vấn · Thời hạn lưu: 1 năm kể từ ngày tiếp nhận (nếu nhận ủy quyền vụ việc thì đến khi kết thúc vụ việc), sau đó xóa · Nơi lưu: đám mây Google LLC (bao gồm chuyển ra ngoài Hàn Quốc). Bạn có thể không đồng ý, nhưng khi đó không thể đăng ký trực tuyến; bạn vẫn có thể liên hệ qua điện thoại. <a href="privacy.html" target="_blank">Chính sách bảo mật (tiếng Hàn)</a>',
+    m_type:'Vui lòng chọn loại yêu cầu.',m_name:'Vui lòng nhập họ tên.',m_phone:'Vui lòng kiểm tra số điện thoại.',m_body:'Vui lòng nhập nội dung.',m_email:'Vui lòng kiểm tra địa chỉ email.',m_agree:'Bạn cần đồng ý thu thập và sử dụng thông tin cá nhân để đăng ký.',m_fcnt:'Có thể đính kèm tối đa 5 tệp.',m_fsize:'Tổng dung lượng tệp đính kèm phải từ 10MB trở xuống.',m_up:'Đang tải tệp lên…',m_send:'Đang gửi…',m_read:'Không đọc được tệp. Vui lòng chọn lại.',m_ok:'Đăng ký đã được tiếp nhận. Chúng tôi sẽ liên hệ sau khi xem xét.',m_fail:'Không gửi được. Vui lòng gọi +82-51-507-3353.',m_fail2:'Không gửi được. Vui lòng gọi +82-51-507-3353.'},
+   ja:{title:'オンライン相談申込',lead:'判決文で説明し、判例で対応します。',p1:'状況を簡単にご記入いただければ、朴行男弁護士が直接読んだうえで、ご記入の番号にご連絡します。',p2:'遠方の方やご来所が難しい方は、ビデオ（ZOOM等）でもご相談いただけます。ご希望の言語をお知らせください。必要に応じて通訳を手配します。',sec:'申込内容と添付ファイルは、当事務所が管理するGoogleアカウント（韓国国外のサーバーを含む場合があります）に非公開で保存され、共有されません。',t_open:'オンライン相談を申し込む',t_close:'申込フォームを閉じる',l_type:'お問い合わせの種類',l_name:'お名前',l_phone:'電話番号',l_email:'メールアドレス',opt:'（任意）',l_body:'内容',l_mode:'ご希望の相談方法',l_files:'添付ファイル',filelim:'（任意、5個・合計10MBまで）',fnote:'フォルダは圧縮（zip）してアップロードしてください。判決文・診断書・契約書・メッセージのスクリーンショットなどがあると検討が早くなります。',l_via:'当事務所を知ったきっかけ',chk:'上記内容に同意します',submit:'申し込む',ph_name:'お名前',ph_phone:'例：010-0000-0000 または +82-10-…',ph_email:'メールでの返信をご希望の場合',ph_body:'いつ、どのようなことがあったか簡単にご記入ください。住民登録番号・口座番号などは記入しないでください。',
+    agree:'<b>個人情報の収集・利用への同意</b> 収集項目：お名前、電話番号、メールアドレス（任意）、お問い合わせ内容、添付ファイル（任意）・目的：相談申込の確認と回答・保存期間：受付日から1年（事件を受任した場合は事件終結まで）経過後に削除・保存先：Google LLCクラウド（韓国国外への移転を含む）。同意しないこともできますが、その場合オンライン申込はできず、お電話でお問い合わせいただけます。<a href="privacy.html" target="_blank">個人情報処理方針（韓国語）</a>',
+    m_type:'お問い合わせの種類を選択してください。',m_name:'お名前をご記入ください。',m_phone:'電話番号をご確認ください。',m_body:'内容をご記入ください。',m_email:'メールアドレスをご確認ください。',m_agree:'個人情報の収集・利用に同意いただく必要があります。',m_fcnt:'添付ファイルは5個までです。',m_fsize:'添付ファイルは合計10MB以下にしてください。',m_up:'ファイルをアップロードしています…',m_send:'送信しています…',m_read:'ファイルを読み込めませんでした。もう一度選択してください。',m_ok:'お申込みを受け付けました。確認後ご連絡いたします。',m_fail:'送信できませんでした。+82-51-507-3353 までお電話ください。',m_fail2:'送信できませんでした。+82-51-507-3353 までお電話ください。'},
+   hi:{title:'ऑनलाइन परामर्श अनुरोध',lead:'हम न्यायालय के फ़ैसलों से समझाते हैं और नज़ीरों से जवाब देते हैं।',p1:'अपनी स्थिति संक्षेप में लिखें। अधिवक्ता पार्क हेंग-नाम स्वयं इसे पढ़कर आपके दिए गए नंबर पर संपर्क करेंगे।',p2:'यदि आप दूर हैं या कार्यालय नहीं आ सकते, तो वीडियो (ZOOM आदि) से परामर्श संभव है। अपनी पसंद की भाषा बताएँ; ज़रूरत हो तो हम दुभाषिए की व्यवस्था करेंगे।',sec:'आपका अनुरोध और संलग्न फ़ाइलें कार्यालय द्वारा प्रबंधित Google खाते में निजी रूप से रखी जाती हैं (सर्वर कोरिया के बाहर हो सकते हैं) और साझा नहीं की जातीं।',t_open:'ऑनलाइन अनुरोध लिखें',t_close:'फ़ॉर्म बंद करें',l_type:'पूछताछ का प्रकार',l_name:'नाम',l_phone:'फ़ोन नंबर',l_email:'ईमेल',opt:'(वैकल्पिक)',l_body:'विवरण',l_mode:'पसंदीदा परामर्श तरीका',l_files:'संलग्न फ़ाइलें',filelim:'(वैकल्पिक, अधिकतम 5 फ़ाइलें·कुल 10MB)',fnote:'फ़ोल्डर को zip करके अपलोड करें। फ़ैसले, मेडिकल प्रमाणपत्र, अनुबंध या संदेशों के स्क्रीनशॉट से समीक्षा जल्दी होती है।',l_via:'आपको हमारे बारे में कैसे पता चला?',chk:'मैं उपरोक्त से सहमत हूँ',submit:'अनुरोध भेजें',ph_name:'आपका नाम',ph_phone:'उदा. 010-0000-0000 या +82-10-…',ph_email:'यदि ईमेल से उत्तर चाहते हैं',ph_body:'संक्षेप में लिखें कि कब और क्या हुआ। निवासी पंजीकरण संख्या, बैंक खाता संख्या आदि न लिखें।',
+    agree:'<b>व्यक्तिगत जानकारी के संग्रह और उपयोग की सहमति</b> संग्रहीत जानकारी: नाम, फ़ोन नंबर, ईमेल (वैकल्पिक), पूछताछ का विवरण, संलग्न फ़ाइलें (वैकल्पिक) · उद्देश्य: परामर्श अनुरोध की पुष्टि और उत्तर · अवधि: प्राप्ति से 1 वर्ष (यदि हम मामला लेते हैं तो मामला समाप्त होने तक), फिर हटाया जाएगा · भंडारण: Google LLC क्लाउड (कोरिया के बाहर हस्तांतरण सहित)। आप सहमति से इनकार कर सकते हैं, पर तब ऑनलाइन आवेदन नहीं हो सकेगा; आप फ़ोन से संपर्क कर सकते हैं। <a href="privacy.html" target="_blank">गोपनीयता नीति (कोरियाई)</a>',
+    m_type:'कृपया पूछताछ का प्रकार चुनें।',m_name:'कृपया अपना नाम लिखें।',m_phone:'कृपया फ़ोन नंबर जाँचें।',m_body:'कृपया विवरण लिखें।',m_email:'कृपया ईमेल पता जाँचें।',m_agree:'आवेदन के लिए व्यक्तिगत जानकारी के संग्रह और उपयोग पर सहमति आवश्यक है।',m_fcnt:'अधिकतम 5 फ़ाइलें संलग्न की जा सकती हैं।',m_fsize:'संलग्न फ़ाइलें कुल 10MB या उससे कम होनी चाहिए।',m_up:'फ़ाइलें अपलोड हो रही हैं…',m_send:'भेजा जा रहा है…',m_read:'फ़ाइल पढ़ी नहीं जा सकी। कृपया फिर से चुनें।',m_ok:'आपका अनुरोध प्राप्त हो गया है। समीक्षा के बाद हम संपर्क करेंगे।',m_fail:'भेजा नहीं जा सका। कृपया +82-51-507-3353 पर कॉल करें।',m_fail2:'भेजा नहीं जा सका। कृपया +82-51-507-3353 पर कॉल करें।'}};
+  var KO={t_open:'온라인 상담신청 작성하기',t_close:'신청서 접기',m_type:'문의유형을 선택해 주세요.',m_name:'성함을 적어 주세요.',m_phone:'연락처를 확인해 주세요.',m_body:'내용을 적어 주세요.',m_email:'이메일 주소를 확인해 주세요.',m_agree:'개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.',m_fcnt:'첨부파일은 5개까지 올릴 수 있습니다.',m_fsize:'첨부파일은 모두 합쳐 10MB 이하로 올려 주세요.',m_up:'파일을 올리는 중입니다…',m_send:'보내는 중입니다…',m_read:'파일을 읽지 못했습니다. 다시 선택해 주세요.',m_ok:'신청이 접수되었습니다. 확인 후 연락드리겠습니다.',m_fail:'접수하지 못했습니다. 전화로 문의해 주세요.',m_fail2:'접수하지 못했습니다. 051-507-3353으로 전화 주세요.'};
+  var LANG='ko', ap=document.getElementById('apply');
+  function T(k){ return (LANG!=='ko'&&TX[LANG][k])||KO[k]||k; }
+  var orig={}, els=ap.querySelectorAll('[data-i],[data-ih]');
+  [].forEach.call(els,function(e,i){ e.setAttribute('data-ix',i); orig[i]=e.innerHTML; });
+  var phs=[].map.call(f.querySelectorAll('[placeholder]'),function(e){return [e,e.getAttribute('placeholder')];});
+  var opts=[].concat([].slice.call(f.type.options),[].slice.call(f.mode.options),[].slice.call(f.via.options));
+  opts.forEach(function(o){ o.value=o.value; o.setAttribute('data-ko',o.textContent); });
+  var PHK={name:'ph_name',phone:'ph_phone',email:'ph_email',body:'ph_body'};
+  function setLang(l){
+    if(!LNAME[l]) l='ko'; LANG=l; f.elements['lang'].value=l;
+    [].forEach.call(els,function(e){ var k=e.getAttribute('data-i')||e.getAttribute('data-ih');
+      e.innerHTML=(l==='ko')?orig[e.getAttribute('data-ix')]:(e.hasAttribute('data-ih')?TX[l][k]:(TX[l][k]||'').replace(/[<>&]/g,''))||orig[e.getAttribute('data-ix')]; });
+    if(tg) tg.textContent=T(box.classList.contains('closed')?'t_open':'t_close');
+    phs.forEach(function(p){ p[0].setAttribute('placeholder',l==='ko'?p[1]:(TX[l][PHK[p[0].name]]||p[1])); });
+    opts.forEach(function(o,i){ o.textContent=l==='ko'?o.getAttribute('data-ko'):OPT[l][i]; });
+    ap.querySelectorAll('.langsw button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-l')===l); });
+    f.setAttribute('lang',l==='zh'?'zh-Hans':l);
+  }
+  ap.querySelectorAll('.langsw button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.getAttribute('data-l')); }); });
   // 상담신청 접기 — 버튼·「#apply」 링크·?type= 로 들어오면 펼친다(2026-12-18 lawmri님 지시)
   var box=document.getElementById('apply'), tg=box&&box.querySelector('.apply-toggle');
-  function openApply(focus){ if(!box) return; box.classList.remove('closed'); if(tg){tg.setAttribute('aria-expanded','true');tg.textContent='신청서 접기';}
+  function openApply(focus){ if(!box) return; box.classList.remove('closed'); if(tg){tg.setAttribute('aria-expanded','true');tg.textContent=T('t_close');}
     if(focus){ setTimeout(function(){ box.scrollIntoView({behavior:'smooth',block:'start'}); var s=f.querySelector('select,input'); if(s) s.focus({preventScroll:true}); },60); } }
-  function closeApply(){ box.classList.add('closed'); if(tg){tg.setAttribute('aria-expanded','false');tg.textContent='온라인 상담신청 작성하기';} }
+  function closeApply(){ box.classList.add('closed'); if(tg){tg.setAttribute('aria-expanded','false');tg.textContent=T('t_open');} }
   if(tg) tg.addEventListener('click',function(){ box.classList.contains('closed')?openApply(true):closeApply(); });
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href*="#apply"]'); if(a) openApply(true); });
   window.addEventListener('hashchange',function(){ if(location.hash==='#apply') openApply(true); });
   try{ if(location.hash==='#apply'||new URLSearchParams(location.search).get('type')) openApply(true); }catch(e){}
   try{var q=new URLSearchParams(location.search).get('type');if(q){[].forEach.call(f.type.options,function(o){if(o.text===q)f.type.value=q;});}}catch(e){}
+  try{var lq=new URLSearchParams(location.search).get('lang');if(lq&&LNAME[lq]){setLang(lq);openApply(true);}}catch(e){}
   var EP='https://script.google.com/macros/s/AKfycbx-LV_vGwX22p5t2OljC7YVAy5bubR4gLjyZXT4cmuMyDUQXqUQEN4fUzS8iS8vnY_rgg/exec', msg=f.querySelector('.fmsg'), btn=f.querySelector('button');
   function say(m,c){msg.textContent=m;msg.className='fmsg '+(c||'');}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var d=new FormData(f), ph=(d.get('phone')||'').replace(/[^0-9]/g,'');
-    if(!d.get('type')) return say('문의유형을 선택해 주세요.','err');
-    if(!(d.get('name')||'').trim()) return say('성함을 적어 주세요.','err');
-    if(ph.length<9) return say('연락처를 확인해 주세요.','err');
-    if(!(d.get('body')||'').trim()) return say('내용을 적어 주세요.','err');
-    var em=(d.get('email')||'').trim(); if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say('이메일 주소를 확인해 주세요.','err');
-    if(!f.agree.checked) return say('개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.','err');
+    if(!d.get('type')) return say(T('m_type'),'err');
+    if(!(d.get('name')||'').trim()) return say(T('m_name'),'err');
+    if(ph.length<9) return say(T('m_phone'),'err');
+    if(!(d.get('body')||'').trim()) return say(T('m_body'),'err');
+    var em=(d.get('email')||'').trim(); if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say(T('m_email'),'err');
+    if(!f.agree.checked) return say(T('m_agree'),'err');
     var fl=f.files.files, tot=0;
-    if(fl.length>5) return say('첨부파일은 5개까지 올릴 수 있습니다.','err');
+    if(fl.length>5) return say(T('m_fcnt'),'err');
     for(var i=0;i<fl.length;i++) tot+=fl[i].size;
-    if(tot>10*1024*1024) return say('첨부파일은 모두 합쳐 10MB 이하로 올려 주세요.','err');
-    btn.disabled=true; say(fl.length?'파일을 올리는 중입니다…':'보내는 중입니다…');
-    var body=new URLSearchParams(); d.forEach(function(v,k){ if(k!=='files') body.append(k,v); });
+    if(tot>10*1024*1024) return say(T('m_fsize'),'err');
+    btn.disabled=true; say(fl.length?T('m_up'):T('m_send'));
+    var body=new URLSearchParams(); d.forEach(function(v,k){ if(k==='files') return; if(k==='body'&&LANG!=='ko') v='[Language: '+LNAME[LANG]+']\n'+v; body.append(k,v); });
     var reads=[].map.call(fl,function(file,i){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){body.append('f'+i,String(r.result).split(',')[1]);body.append('n'+i,file.name);body.append('m'+i,file.type||'application/octet-stream');ok();};r.onerror=no;r.readAsDataURL(file);});});
-    Promise.all(reads).then(function(){ return send(); }).catch(function(){btn.disabled=false;say('파일을 읽지 못했습니다. 다시 선택해 주세요.','err');});
+    Promise.all(reads).then(function(){ return send(); }).catch(function(){btn.disabled=false;say(T('m_read'),'err');});
     function send(){ return fetch(EP,{method:'POST',body:body}).then(function(r){return r.json();}).then(function(j){
-      if(j.ok){f.reset();say('신청이 접수되었습니다. 확인 후 연락드리겠습니다.','ok');}else{say(j.msg||'접수하지 못했습니다. 전화로 문의해 주세요.','err');}
+      if(j.ok){f.reset();f.elements['lang'].value=LANG;say(T('m_ok'),'ok');}else{say(j.msg||T('m_fail'),'err');}
     }).catch(function(){
-      fetch(EP,{method:'POST',mode:'no-cors',body:body}).then(function(){f.reset();say('신청이 접수되었습니다. 확인 후 연락드리겠습니다.','ok');})
-      .catch(function(){say('접수하지 못했습니다. 051-507-3353으로 전화 주세요.','err');});
+      fetch(EP,{method:'POST',mode:'no-cors',body:body}).then(function(){f.reset();f.elements['lang'].value=LANG;say(T('m_ok'),'ok');})
+      .catch(function(){say(T('m_fail2'),'err');});
     }).finally(function(){btn.disabled=false;}); }
   });
 })();
