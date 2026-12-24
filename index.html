@@ -40,6 +40,14 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
   /* ---------- 상단 ---------- */
+  .langbar{background:#0a1628;border-bottom:1px solid rgba(176,141,87,.35)}
+  .langbar .wrap{display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:44px;padding-top:6px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none}
+  .langbar .wrap::-webkit-scrollbar{display:none}
+  .langbar span{color:#d5deee;font-size:.92rem;margin-right:6px;white-space:nowrap;letter-spacing:.01em}
+  .langbar span b{color:#e9d3a6;font-weight:600}
+  .langbar a{color:#f2dfb4;text-decoration:none;font-size:.95rem;font-weight:600;padding:6px 14px;border:1px solid rgba(176,141,87,.6);border-radius:18px;white-space:nowrap;transition:background .15s,color .15s}
+  .langbar a:hover,.langbar a:focus{background:var(--gold);color:#0f1f3a;outline:none}
+  @media(max-width:860px){.langbar .wrap{justify-content:center;flex-wrap:wrap;gap:5px;overflow:visible}.langbar span{display:none}.langbar a{font-size:.86rem;padding:5px 9px}}
   header.top{position:sticky;top:0;z-index:30;background:rgba(15,31,58,.97);backdrop-filter:blur(6px);border-bottom:1px solid rgba(176,141,87,.45)}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
   .brand{font-family:var(--serif);font-weight:700;font-size:1.2rem;letter-spacing:.02em;color:#fff;text-decoration:none;white-space:nowrap}
@@ -311,6 +319,7 @@
 </head>
 <body>
 
+<div class="langbar" aria-label="Language"><div class="wrap"><span>🌐 <b>Foreign clients</b> · 외국인 상담 안내</span><a href="intl.html#en" lang="en" hreflang="en">English</a><a href="intl.html#ja" lang="ja" hreflang="ja">日本語</a><a href="intl.html#zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="intl.html#vi" lang="vi" hreflang="vi">Tiếng Việt</a><a href="intl.html#hi" lang="hi" hreflang="hi">हिन्दी</a></div></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/emblem_G.png" alt="" width="38" height="38">법률사무소 부강<span>(阜江)</span></a>
