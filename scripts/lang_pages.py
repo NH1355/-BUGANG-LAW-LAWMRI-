@@ -301,7 +301,7 @@ def page(code):
 <div class="hero"><div class="wrap">
 <h1>{e(t["h1"])}</h1>
 <p>{e(t["lead"])}</p>
-<div class="btns"><a class="btn gold" href="tel:{TEL1.replace('-', '')}">{e(t["btn_call"])}</a><a class="btn line" href="{FORM}">{e(t["btn_form"])}</a><a class="btn line" href="{KAKAO}" target="_blank" rel="noopener">{e(t["kakao"])}</a></div>
+<div class="btns"><a class="btn gold" href="tel:{TEL1.replace('-', '')}">{e(t["btn_call"])}</a><a class="btn line" href="{FORM.replace('?type=', f'?lang={code}&type=')}">{e(t["btn_form"])}</a><a class="btn line" href="{KAKAO}" target="_blank" rel="noopener">{e(t["kakao"])}</a></div>
 </div></div>
 
 <section><div class="wrap"><h2>{e(t["intl_h"])}</h2><ul class="works">{intl}</ul></div></section>
@@ -320,7 +320,7 @@ def page(code):
 <dt>{e(t["l_tel"])}</dt><dd><a class="tel" href="tel:{TEL1.replace('-', '')}">{TEL1}</a> · <a class="tel" href="tel:{TEL2.replace('-', '')}">{TEL2}</a></dd>
 {email_row}{fb_row}<dt>{e(t["l_addr"])}</dt><dd>{e(t["addr"])}</dd>
 <dt>{e(t["l_chat"])}</dt><dd><a href="{KAKAO}" target="_blank" rel="noopener">{e(t["kakao"])}</a> · <a href="{NAVER}" target="_blank" rel="noopener">{e(t["naver"])}</a></dd>
-<dt>{e(t["l_form"])}</dt><dd><a href="{FORM}">{e(t["form_txt"])}</a></dd>
+<dt>{e(t["l_form"])}</dt><dd><a href="{FORM.replace('?type=', f'?lang={code}&type=')}">{e(t["form_txt"])}</a></dd>
 </dl>
 <p class="note">{e(t["note"])}</p>
 </div></div></section>
