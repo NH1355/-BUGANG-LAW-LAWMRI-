@@ -9,8 +9,8 @@ from pathlib import Path
 import html, json
 
 ROOT = Path(__file__).resolve().parent.parent
-EMAIL = ""  # 공개 이메일 확정 시 기입
-FACEBOOK = ""  # 페이스북 페이지·메신저 주소 확정 시 기입(예: https://m.me/...)
+EMAIL = "dearhn@gmail.com"  # 2026-12-26 lawmri님 지정
+FACEBOOK = "https://www.facebook.com/haengnampark"  # 2026-12-26 lawmri님 지정(프로필 — 메신저로 메시지)
 TEL1, TEL2 = "+82-51-507-3353", "+82-51-507-3354"
 KAKAO = "https://pf.kakao.com/_pQZxlG/chat"
 NAVER = "https://talk.naver.com/W5TLFR"
