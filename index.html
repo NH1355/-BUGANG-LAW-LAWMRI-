@@ -939,7 +939,7 @@
     for(var i=0;i<fl.length;i++) tot+=fl[i].size;
     if(tot>10*1024*1024) return say(T('m_fsize'),'err');
     btn.disabled=true; say(fl.length?T('m_up'):T('m_send'));
-    var body=new URLSearchParams(); d.forEach(function(v,k){ if(k==='files') return; if(k==='body'&&LANG!=='ko') v='[Language: '+LNAME[LANG]+']\n'+v; body.append(k,v); });
+    var body=new URLSearchParams(); var fr=(new URLSearchParams(location.search).get('from')||'').replace(/[^\w-]/g,'').slice(0,60); d.forEach(function(v,k){ if(k==='files') return; if(k==='body'&&fr) v='[보고 온 글: '+fr+']\n'+v; if(k==='body'&&LANG!=='ko') v='[Language: '+LNAME[LANG]+']\n'+v; body.append(k,v); });
     var reads=[].map.call(fl,function(file,i){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){body.append('f'+i,String(r.result).split(',')[1]);body.append('n'+i,file.name);body.append('m'+i,file.type||'application/octet-stream');ok();};r.onerror=no;r.readAsDataURL(file);});});
     Promise.all(reads).then(function(){ return send(); }).catch(function(){btn.disabled=false;say(T('m_read'),'err');});
     function send(){ return fetch(EP,{method:'POST',body:body}).then(function(r){return r.json();}).then(function(j){

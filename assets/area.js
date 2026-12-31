@@ -7,8 +7,11 @@
     var list=[];
     (r[1]||[]).forEach(function(it){ if(it.board===area||it.area===area) list.push({date:it.date,title:it.title,link:it.page||it.link,summary:it.summary,src:it.type||'사무소 소식',page:it.page}); });
     ((r[0]||{})[area]||[]).forEach(function(it){ if(!list.some(function(x){return x.link&&x.link===it.link;})) list.push(it); });
+    /* 홈페이지에 직접 올린 글은 바로 위 「판례 해설」 칸에 이미 있으므로 되풀이하지 않는다 */
+    list=list.filter(function(x){return !(x.page&&document.querySelector('a.apost[href="'+x.page+'"]'));});
     list.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});
     box.textContent='';
+    if(!list.length&&document.querySelector('a.apost[href]')){ box.closest('section').style.display='none'; return; }
     if(!list.length){ box.appendChild(el('p','', '곧 이 분야의 글을 소개해 드리겠습니다.')); return; }
     list.slice(0,9).forEach(function(it){
       var ok=/^https?:\/\//i.test(it.link||'')||it.page; var a=el(ok?'a':'div','apost');

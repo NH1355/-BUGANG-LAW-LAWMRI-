@@ -133,6 +133,7 @@ h2::after{content:"";display:block;width:40px;height:3px;background:var(--gold);
 .others a{display:inline-block;margin:4px 6px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;text-decoration:none;font-size:.9rem}
 footer{background:#0a1528;color:#9aa6bb;font-size:.85rem;padding:26px 0}
 @media(max-width:800px){.works{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}header nav a:not(.cta){display:none}}
+.mbar{display:none}@media(max-width:800px){body{padding-bottom:58px}.mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a1528}.mbar a{color:#fff;text-decoration:none;text-align:center;padding:15px 4px;font-size:.92rem;font-weight:600}.mbar a+a{border-left:1px solid rgba(255,255,255,.14)}.mbar a.call{background:#8a6c3b}}
 """
 
 
@@ -197,6 +198,7 @@ def page(p):
 
 <footer><div class="wrap">법률사무소 부강(阜江) · 대표변호사 박행남 · 부산 연제구 법원로 20, 801호(거제동, 로제스티빌딩) · 051-507-3353, 3354<br>
 이 페이지는 일반적인 법률 정보이며, 구체적인 사건은 기록을 검토한 뒤에 말씀드릴 수 있습니다. <a href="privacy.html">개인정보처리방침</a></div></footer>
+<div class="mbar" aria-label="빠른 상담"><a class="call" href="tel:0515073353">전화 상담</a><a href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener">네이버 톡톡</a><a href="https://pf.kakao.com/_pQZxlG/chat" target="_blank" rel="noopener">카카오톡</a></div>
 <script src="assets/area.js" defer></script>
 </body>
 </html>

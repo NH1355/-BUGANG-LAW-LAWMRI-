@@ -13,6 +13,7 @@
 import html
 import json
 import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -144,7 +145,19 @@ h2{font-family:"Noto Serif KR","Nanum Myeongjo",serif;color:#0f1f3a;font-size:1.
 .d{color:#8a6c3b;font-size:.9rem}.orig a,.nav a{color:#8a6c3b;font-weight:700}.cta{background:#0f1f3a;color:#fff;border-radius:6px;padding:22px;margin-top:30px}
 .cta a{color:#f2dfb4;font-weight:700}.rel{margin-top:30px;border-top:1px solid #e3dccd;padding-top:10px}.rel a{display:block;color:#0f1f3a;margin:8px 0}
 .rel small,.list small{color:#5d6a7c}.list a{display:block;color:#0f1f3a;margin:10px 0;text-decoration:none}.list a b{display:block}
-footer{font-size:.8rem;color:#5d6a7c;max-width:760px;margin:0 auto;padding:0 22px 40px}"""
+footer{font-size:.8rem;color:#5d6a7c;max-width:760px;margin:0 auto;padding:0 22px 40px}
+.cta b{display:block;font-size:1.1rem;margin-bottom:4px}.cta .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cta .bt a{border:1px solid #b08d57;border-radius:4px;padding:9px 16px;text-decoration:none}.cta .bt a:first-child{background:#8a6c3b;color:#fff}
+.mbar{display:none}@media(max-width:800px){body{padding-bottom:58px}.mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a1528}.mbar a{color:#fff;text-decoration:none;text-align:center;padding:15px 4px;font-size:.92rem;font-weight:600}.mbar a+a{border-left:1px solid rgba(255,255,255,.14)}.mbar a.call{background:#8a6c3b}}"""
+MBAR = '''<div class="mbar" aria-label="빠른 상담"><a class="call" href="tel:0515073353">전화 상담</a><a href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener">네이버 톡톡</a><a href="https://pf.kakao.com/_pQZxlG/chat" target="_blank" rel="noopener">카카오톡</a></div>'''
+# 상담 신청칸 「문의유형」과 글자가 같아야 자동 선택된다(index.html)
+FORM_TYPE = {"medical": "의료·보건", "insurance": "보험", "stalking": "스토킹·강제추행", "industrial": "중대재해·산재", "traffic": "음주운전·교통사고·무면허",
+             "civil": "손해배상·민사", "criminal": "형사", "family": "이혼·재산분할·상속", "labor": "노동(직장 내 괴롭힘·해고)", "intl": "국제·출입국·외국인"}
+
+
+def apply_url(area, nid):
+    q = {"from": nid}
+    if area in FORM_TYPE: q["type"] = FORM_TYPE[area]
+    return "../?" + html.escape(urllib.parse.urlencode(q)) + "#apply"
 AUTHOR = {"@type": "Person", "name": "박행남", "jobTitle": "변호사", "worksFor": {"@type": "LegalService", "name": "법률사무소 부강", "url": SITE}}
 
 
@@ -175,13 +188,34 @@ def body_html(body):
     return "".join(out), faq
 
 
+# 2027-01-02 글부터 분야별 주소(<분야>/<id>.html)를 쓴다 — 그 전 글은 notes/ 주소를 그대로 둔다(주소를 옮기지 않음, 2027-01-01 lawmri님 지시)
+AREA_URL_FROM = "2027-01-02"
+# 같은 분야 글이 3건보다 적으면 가까운 분야 글로 채운다
+NEAR = {"medical": ["insurance"], "insurance": ["medical", "traffic"], "stalking": ["criminal"], "traffic": ["criminal", "insurance"],
+        "industrial": ["labor", "insurance"], "labor": ["industrial"], "civil": ["family", "insurance"], "criminal": ["stalking", "traffic"],
+        "family": ["civil"], "intl": ["criminal", "civil"]}
+
+
+def page_path(it):
+    a = area_of_item(it)
+    return f"{a}/{it['id']}.html" if a and it["date"][:10] >= AREA_URL_FROM else f"notes/{it['id']}.html"
+
+
+def related_of(it, by_area):
+    a = area_of_item(it)
+    out = [r for r in by_area[a] if r is not it][:5]
+    for b in NEAR.get(a, []):
+        out += by_area.get(b, [])[:max(0, 3 - len(out))]
+    return out
+
+
 def note_page(it, related):
     """본문이 있는 글은 검색엔진이 읽을 수 있는 고정 페이지(notes/<id>.html)로 만든다."""
     e = html.escape
     paras, faq = body_html(it["body"])
     area = area_of_item(it)
     imgs = sorted((NOTES / "img").glob(f"{it['id']}-*.jpg")) if (NOTES / "img").is_dir() else []
-    fig = lambda f, alt: (f'<figure style="margin:22px 0"><img src="img/{f.name}" alt="{e(alt)}" width="1080" height="608" '
+    fig = lambda f, alt: (f'<figure style="margin:22px 0"><img src="../notes/img/{f.name}" alt="{e(alt)}" width="1080" height="608" '
                           f'loading="lazy" style="width:100%;height:auto;border-radius:6px"></figure>')
     if imgs:
         i = paras.find("</p>")
@@ -192,18 +226,18 @@ def note_page(it, related):
         f2 = fig(imgs[1], it["title"] + " 핵심 정리")
         paras = paras[:j] + f2 + paras[j:] if j >= 0 else paras + f2
     img_urls = [SITE + "notes/img/" + f.name for f in imgs]
-    url = SITE + "notes/" + it["id"] + ".html"
+    url = SITE + page_path(it)
     desc = it["summary"] or re.sub(r"\s+", " ", it["body"])[:120]
     back = f'<a href="../{area}.html">{e(AREA_NAME[area])} 분야 안내 →</a> · ' if area else ""
-    back += '<a href="./">분야별 판례 해설 모아보기 →</a>'
+    back += '<a href="../notes/">분야별 판례 해설 모아보기 →</a>'
     lab = ("판결 원문(국가법령정보센터) 보기" if "law.go.kr" in it["link"] else "기사 원문 보기" if "news.naver.com" in it["link"]
            else "자세한 해설은 블로그 원문에서 보기")
     orig = f'<p class="orig"><a href="{e(it["link"])}" target="_blank" rel="noopener">{lab} →</a></p>' if it["link"] else ""
-    crumb_vis = '<p class="crumb"><a href="../">홈</a> › ' + (f'<a href="../{area}.html">{e(AREA_NAME[area])}</a> › ' if area else "") + '<a href="./">판례 해설</a></p>'
+    crumb_vis = '<p class="crumb"><a href="../">홈</a> › ' + (f'<a href="../{area}.html">{e(AREA_NAME[area])}</a> › ' if area else "") + '<a href="../notes/">판례 해설</a></p>'
     rel = ""
     if related:
-        rel = '<div class="rel"><h2>같은 분야 다른 글</h2>' + "".join(
-            f'<a href="{e(r["id"])}.html">{e(r["title"])} <small>{e(r["date"])}</small></a>' for r in related) + "</div>"
+        rel = '<div class="rel"><h2>' + ("같은 분야 다른 글" if all(area_of_item(r) == area for r in related) else "함께 보면 좋은 글") + '</h2>' + "".join(
+            f'<a href="../{e(page_path(r))}">{e(r["title"])} <small>{e(r["date"])}</small></a>' for r in related) + "</div>"
     crumbs = [{"@type": "ListItem", "position": 1, "name": "홈", "item": SITE}]
     if area:
         crumbs.append({"@type": "ListItem", "position": 2, "name": AREA_NAME[area], "item": f"{SITE}{area}.html"})
@@ -231,7 +265,7 @@ def note_page(it, related):
 <body><header><a href="../">법률사무소 부강<span>(阜江)</span></a></header>
 <main>{crumb_vis}<span class="tag">{e(it['type'])}</span><h1>{e(it['title'])}</h1><p class="d">{e(it['date'])} · 변호사 박행남</p>
 {paras}{orig}<p class="nav">{back}</p>{rel}
-<div class="cta">상담이 필요하시면 <a href="../#apply">온라인 상담신청</a> 또는 <a href="tel:0515073353">051-507-3353</a> · 방문이 어려우시면 ZOOM 등 화상 상담도 가능합니다.</div></main>
+<div class="cta"><b>비슷한 일을 겪고 계십니까</b>상황을 간단히 남겨 주시면 변호사가 읽어 본 뒤 연락드립니다. 방문이 어려우시면 ZOOM 등 화상 상담도 가능합니다.<div class="bt"><a href="{apply_url(area, it['id'])}">온라인 상담신청</a><a href="tel:0515073353">051-507-3353</a><a href="https://pf.kakao.com/_pQZxlG/chat" target="_blank" rel="noopener">카카오톡</a><a href="https://talk.naver.com/W5TLFR" target="_blank" rel="noopener">네이버 톡톡</a></div></div></main>{MBAR}
 <footer>이 글은 판결문을 바탕으로 정리한 일반적인 법률 정보이며, 구체적인 사건은 기록을 검토한 뒤에 말씀드릴 수 있습니다.</footer></body></html>
 """
 
@@ -247,10 +281,10 @@ def hub_page(by_area):
         name = AREA_NAME.get(a, "기타")
         head = f'<h2><a href="../{a}.html">{e(name)}</a></h2>' if a else f"<h2>{e(name)}</h2>"
         secs.append(head + '<div class="list">' + "".join(
-            f'<a href="{e(it["id"])}.html"><b>{e(it["title"])}</b><small>{e(it["date"])} · {e(it["summary"])}</small></a>' for it in lst) + "</div>")
+            f'<a href="../{e(page_path(it))}"><b>{e(it["title"])}</b><small>{e(it["date"])} · {e(it["summary"])}</small></a>' for it in lst) + "</div>")
         for it in lst:
             n += 1
-            items_ld.append({"@type": "ListItem", "position": n, "url": SITE + "notes/" + it["id"] + ".html", "name": it["title"]})
+            items_ld.append({"@type": "ListItem", "position": n, "url": SITE + page_path(it), "name": it["title"]})
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "분야별 판례 해설 | 법률사무소 부강",
           "url": SITE + "notes/", "author": AUTHOR, "mainEntity": {"@type": "ItemList", "itemListElement": items_ld}}
     return f"""<!DOCTYPE html>
@@ -274,7 +308,7 @@ def area_block(area, lst):
     e = html.escape
     if not lst:
         return ""
-    cards = "".join(f'<a class="apost" href="notes/{e(it["id"])}.html"><span class="tag">{e(it["type"])}</span><b>{e(it["title"])}</b>'
+    cards = "".join(f'<a class="apost" href="{e(page_path(it))}"><span class="tag">{e(it["type"])}</span><b>{e(it["title"])}</b>'
                     f'<small>{e(it["summary"])}</small><small class="d">{e(it["date"])}</small></a>' for it in lst[:9])
     return (f'\n<section><div class="wrap"><h2>{e(AREA_NAME[area])} 판례 해설</h2><div class="aposts">{cards}</div>'
             f'<p class="links" style="margin-top:16px"><a href="notes/">분야별 판례 해설 모아보기 →</a></p></div></section>\n')
@@ -302,12 +336,16 @@ def write_notes(items):
     for it in notes:
         by_area.setdefault(area_of_item(it), []).append(it)
     for it in notes:
-        rel = [r for r in by_area[area_of_item(it)] if r is not it][:5]
-        (NOTES / f"{it['id']}.html").write_text(note_page(it, rel), encoding="utf-8")
-        it["page"] = f"notes/{it['id']}.html"
+        it["page"] = page_path(it)
+        f = ROOT / it["page"]
+        if not f.parent.exists():      # 분야 폴더 — 주소창에 /family/ 만 쳐도 분야 페이지로 간다
+            f.parent.mkdir()
+            a = f.parent.name
+            (f.parent / "index.html").write_text(f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{AREA_NAME[a]}</title><link rel="canonical" href="{SITE}{a}.html"><meta http-equiv="refresh" content="0;url=../{a}.html"></head><body><a href="../{a}.html">{AREA_NAME[a]} 분야 안내</a></body></html>\n', encoding="utf-8")
+        f.write_text(note_page(it, related_of(it, by_area)), encoding="utf-8")
         keep[it["page"]] = it["date"]
-    for f in NOTES.glob("*.html"):
-        if f.name != "index.html" and f"notes/{f.name}" not in keep:
+    for f in [x for d in ["notes"] + AREA_ORDER for x in (ROOT / d).glob("*.html")]:
+        if f.name != "index.html" and f"{f.parent.name}/{f.name}" not in keep:
             f.unlink()
     if notes:
         (NOTES / "index.html").write_text(hub_page(by_area), encoding="utf-8")
@@ -336,7 +374,7 @@ def write_rss(notes):
             return format_datetime(datetime.now(kst))
     rows = []
     for it in notes[:50]:
-        url = SITE + "notes/" + it["id"] + ".html"
+        url = SITE + page_path(it)
         paras, _ = body_html(it["body"])
         imgs = sorted((NOTES / "img").glob(f"{it['id']}-*.jpg")) if (NOTES / "img").is_dir() else []
         head = "".join(f'<p><img src="{SITE}notes/img/{f.name}" alt="{e(it["title"])}"></p>' for f in imgs[:1])
