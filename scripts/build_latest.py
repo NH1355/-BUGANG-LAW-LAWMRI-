@@ -144,7 +144,7 @@ h1{font-family:"Noto Serif KR","Nanum Myeongjo",serif;color:#0f1f3a;font-size:1.
 h2{font-family:"Noto Serif KR","Nanum Myeongjo",serif;color:#0f1f3a;font-size:1.15rem;margin:28px 0 6px}
 .d{color:#8a6c3b;font-size:.9rem}.orig a,.nav a{color:#8a6c3b;font-weight:700}.cta{background:#0f1f3a;color:#fff;border-radius:6px;padding:22px;margin-top:30px}
 .cta a{color:#f2dfb4;font-weight:700}.rel{margin-top:30px;border-top:1px solid #e3dccd;padding-top:10px}.rel a{display:block;color:#0f1f3a;margin:8px 0}
-.rel small,.list small{color:#5d6a7c}.list a{display:block;color:#0f1f3a;margin:10px 0;text-decoration:none}.list a b{display:block}
+.rel small,.list small{color:#5d6a7c}.list a{display:block;color:#0f1f3a;margin:10px 0;text-decoration:none}.list a b{display:block}h2 a{color:inherit;text-decoration:none}.list a{background:#fff;border:1px solid #e3dccd;border-left:3px solid #b08d57;border-radius:4px;padding:14px 18px;margin:12px 0}.list a b{line-height:1.55}.list .ex{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:.92rem;line-height:1.7;color:#364152;margin:6px 0 4px}
 footer{font-size:.8rem;color:#5d6a7c;max-width:760px;margin:0 auto;padding:0 22px 40px}
 .cta b{display:block;font-size:1.1rem;margin-bottom:4px}.cta .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cta .bt a{border:1px solid #b08d57;border-radius:4px;padding:9px 16px;text-decoration:none}.cta .bt a:first-child{background:#8a6c3b;color:#fff}
 .mbar{display:none}@media(max-width:800px){body{padding-bottom:58px}.mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a1528}.mbar a{color:#fff;text-decoration:none;text-align:center;padding:15px 4px;font-size:.92rem;font-weight:600}.mbar a+a{border-left:1px solid rgba(255,255,255,.14)}.mbar a.call{background:#8a6c3b}}"""
@@ -270,6 +270,58 @@ def note_page(it, related):
 """
 
 
+def short_title(it):
+    """목록용 제목 — 앞의 「○○변호사,」와 끝의 「(법원 사건번호)」를 떼어 2줄 안에 질문이 보이게 한다. 글 페이지 제목은 그대로."""
+    t = re.sub(r"^[가-힣]{2,12}변호사,\s*", "", it["title"])
+    m = re.search(r"\s*\(([^()]*(?:법원|지법|고법|지원)[^()]*\d)\)$", t)
+    return (t[:m.start()], m.group(1)) if m else (t, "")
+
+
+def excerpt(it, lo=170, hi=240):
+    """목록에 3줄 이상 보이는 미리보기 — 한 줄 요약 + 본문 첫 문장들(소제목 말·Q/A 제외). 본문에 있는 글자만 쓴다."""
+    out = it["summary"].strip()
+    if out and out[-1] not in ".?!":
+        out += "."
+    for x in it["body"].splitlines():
+        x = x.strip()
+        if re.match(r"^(?:Q|A|질문|답변?)\s*[:：.]", x):
+            break
+        x = re.sub(r"^-?\s*[가-힣 ]{2,16}\s*:\s*", "", x)
+        for s in re.split(r"(?<=[다요까]\.)\s+|(?<=\?)\s+", x):
+            if len(out) >= lo:
+                return out
+            if s and re.search(r"[.?!]$", s):
+                out = (out + " " + s).strip()
+                if len(out) > hi:
+                    return out[:hi].rstrip() + "…"
+    return out
+
+
+HOME_PER_AREA = 3
+
+
+def write_home_cases(by_area):
+    """index.html 「판례 해설」 — 분야별로 최근 글 제목 2줄·미리보기 3줄(2027-01-01 lawmri님 지시)."""
+    e = html.escape
+    idx = ROOT / "index.html"
+    boxes = []
+    for a in AREA_ORDER:
+        lst = by_area.get(a) or []
+        if not lst:
+            continue
+        rows = ""
+        for it in lst[:HOME_PER_AREA]:
+            t, src = short_title(it)
+            rows += (f'<a class="cn" href="{e(page_path(it))}"><b>{e(t)}</b><span class="ex">{e(excerpt(it))}</span>'
+                     f'<small>{e(src + " · " if src else "")}{e(it["date"])}</small></a>')
+        boxes.append(f'<div class="cbox"><h3><a href="notes/#{a}">{e(AREA_NAME[a])}</a><a class="all" href="notes/#{a}">전체 {len(lst)}건 →</a></h3>{rows}</div>')
+    s = idx.read_text(encoding="utf-8")
+    n = re.sub(r"<!-- CASENOTES:START -->.*?<!-- CASENOTES:END -->",
+               lambda m: '<!-- CASENOTES:START --><div class="cboxes">' + "\n".join(boxes) + "</div><!-- CASENOTES:END -->", s, flags=re.S)
+    if n != s:
+        idx.write_text(n, encoding="utf-8")
+
+
 def hub_page(by_area):
     """notes/index.html — 분야별 판례 해설 모아보기(검색엔진이 따라갈 수 있는 정적 링크)."""
     e = html.escape
@@ -279,9 +331,9 @@ def hub_page(by_area):
         if not lst:
             continue
         name = AREA_NAME.get(a, "기타")
-        head = f'<h2><a href="../{a}.html">{e(name)}</a></h2>' if a else f"<h2>{e(name)}</h2>"
+        head = f'<h2 id="{a}"><a href="../{a}.html">{e(name)}</a></h2>' if a else f"<h2>{e(name)}</h2>"
         secs.append(head + '<div class="list">' + "".join(
-            f'<a href="../{e(page_path(it))}"><b>{e(it["title"])}</b><small>{e(it["date"])} · {e(it["summary"])}</small></a>' for it in lst) + "</div>")
+            f'<a href="../{e(page_path(it))}"><b>{e(it["title"])}</b><span class="ex">{e(excerpt(it))}</span><small>{e(it["date"])}</small></a>' for it in lst) + "</div>")
         for it in lst:
             n += 1
             items_ld.append({"@type": "ListItem", "position": n, "url": SITE + page_path(it), "name": it["title"]})
@@ -308,8 +360,8 @@ def area_block(area, lst):
     e = html.escape
     if not lst:
         return ""
-    cards = "".join(f'<a class="apost" href="{e(page_path(it))}"><span class="tag">{e(it["type"])}</span><b>{e(it["title"])}</b>'
-                    f'<small>{e(it["summary"])}</small><small class="d">{e(it["date"])}</small></a>' for it in lst[:9])
+    cards = "".join(f'<a class="apost" href="{e(page_path(it))}"><span class="tag">{e(it["type"])}</span><b>{e(short_title(it)[0])}</b>'
+                    f'<small>{e(excerpt(it))}</small><small class="d">{e((short_title(it)[1] + " · ").lstrip(" ·") + it["date"])}</small></a>' for it in lst[:9])
     return (f'\n<section><div class="wrap"><h2>{e(AREA_NAME[area])} 판례 해설</h2><div class="aposts">{cards}</div>'
             f'<p class="links" style="margin-top:16px"><a href="notes/">분야별 판례 해설 모아보기 →</a></p></div></section>\n')
 
@@ -350,6 +402,7 @@ def write_notes(items):
     if notes:
         (NOTES / "index.html").write_text(hub_page(by_area), encoding="utf-8")
     write_area_blocks(by_area)
+    write_home_cases(by_area)
     write_rss(notes)
     sm = ROOT / "sitemap.xml"
     if sm.exists():

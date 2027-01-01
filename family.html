@@ -27,7 +27,7 @@ header nav a{text-decoration:none;color:#d6dded}header nav a.cta{border:1px soli
 .hero p{color:#dfe5f0;max-width:760px;margin:0}
 .hero .btns{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;padding:12px 22px;border-radius:3px;text-decoration:none;font-weight:700}
-.btn.gold{background:var(--gold);color:#fff}.btn.line{border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn.gold{background:var(--gold-dark);color:#fff}.btn.line{border:1px solid rgba(255,255,255,.5);color:#fff}
 section{padding:46px 0}section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 h2{font-family:var(--serif);color:var(--navy);font-size:1.45rem;margin:0 0 18px}
 h2::after{content:"";display:block;width:40px;height:3px;background:var(--gold);margin-top:10px}
@@ -37,14 +37,14 @@ h2::after{content:"";display:block;width:40px;height:3px;background:var(--gold);
 .steps li{counter-increment:s;background:var(--ivory);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:16px;font-size:.93rem}
 .steps li::before{content:counter(s);display:block;font-family:var(--serif);font-weight:700;color:var(--gold-dark);font-size:1.3rem}
 .qa{background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:10px;padding:0 18px}
-.qa summary{cursor:pointer;padding:15px 0;font-weight:700;color:var(--navy)}.qa p{margin:0 0 16px;color:var(--text);font-size:.95rem}
+.qa summary{cursor:pointer;padding:15px 0;font-weight:700;color:var(--navy)}.qa p{max-width:48em;margin:0 0 16px;color:var(--text);font-size:.95rem}
 .links a{display:inline-block;margin:6px 12px 6px 0;color:var(--gold-dark);font-weight:700}
-.newb{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:#e8462a;color:#fff;font-size:.68rem;font-weight:800;line-height:1.6;vertical-align:middle}
+.newb{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:#c8321a;color:#fff;font-size:.8rem;font-weight:800;line-height:1.6;vertical-align:middle}
 .aposts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .apost{display:block;background:var(--ivory);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;padding:16px;text-decoration:none}
-.apost .tag{font-size:.72rem;font-weight:700;color:var(--gold-dark)}.apost b{display:block;font-family:var(--serif);color:var(--navy);margin:6px 0;line-height:1.5}
+.apost .tag{font-size:.82rem;font-weight:700;color:var(--gold-dark)}.apost b{display:block;font-family:var(--serif);color:var(--navy);margin:6px 0;line-height:1.5}
 .apost small{display:block;color:var(--muted);font-size:.85rem}.apost .d{margin-top:6px;color:var(--gold-dark)}
-.apost b{font-size:.95rem;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:3em}.apost small:not(.d){font-size:.85rem;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:4.8em}.aposts{align-items:stretch}.apost{display:flex!important;flex-direction:column}.apost .d{margin-top:auto!important}
+.apost b{font-size:.95rem;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;min-height:3em}.apost small:not(.d){font-size:.85rem;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:4.8em}.aposts{align-items:stretch}.apost{display:flex!important;flex-direction:column}.apost .d{margin-top:auto!important}
 @media(max-width:800px){.aposts{grid-template-columns:1fr}}
 .cta-box{background:var(--navy);color:#fff;border-radius:6px;padding:30px;text-align:center}
 .cta-box p{color:#dfe5f0}.cta-box .tel{font-family:var(--serif);font-size:1.6rem;color:#f2dfb4;text-decoration:none}
@@ -75,7 +75,7 @@ footer{background:#0a1528;color:#9aa6bb;font-size:.85rem;padding:26px 0}
 <section><div class="wrap"><h2>자주 묻는 질문</h2><details class="qa"><summary>이혼한 뒤에도 재산분할을 청구할 수 있나요?</summary><p>재산분할 청구권은 이혼한 날부터 2년 안에 행사해야 합니다. 기간이 지나면 청구할 수 없으니 서둘러 주십시오.</p></details><details class="qa"><summary>부모님 상속에서 제 몫이 거의 없습니다.</summary><p>유류분 반환을 청구할 수 있는지 검토합니다. 반환 대상 증여·유증을 안 날부터 1년, 상속이 시작된 때부터 10년 안에 청구해야 합니다.</p></details><details class="qa"><summary>돌아가신 분의 빚이 더 많은 것 같습니다.</summary><p>상속이 시작된 것을 안 날부터 3개월 안에 상속포기나 한정승인을 할 수 있습니다. 기간을 넘기면 빚까지 상속될 수 있으니 바로 상담하십시오.</p></details></div></section>
 
 <!-- AREA_NOTES:START -->
-<section><div class="wrap"><h2>이혼·재산분할·상속 판례 해설</h2><div class="aposts"><a class="apost" href="notes/2027-01-01-hp-m2024541581.html"><span class="tag">판례 해설</span><b>부산상속변호사, 상속포기 사해행위 소송에서 상속포기를 전제한 협의가 지켜진 이유 (광주지방법원 2024가단541581)</b><small>체납 형제의 상속포기와 단독상속 협의, 사해행위 취소 청구 기각</small><small class="d">2027-01-01</small></a></div><p class="links" style="margin-top:16px"><a href="notes/">분야별 판례 해설 모아보기 →</a></p></div></section>
+<section><div class="wrap"><h2>이혼·재산분할·상속 판례 해설</h2><div class="aposts"><a class="apost" href="notes/2027-01-01-hp-m2024541581.html"><span class="tag">판례 해설</span><b>상속포기 사해행위 소송에서 상속포기를 전제한 협의가 지켜진 이유</b><small>체납 형제의 상속포기와 단독상속 협의, 사해행위 취소 청구 기각. 빚 있는 형제 상속포기를 두고 부산상속변호사를 찾는다면 결론부터 보십시오. 광주지방법원 2026. 4. 14. 선고 2024가단541581 판결은 상속포기를 전제한 협의에 대한 과세관청의 사해행위취소 청구를 기각했습니다. 사해행위취소는 빚진 사람이 빼돌린 재산을 채권자가 되돌리는 소송입니다.</small><small class="d">광주지방법원 2024가단541581 · 2027-01-01</small></a></div><p class="links" style="margin-top:16px"><a href="notes/">분야별 판례 해설 모아보기 →</a></p></div></section>
 <!-- AREA_NOTES:END -->
 <section class="alt"><div class="wrap"><h2>이 분야 최신 글</h2>
 <div class="aposts" id="aposts" data-area="family"><p style="color:var(--muted)">불러오는 중입니다…</p></div>
